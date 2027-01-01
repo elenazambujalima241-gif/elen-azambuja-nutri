@@ -13,6 +13,7 @@ import {
   BioShareButton,
   BioSpecialtiesAccordion,
 } from '@/components/BioSpecialtiesAccordion';
+import { Reveal } from '@/components/MotionPrimitives';
 import {
   INSTAGRAM_HANDLE,
   WHATSAPP_DISPLAY,
@@ -57,8 +58,8 @@ export default function InstagramBioPage() {
   const instagramUrl = `https://instagram.com/${INSTAGRAM_HANDLE.replace('@', '')}`;
 
   return (
-    <div className="min-h-screen bg-paperIvory text-burgundy selection:bg-nudeEmber/40 selection:text-burgundy">
-      <div className="w-full border-b border-silkIvory/90 bg-paperIvory/85 backdrop-blur-sm">
+    <div className="min-h-screen bg-paper-editorial text-burgundy selection:bg-nudeEmber/40 selection:text-burgundy">
+      <div className="w-full border-b border-silkIvory/90 glass-ivory sticky top-0 z-30">
         <div className="max-w-[540px] mx-auto px-5 py-3 flex items-center justify-between text-[9.5px] uppercase tracking-[0.26em] text-sagebound font-medium">
           <span>Elen Azambuja</span>
           <span>Saúde da Mulher</span>
@@ -66,23 +67,23 @@ export default function InstagramBioPage() {
       </div>
 
       <main className="max-w-[540px] mx-auto px-4 sm:px-5 pt-5 pb-14 space-y-6">
-        {/* 1. CAPA EDITORIAL HERO COM FOTO REAL DA ELEN NO TERNO BURGUNDY */}
+        {/* 1. CAPA EDITORIAL HERO COM FOTO REAL + CONTRASTE REFORÇADO */}
         <section
           aria-label="Apresentação Elen Azambuja"
-          className="relative rounded-[28px] overflow-hidden shadow-luxury border border-burgundy/10 bg-burgundyDeep"
+          className="animate-hero-1 group relative rounded-[30px] overflow-hidden shadow-luxury border border-burgundy/10 bg-burgundyDeep"
         >
-          <div className="relative min-h-[480px] sm:min-h-[520px] flex flex-col justify-between">
+          <div className="relative min-h-[500px] sm:min-h-[540px] flex flex-col justify-between">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/elen-burgundy.jpg"
               alt="Elen Azambuja — Nutricionista especialista em Saúde da Mulher"
-              className="absolute inset-0 w-full h-full object-cover object-top"
+              className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(42,18,18,0.68) 0%, rgba(42,18,18,0.12) 26%, rgba(42,18,18,0.14) 48%, rgba(42,18,18,0.82) 66%, rgba(42,18,18,0.97) 100%)',
+                  'linear-gradient(180deg, rgba(42,18,18,0.72) 0%, rgba(42,18,18,0.12) 24%, rgba(42,18,18,0.20) 42%, rgba(42,18,18,0.84) 56%, rgba(42,18,18,0.96) 72%, rgba(42,18,18,0.99) 100%)',
               }}
             />
 
@@ -108,14 +109,14 @@ export default function InstagramBioPage() {
                 href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[9.5px] tracking-[0.08em] text-silkIvory/90 hover:text-nudeEmber transition bg-burgundyDeep/55 backdrop-blur-sm px-2.5 py-1.5 rounded-full border border-silkIvory/20 shrink-0 whitespace-nowrap"
+                className="text-[9.5px] tracking-[0.08em] text-silkIvory/90 hover:text-nudeEmber transition glass-burgundy px-2.5 py-1.5 rounded-full border border-silkIvory/20 shrink-0 whitespace-nowrap"
               >
                 {INSTAGRAM_HANDLE}
               </a>
             </div>
 
-            <div className="relative z-10 px-6 pb-7 pt-44 sm:pt-48 space-y-3.5">
-              <p className="text-[10px] uppercase tracking-[0.28em] text-nudeEmber font-medium">
+            <div className="relative z-10 px-6 pb-7 pt-52 sm:pt-56 space-y-3.5">
+              <p className="inline-block text-[10px] uppercase tracking-[0.28em] text-nudeEmber font-semibold">
                 Nutrição Clínica Feminina
               </p>
               <h1 className="font-display text-[34px] sm:text-[40px] leading-[1.06] text-silkIvory tracking-[0.02em]">
@@ -140,14 +141,14 @@ export default function InstagramBioPage() {
           </div>
         </section>
 
-        {/* 2. BOTÕES DE AÇÃO PRINCIPAIS — SEM LINKS DE LOGIN */}
+        {/* 2. BOTÕES DE AÇÃO PRINCIPAIS COM MICRO-ANIMAÇÕES (ZERO LOGINS) */}
         <section aria-label="Acesso rápido" className="space-y-3">
           <a
             id="bio-cta-whatsapp"
             href={whatsappConsultUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block rounded-[24px] bg-satin-burgundy text-silkIvory px-6 py-5 shadow-luxury border border-blushed/35 hover:translate-y-[-2px] transition-all duration-300"
+            className="animate-hero-2 btn-luxury group block rounded-[24px] bg-satin-burgundy text-silkIvory px-6 py-5 shadow-luxury border border-blushed/35"
           >
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-4 min-w-0">
@@ -175,7 +176,7 @@ export default function InstagramBioPage() {
           <Link
             id="bio-cta-anamnese"
             href="/anamnese"
-            className="group block rounded-[24px] bg-olive-editorial text-silkIvory px-6 py-4.5 shadow-soft border border-oliveBrand/40 hover:translate-y-[-2px] transition-all duration-300"
+            className="animate-hero-3 btn-luxury group block rounded-[24px] bg-olive-editorial text-silkIvory px-6 py-4.5 shadow-soft border border-oliveBrand/40"
           >
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-4 min-w-0">
@@ -201,7 +202,7 @@ export default function InstagramBioPage() {
           <Link
             id="bio-cta-site"
             href="/"
-            className="group block rounded-[24px] bg-creamCard text-burgundy px-6 py-4.5 shadow-soft border border-silkIvory hover:border-nudeEmber hover:translate-y-[-2px] transition-all duration-300"
+            className="animate-hero-4 card-luxury group block rounded-[24px] bg-creamCard text-burgundy px-6 py-4.5 shadow-soft border border-silkIvory"
           >
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-4 min-w-0">
@@ -216,7 +217,7 @@ export default function InstagramBioPage() {
                     Conhecer o Acompanhamento Completo
                   </span>
                   <span className="text-xs text-oliveDeep/85 font-light block mt-0.5">
-                    Veja como funciona a consulta, especialidades e dúvidas
+                    Veja demonstração de exames, especialidades e dúvidas
                   </span>
                 </div>
               </div>
@@ -226,126 +227,137 @@ export default function InstagramBioPage() {
         </section>
 
         {/* 3. ESPECIALIDADES INTERATIVAS */}
-        <section aria-labelledby="bio-specialties-heading" className="pt-3 space-y-3.5">
-          <div className="px-1 flex items-end justify-between gap-4">
+        <Reveal>
+          <section
+            aria-labelledby="bio-specialties-heading"
+            className="pt-3 space-y-3.5"
+          >
+            <div className="px-1 flex items-end justify-between gap-4">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.26em] text-sagebound font-medium">
+                  Áreas de Atuação
+                </p>
+                <h2
+                  id="bio-specialties-heading"
+                  className="font-display text-2xl sm:text-[26px] text-burgundy leading-tight mt-1"
+                >
+                  Como posso{' '}
+                  <span className="font-serif italic text-blushed">
+                    te ajudar
+                  </span>
+                </h2>
+              </div>
+              <span className="text-[10px] uppercase tracking-[0.2em] text-feathers pb-1">
+                Toque para ler
+              </span>
+            </div>
+
+            <BioSpecialtiesAccordion />
+          </section>
+        </Reveal>
+
+        {/* 4. COMO FUNCIONA */}
+        <Reveal delayMs={80}>
+          <section
+            aria-labelledby="bio-journey-heading"
+            className="rounded-[26px] bg-silkIvory/55 border border-silkIvory px-6 py-6 space-y-5"
+          >
             <div>
               <p className="text-[10px] uppercase tracking-[0.26em] text-sagebound font-medium">
-                Áreas de Atuação
+                Jornada da Paciente
               </p>
               <h2
-                id="bio-specialties-heading"
-                className="font-display text-2xl sm:text-[26px] text-burgundy leading-tight mt-1"
+                id="bio-journey-heading"
+                className="font-display text-2xl text-burgundy leading-tight mt-1"
               >
-                Como posso{' '}
+                Acompanhamento pensado{' '}
                 <span className="font-serif italic text-blushed">
-                  te ajudar
+                  para a rotina real
                 </span>
               </h2>
             </div>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-feathers pb-1">
-              Toque para ler
-            </span>
-          </div>
 
-          <BioSpecialtiesAccordion />
-        </section>
+            <ol className="space-y-4">
+              {JOURNEY_STEPS.map((item) => (
+                <li key={item.step} className="flex items-start gap-4">
+                  <span className="w-8 h-8 rounded-full bg-paperIvory border border-nudeEmber/60 flex items-center justify-center font-serif italic text-sm text-burgundy shrink-0 mt-0.5">
+                    {item.step}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[17px] text-burgundy leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-oliveDeep/90 font-light leading-relaxed mt-0.5">
+                      {item.desc}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </Reveal>
 
-        {/* 4. COMO FUNCIONA */}
-        <section
-          aria-labelledby="bio-journey-heading"
-          className="rounded-[24px] bg-silkIvory/55 border border-silkIvory px-6 py-6 space-y-5"
-        >
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.26em] text-sagebound font-medium">
-              Jornada da Paciente
-            </p>
-            <h2
-              id="bio-journey-heading"
-              className="font-display text-2xl text-burgundy leading-tight mt-1"
-            >
-              Acompanhamento pensado{' '}
-              <span className="font-serif italic text-blushed">
-                para a rotina real
-              </span>
-            </h2>
-          </div>
+        {/* 5. RODAPÉ EDITORIAL COM SELO CIRCULAR GIRANDO SUAVEMENTE */}
+        <Reveal delayMs={100}>
+          <footer className="rounded-[28px] bg-creamCard border border-silkIvory px-6 py-8 text-center shadow-soft space-y-5">
+            <div className="flex justify-center">
+              <div className="animate-spin-slow">
+                <CircularSealEA
+                  color="#42201F"
+                  className="w-28 h-28"
+                  idSuffix="bio-footer"
+                />
+              </div>
+            </div>
 
-          <ol className="space-y-4">
-            {JOURNEY_STEPS.map((item) => (
-              <li key={item.step} className="flex items-start gap-4">
-                <span className="w-8 h-8 rounded-full bg-paperIvory border border-nudeEmber/60 flex items-center justify-center font-serif italic text-sm text-burgundy shrink-0 mt-0.5">
-                  {item.step}
-                </span>
-                <div>
-                  <h3 className="font-display text-[17px] text-burgundy leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-[13px] text-oliveDeep/90 font-light leading-relaxed mt-0.5">
-                    {item.desc}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
+            <blockquote className="font-serif italic text-xl sm:text-[22px] text-burgundy leading-snug max-w-sm mx-auto">
+              &ldquo;Cuidar da sua saúde não precisa ser sobre restrição — é
+              sobre estratégia, equilíbrio e viver sem dor.&rdquo;
+            </blockquote>
 
-        {/* 5. RODAPÉ LIMPO — ZERO LINKS DE LOGIN */}
-        <footer className="rounded-[28px] bg-creamCard border border-silkIvory px-6 py-8 text-center shadow-soft space-y-5">
-          <div className="flex justify-center">
-            <CircularSealEA
-              color="#42201F"
-              className="w-28 h-28"
-              idSuffix="bio-footer"
-            />
-          </div>
-
-          <blockquote className="font-serif italic text-xl sm:text-[22px] text-burgundy leading-snug max-w-sm mx-auto">
-            &ldquo;Cuidar da sua saúde não precisa ser sobre restrição — é sobre
-            estratégia, equilíbrio e viver sem dor.&rdquo;
-          </blockquote>
-
-          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-            <a
-              href={instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-paperIvory border border-silkIvory text-[10.5px] uppercase tracking-[0.18em] text-burgundy hover:border-nudeEmber transition"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="w-3.5 h-3.5 text-blushed"
-                aria-hidden="true"
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-paperIvory border border-silkIvory text-[10.5px] uppercase tracking-[0.18em] text-burgundy hover:border-nudeEmber transition"
               >
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-              </svg>
-              <span>{INSTAGRAM_HANDLE}</span>
-            </a>
-            <a
-              href={whatsappConsultUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-paperIvory border border-silkIvory text-[10.5px] uppercase tracking-[0.18em] text-burgundy hover:border-nudeEmber transition"
-            >
-              <MessageCircle className="w-3.5 h-3.5 text-oliveBrand" />
-              <span>{WHATSAPP_DISPLAY}</span>
-            </a>
-          </div>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-3.5 h-3.5 text-blushed"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span>{INSTAGRAM_HANDLE}</span>
+              </a>
+              <a
+                href={whatsappConsultUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-paperIvory border border-silkIvory text-[10.5px] uppercase tracking-[0.18em] text-burgundy hover:border-nudeEmber transition"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-oliveBrand" />
+                <span>{WHATSAPP_DISPLAY}</span>
+              </a>
+            </div>
 
-          <div className="pt-1">
-            <BioShareButton />
-          </div>
+            <div className="pt-1">
+              <BioShareButton />
+            </div>
 
-          <div className="pt-4 border-t border-silkIvory text-[10px] uppercase tracking-[0.2em] text-feathers">
-            © Elen Azambuja • Nutricionista
-          </div>
-        </footer>
+            <div className="pt-4 border-t border-silkIvory text-[10px] uppercase tracking-[0.2em] text-feathers">
+              © Elen Azambuja • Nutricionista
+            </div>
+          </footer>
+        </Reveal>
       </main>
     </div>
   );

@@ -97,28 +97,30 @@ export function BioSpecialtiesAccordion() {
               />
             </button>
 
-            {isOpen && (
-              <div
-                id={`bio-specialty-panel-${item.id}`}
-                className="px-5 sm:px-6 pb-5 pt-0.5 animate-fade-in"
-              >
-                <div className="pl-7 sm:pl-8 border-l border-nudeEmber/60 space-y-3.5">
-                  <p className="text-[13px] sm:text-sm text-oliveDeep leading-relaxed font-light">
-                    {item.description}
-                  </p>
-                  <a
-                    id={`bio-specialty-cta-${item.id}`}
-                    href={waHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-medium text-blushed hover:text-burgundy transition group"
-                  >
-                    <span>Conversar sobre {item.title.split(' &')[0]}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
+            <div className="accordion-grid" data-open={isOpen ? 'true' : 'false'}>
+              <div className="accordion-inner">
+                <div
+                  id={`bio-specialty-panel-${item.id}`}
+                  className="px-5 sm:px-6 pb-5 pt-0.5"
+                >
+                  <div className="pl-7 sm:pl-8 border-l border-nudeEmber/60 space-y-3.5">
+                    <p className="text-[13px] sm:text-sm text-oliveDeep leading-relaxed font-light">
+                      {item.description}
+                    </p>
+                    <a
+                      id={`bio-specialty-cta-${item.id}`}
+                      href={waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-medium text-blushed hover:text-burgundy transition group"
+                    >
+                      <span>Conversar sobre {item.title.split(' &')[0]}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  </div>
                 </div>
               </div>
-            )}
+            </div>
           </div>
         );
       })}

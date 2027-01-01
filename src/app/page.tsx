@@ -19,6 +19,14 @@ import {
   MonogramEA,
   OfficialLogoEA,
 } from '@/components/Monogram';
+import {
+  EditorialMarquee,
+  FloatingActionDock,
+  Reveal,
+  ScrollProgressBar,
+} from '@/components/MotionPrimitives';
+import { SpecialtyShowcase } from '@/components/SpecialtyShowcase';
+import { AppExperienceShowcase } from '@/components/AppExperienceShowcase';
 import { PreConsultWizard } from '@/components/PreConsultWizard';
 import { LandingFaq } from '@/components/LandingFaq';
 import {
@@ -43,12 +51,12 @@ export const metadata: Metadata = {
 const PAIN_SIGNS = [
   {
     number: '01',
-    title: 'Cólicas que travam a sua rotina',
+    title: 'Cólicas que travam a sua agenda',
     desc: 'Você organiza compromissos em volta da menstruação e sente que analgésicos já não dão conta das dores pélvicas.',
   },
   {
     number: '02',
-    title: 'Barriga que acorda reta e termina o dia estufada',
+    title: 'Barriga que termina o dia estufada',
     desc: 'Gases, digestão pesada e aquela sensação incômoda de inflamação intestinal que piora a partir das 18h.',
   },
   {
@@ -58,100 +66,41 @@ const PAIN_SIGNS = [
   },
   {
     number: '04',
-    title: 'Cansaço constante e urgência por doce às 16h',
-    desc: 'Sono após o almoço, queda de cabelo, oscilação de humor e energia que despenca no meio da tarde.',
+    title: 'Cansaço constante e doce às 16h',
+    desc: 'Sono pesado após o almoço, queda de cabelo, oscilação de humor e energia que despenca no meio da tarde.',
   },
   {
     number: '05',
-    title: 'Exames “normais”, mas você continua se sentindo mal',
+    title: 'Exames “normais”, mas você se sente mal',
     desc: 'Você já ouviu que “está tudo bem nos exames”, mas sabe que viver cansada e inflamada não é normal.',
   },
   {
     number: '06',
-    title: 'Exaustão de dietas restritivas e efeito sanfona',
+    title: 'Exaustão de dietas restritivas',
     desc: 'Você não aguenta mais listas de alimentos proibidos que geram culpa e são impossíveis de manter na vida real.',
-  },
-];
-
-const SPECIALTIES = [
-  {
-    code: '01',
-    title: 'Endometriose',
-    subtitle: 'Modulação Inflamatória & Dor',
-    desc: 'A alimentação atua diretamente nas vias inflamatórias e no equilíbrio estrogênico. Trabalhamos com estratégias baseadas em evidências para reduzir cólicas, distensão abdominal e fadiga.',
-    highlights: [
-      'Redução de gatilhos inflamatórios sem extremismos',
-      'Suporte intestinal e modulação hormonal natural',
-      'Protocolo de nutrientes e chás para dias de crise',
-    ],
-    surface: 'bg-satin-burgundy text-silkIvory',
-    accent: 'text-nudeEmber',
-    bulletColor: 'text-nudeEmber',
-  },
-  {
-    code: '02',
-    title: 'Lipedema',
-    subtitle: 'Conforto, Leveza & Alívio',
-    desc: 'Tratar o lipedema não é apenas sobre estética — é sobre viver sem dor, diminuir o peso nas pernas e controlar o edema crônico com uma alimentação anti-inflamatória possível.',
-    highlights: [
-      'Estratégia anti-inflamatória focada em dor e edema',
-      'Melhora da circulação linfática e microcirculação',
-      'Autonomia alimentar fora de casa e em eventos',
-    ],
-    surface: 'bg-olive-editorial text-silkIvory',
-    accent: 'text-nudeEmber',
-    bulletColor: 'text-nudeEmber',
-  },
-  {
-    code: '03',
-    title: 'SOP & Resistência à Insulina',
-    subtitle: 'Equilíbrio Hormonal & Metabólico',
-    desc: 'Controle glicêmico inteligente que devolve previsibilidade ao ciclo, estabiliza a energia durante o dia e reduz acne, queda capilar e compulsão por doces sem terrorismo nutricional.',
-    highlights: [
-      'Combinações inteligentes de refeições (sem cortar carboidratos)',
-      'Leitura funcional de insulina, ferritina e tireoide',
-      'Suplementação direcionada para ovulação e disposição',
-    ],
-    surface: 'bg-creamCard text-burgundy border border-silkIvory',
-    accent: 'text-blushed',
-    bulletColor: 'text-oliveBrand',
-  },
-  {
-    code: '04',
-    title: 'Ciclo Menstrual, TPM & Intestino',
-    subtitle: '4 Fases Hormonais & Microbiota',
-    desc: 'Seu corpo não funciona igual os 28 dias do mês. Ajustamos sua nutrição às fases menstrual, folicular, ovulatória e lútea enquanto cuidamos da saúde intestinal.',
-    highlights: [
-      'Bússola alimentar para cada fase do ciclo feminino',
-      'Manejo de enxaqueca menstrual, retenção e irritabilidade',
-      'Reequilíbrio intestinal para desinchar de verdade',
-    ],
-    surface: 'bg-blushed-editorial text-silkIvory',
-    accent: 'text-nudeEmber',
-    bulletColor: 'text-nudeEmber',
   },
 ];
 
 const JOURNEY_STEPS = [
   {
     step: '01',
-    title: 'Anamnese Pré-Consulta (aqui na página)',
-    desc: 'Antes do nosso encontro, você preenche um questionário em 5 passos rápidos. Eu estudo seu histórico, ciclo, intestino e rotina antecipadamente.',
+    title: 'Anamnese Pré-Consulta (em 5 passos aqui na página)',
+    desc: 'Antes do nosso encontro, você responde com calma sobre ciclo, sintomas, intestino e rotina. Eu estudo o seu caso antes de começarmos.',
   },
   {
     step: '02',
     title: 'Consulta Clínica Profunda (Online ou Presencial)',
-    desc: 'Sem pressa e sem julgamentos. Investigamos a causa real dos seus sintomas e fazemos a leitura funcional dos seus exames laboratoriais.',
+    desc: 'Escuta sem pressa e sem julgamentos. Investigamos a causa raiz dos seus sintomas e fazemos a leitura funcional dos seus exames.',
   },
   {
     step: '03',
     title: 'Plano Alimentar Real & Suplementação Sob Medida',
-    desc: 'Um cardápio desenhado para seus horários, gostos e orçamento — com substituições práticas e foco em modulação inflamatória, nunca em punição.',
+    desc: 'Cardápio desenhado para os seus horários, preferências e orçamento — com substituições práticas e foco em modulação inflamatória.',
   },
   {
     step: '04',
     title: 'App Exclusivo de Acompanhamento no Dia a Dia',
-    desc: 'Após a consulta, você recebe acesso privado ao seu app com plano alimentar interativo, lista de compras automática, diário de sintomas e biblioteca VIP.',
+    desc: 'Após a consulta, você recebe acesso privado ao seu aplicativo com cardápio em 1 toque, lista de compras automática, diário de sintomas e biblioteca VIP.',
   },
 ];
 
@@ -178,12 +127,14 @@ export default function LandingPage() {
   const instagramUrl = `https://instagram.com/${INSTAGRAM_HANDLE.replace('@', '')}`;
 
   return (
-    <div className="min-h-screen bg-paperIvory text-burgundy flex flex-col selection:bg-nudeEmber/40 selection:text-burgundy">
-      {/* ==================== HEADER EDITORIAL LIMPO (ZERO LOGINS) ==================== */}
-      <header className="sticky top-0 z-40 bg-paperIvory/92 backdrop-blur-md border-b border-silkIvory">
+    <div className="min-h-screen bg-paper-editorial text-burgundy flex flex-col selection:bg-nudeEmber/40 selection:text-burgundy">
+      <ScrollProgressBar />
+
+      {/* ==================== HEADER EDITORIAL MINIMALISTA (ZERO LOGINS) ==================== */}
+      <header className="sticky top-0 z-40 glass-ivory border-b border-silkIvory/90">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-3 shrink-0">
-            <div className="w-10 h-10 rounded-full bg-oliveBrand flex items-center justify-center p-2 shadow-soft">
+          <Link href="/" className="flex items-center gap-3 shrink-0 group">
+            <div className="w-10 h-10 rounded-full bg-oliveBrand flex items-center justify-center p-2 shadow-soft transition-transform duration-500 group-hover:scale-105">
               <MonogramEA
                 stroke="#F4F1EA"
                 className="w-full h-full"
@@ -191,10 +142,10 @@ export default function LandingPage() {
               />
             </div>
             <div className="leading-none">
-              <span className="font-display text-lg sm:text-xl tracking-[0.16em] text-burgundy block">
+              <span className="font-display text-lg sm:text-xl tracking-[0.16em] text-burgundy block whitespace-nowrap">
                 ELEN AZAMBUJA
               </span>
-              <span className="text-[8.5px] uppercase tracking-[0.28em] text-sagebound font-medium mt-1 block">
+              <span className="text-[8.5px] uppercase tracking-[0.26em] text-sagebound font-medium mt-1 block whitespace-nowrap">
                 Nutricionista • Saúde da Mulher
               </span>
             </div>
@@ -202,21 +153,36 @@ export default function LandingPage() {
 
           <nav
             aria-label="Navegação principal"
-            className="hidden lg:flex items-center gap-7 text-[11px] font-medium uppercase tracking-[0.18em] text-sagebound"
+            className="hidden lg:flex items-center gap-5 xl:gap-7 text-[10.5px] font-medium uppercase tracking-[0.18em] text-sagebound"
           >
-            <a href="#sinais" className="hover:text-burgundy transition">
+            <a
+              href="#sinais"
+              className="whitespace-nowrap hover:text-burgundy transition"
+            >
               Para Quem É
             </a>
-            <a href="#especialidades" className="hover:text-burgundy transition">
+            <a
+              href="#especialidades"
+              className="whitespace-nowrap hover:text-burgundy transition"
+            >
               Especialidades
             </a>
-            <a href="#como-funciona" className="hover:text-burgundy transition">
-              Como Funciona
+            <a
+              href="#metodo"
+              className="whitespace-nowrap hover:text-burgundy transition"
+            >
+              O Método
             </a>
-            <a href="#sobre" className="hover:text-burgundy transition">
+            <a
+              href="#sobre"
+              className="whitespace-nowrap hover:text-burgundy transition"
+            >
               Sobre a Elen
             </a>
-            <a href="#duvidas" className="hover:text-burgundy transition">
+            <a
+              href="#duvidas"
+              className="whitespace-nowrap hover:text-burgundy transition"
+            >
               Dúvidas
             </a>
           </nav>
@@ -224,7 +190,7 @@ export default function LandingPage() {
           <div className="flex items-center gap-2.5 shrink-0">
             <a
               href="#pre-consulta"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-nudeEmber text-burgundy hover:bg-silkIvory/80 text-[10.5px] font-semibold uppercase tracking-[0.18em] transition"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-nudeEmber text-burgundy hover:bg-silkIvory/80 text-[10px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition"
             >
               <ClipboardList className="w-3.5 h-3.5 text-blushed" />
               <span>Pré-Consulta</span>
@@ -233,7 +199,7 @@ export default function LandingPage() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 sm:px-5 py-2.5 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-[0.18em] inline-flex items-center gap-1.5 transition shadow-soft"
+              className="btn-luxury px-4 sm:px-5 py-2.5 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10px] font-semibold uppercase tracking-[0.18em] inline-flex items-center gap-1.5 whitespace-nowrap shadow-soft"
             >
               <span>Agendar</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -243,24 +209,24 @@ export default function LandingPage() {
       </header>
 
       <main className="flex-1">
-        {/* ==================== DOBRA 1: HERO EDITORIAL COM FOTO REAL ==================== */}
-        <section className="relative overflow-hidden border-b border-silkIvory">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-22">
+        {/* ==================== DOBRA 1: HERO EDITORIAL COM COREOGRAFIA DE ENTRADA ==================== */}
+        <section className="relative overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Coluna Copy */}
               <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
-                <p className="text-[10.5px] uppercase tracking-[0.28em] text-blushed font-semibold">
+                <p className="animate-hero-1 text-[10.5px] uppercase tracking-[0.28em] text-blushed font-semibold">
                   Nutrição Clínica Especializada • Saúde da Mulher
                 </p>
 
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[62px] text-burgundy leading-[1.04] tracking-[0.01em]">
+                <h1 className="animate-hero-2 font-display text-4xl sm:text-5xl lg:text-[64px] text-burgundy leading-[1.03] tracking-[0.01em]">
                   Sentir dor, inchaço e cansaço todo mês{' '}
                   <span className="font-serif italic font-light text-blushed block sm:inline">
                     não precisa ser a sua rotina.
                   </span>
                 </h1>
 
-                <p className="text-base sm:text-lg text-oliveDeep/90 font-light leading-relaxed max-w-2xl">
+                <p className="animate-hero-3 text-base sm:text-lg text-oliveDeep/90 font-light leading-relaxed max-w-2xl">
                   Acompanhamento nutricional individualizado para mulheres com{' '}
                   <strong className="font-medium text-burgundy">
                     Endometriose, Lipedema, SOP e alterações do Ciclo Menstrual
@@ -270,11 +236,11 @@ export default function LandingPage() {
                   nutricional.
                 </p>
 
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                <div className="animate-hero-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
                   <a
                     id="hero-cta-preconsulta"
                     href="#pre-consulta"
-                    className="px-7 py-4 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2.5 transition shadow-luxury"
+                    className="btn-luxury px-7 py-4 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2.5 shadow-luxury"
                   >
                     <span>Preencher Anamnese Pré-Consulta</span>
                     <ArrowDown className="w-4 h-4" />
@@ -284,7 +250,7 @@ export default function LandingPage() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-7 py-4 rounded-full bg-creamCard hover:bg-silkIvory border border-nudeEmber text-burgundy text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 transition"
+                    className="btn-luxury px-7 py-4 rounded-full bg-creamCard hover:bg-silkIvory border border-nudeEmber text-burgundy text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2"
                   >
                     <MessageCircle className="w-4 h-4 text-oliveBrand" />
                     <span>Agendar pelo WhatsApp</span>
@@ -292,9 +258,9 @@ export default function LandingPage() {
                 </div>
 
                 {/* Faixa de Autoridade e Clareza */}
-                <div className="pt-6 border-t border-silkIvory grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div className="animate-hero-4 pt-7 border-t border-silkIvory grid grid-cols-1 sm:grid-cols-3 gap-5">
                   <div>
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-sagebound font-semibold block">
+                    <span className="text-[9.5px] uppercase tracking-[0.22em] text-sagebound font-semibold block">
                       Modalidade
                     </span>
                     <p className="font-display text-lg text-burgundy mt-0.5">
@@ -302,7 +268,7 @@ export default function LandingPage() {
                     </p>
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-sagebound font-semibold block">
+                    <span className="text-[9.5px] uppercase tracking-[0.22em] text-sagebound font-semibold block">
                       Filosofia Clínica
                     </span>
                     <p className="font-display text-lg text-burgundy mt-0.5">
@@ -310,7 +276,7 @@ export default function LandingPage() {
                     </p>
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-sagebound font-semibold block">
+                    <span className="text-[9.5px] uppercase tracking-[0.22em] text-sagebound font-semibold block">
                       Suporte Real
                     </span>
                     <p className="font-display text-lg text-burgundy mt-0.5">
@@ -320,49 +286,78 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              {/* Coluna Retrato Editorial — Terno Burgundy Oficial */}
-              <div className="lg:col-span-5 order-1 lg:order-2">
-                <div className="relative rounded-[32px] overflow-hidden shadow-luxury border border-silkIvory bg-silkIvory aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/5]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/elen-burgundy.jpg"
-                    alt="Elen Azambuja — Nutricionista especialista em Saúde da Mulher vestindo terno burgundy"
-                    className="w-full h-full object-cover object-top"
-                  />
+              {/* Coluna Retrato Editorial — Moldura Arquitetônica + Cartão Flutuante */}
+              <div className="lg:col-span-5 order-1 lg:order-2 animate-hero-2">
+                <div className="relative group">
+                  {/* Borda arquitetônica deslocada sutil (profundidade editorial) */}
                   <div
-                    className="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
-                    style={{
-                      background:
-                        'linear-gradient(180deg, rgba(42,18,18,0) 0%, rgba(42,18,18,0.82) 100%)',
-                    }}
+                    aria-hidden="true"
+                    className="hidden sm:block absolute -inset-2.5 rounded-[38px] border border-nudeEmber/45 translate-x-2 translate-y-2 pointer-events-none transition-transform duration-700 group-hover:translate-x-3 group-hover:translate-y-3"
                   />
-                  <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3 text-silkIvory">
-                    <div>
-                      <p className="font-display text-xl tracking-[0.08em] leading-none">
-                        ELEN AZAMBUJA
-                      </p>
-                      <p className="text-[9.5px] uppercase tracking-[0.24em] text-nudeEmber mt-1.5">
-                        Nutricionista • {INSTAGRAM_HANDLE}
-                      </p>
+
+                  <div className="relative rounded-[32px] overflow-hidden shadow-luxury border border-silkIvory bg-silkIvory aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/5]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/elen-burgundy.jpg"
+                      alt="Elen Azambuja — Nutricionista especialista em Saúde da Mulher vestindo terno burgundy"
+                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                    <div
+                      className="absolute inset-x-0 bottom-0 h-36 pointer-events-none"
+                      style={{
+                        background:
+                          'linear-gradient(180deg, rgba(42,18,18,0) 0%, rgba(42,18,18,0.86) 100%)',
+                      }}
+                    />
+                    <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3 text-silkIvory">
+                      <div>
+                        <p className="font-display text-xl tracking-[0.08em] leading-none">
+                          ELEN AZAMBUJA
+                        </p>
+                        <p className="text-[9.5px] uppercase tracking-[0.24em] text-nudeEmber mt-1.5">
+                          Nutricionista • {INSTAGRAM_HANDLE}
+                        </p>
+                      </div>
+                      <div className="w-10 h-10 rounded-full bg-oliveBrand/90 border border-silkIvory/30 flex items-center justify-center p-2 shrink-0">
+                        <MonogramEA
+                          stroke="#F4F1EA"
+                          className="w-full h-full"
+                          strokeWidth={2.2}
+                        />
+                      </div>
                     </div>
-                    <div className="w-10 h-10 rounded-full bg-oliveBrand/90 border border-silkIvory/30 flex items-center justify-center p-2 shrink-0">
-                      <MonogramEA
-                        stroke="#F4F1EA"
-                        className="w-full h-full"
-                        strokeWidth={2.2}
-                      />
+                  </div>
+
+                  {/* Cartão editorial flutuante suave (desktop) */}
+                  <div className="hidden lg:flex animate-float-gentle absolute -left-8 top-10 glass-ivory border border-nudeEmber/50 rounded-2xl px-4 py-3 shadow-luxury items-center gap-3 max-w-[230px]">
+                    <div className="w-9 h-9 rounded-xl bg-burgundy text-silkIvory flex items-center justify-center shrink-0">
+                      <Sparkles className="w-4 h-4 text-nudeEmber" />
+                    </div>
+                    <div className="leading-tight">
+                      <span className="text-[9px] uppercase tracking-[0.2em] text-blushed font-semibold block">
+                        Atenção Individual
+                      </span>
+                      <span className="font-display text-sm text-burgundy">
+                        Análise Pré-Consulta Inclusa
+                      </span>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+
+          {/* Faixa Editorial Contínua Animada */}
+          <EditorialMarquee />
         </section>
 
-        {/* ==================== DOBRA 2: IDENTIFICAÇÃO DE DORES ==================== */}
-        <section id="sinais" className="bg-silkIvory/45 border-b border-silkIvory py-16 sm:py-24">
+        {/* ==================== DOBRA 2: IDENTIFICAÇÃO DE DORES (CARDS COM ELEVAÇÃO) ==================== */}
+        <section
+          id="sinais"
+          className="bg-silkIvory/45 border-b border-silkIvory py-18 sm:py-26"
+        >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <div className="max-w-3xl space-y-3">
+            <Reveal className="max-w-3xl space-y-3">
               <span className="text-[10.5px] uppercase tracking-[0.26em] text-sagebound font-semibold block">
                 Escuta Clínica Real
               </span>
@@ -377,47 +372,54 @@ export default function LandingPage() {
                 no ciclo, viver estufada ou acordar sem energia faz parte de ser
                 mulher. Não faz.
               </p>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {PAIN_SIGNS.map((item) => (
-                <article
-                  key={item.number}
-                  className="rounded-[24px] bg-creamCard border border-silkIvory p-6 sm:p-7 shadow-soft space-y-3"
-                >
-                  <span className="font-serif italic text-xl text-blushed block">
-                    {item.number}
-                  </span>
-                  <h3 className="font-display text-xl sm:text-[22px] text-burgundy leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-oliveDeep/85 font-light leading-relaxed">
-                    {item.desc}
-                  </p>
-                </article>
+              {PAIN_SIGNS.map((item, idx) => (
+                <Reveal key={item.number} delayMs={idx * 70}>
+                  <article className="card-luxury h-full rounded-[26px] bg-creamCard border border-silkIvory p-6 sm:p-7 shadow-soft space-y-3.5 group">
+                    <div className="flex items-center justify-between">
+                      <span className="font-serif italic text-2xl text-blushed">
+                        {item.number}
+                      </span>
+                      <span className="h-[1px] w-10 bg-silkIvory group-hover:w-16 group-hover:bg-blushed/50 transition-all duration-500" />
+                    </div>
+                    <h3 className="font-display text-xl sm:text-[22px] text-burgundy leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-oliveDeep/85 font-light leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </article>
+                </Reveal>
               ))}
             </div>
 
-            <div className="rounded-[26px] bg-creamCard border border-nudeEmber/40 px-6 sm:px-10 py-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-soft">
-              <p className="font-serif italic text-2xl sm:text-[26px] text-burgundy leading-snug max-w-2xl">
-                &ldquo;O seu corpo não está contra você — ele está pedindo uma
-                estratégia pensada para a fisiologia feminina.&rdquo;
-              </p>
-              <a
-                href="#pre-consulta"
-                className="px-6 py-3.5 rounded-full bg-oliveBrand hover:bg-oliveDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-[0.2em] inline-flex items-center gap-2 shrink-0 transition"
-              >
-                <span>Contar Meu Caso</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
+            <Reveal delayMs={120}>
+              <div className="rounded-[28px] bg-creamCard border border-nudeEmber/45 px-6 sm:px-10 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-soft">
+                <p className="font-serif italic text-2xl sm:text-[28px] text-burgundy leading-snug max-w-2xl">
+                  &ldquo;O seu corpo não está contra você — ele está pedindo uma
+                  estratégia pensada para a fisiologia feminina.&rdquo;
+                </p>
+                <a
+                  href="#pre-consulta"
+                  className="btn-luxury px-6 py-3.5 rounded-full bg-oliveBrand hover:bg-oliveDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-[0.2em] inline-flex items-center gap-2 shrink-0 shadow-soft"
+                >
+                  <span>Contar Meu Caso</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </Reveal>
           </div>
         </section>
 
-        {/* ==================== DOBRA 3: ESPECIALIDADES CLÍNICAS ==================== */}
-        <section id="especialidades" className="py-16 sm:py-24 border-b border-silkIvory">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        {/* ==================== DOBRA 3: VITRINE INTERATIVA DE ESPECIALIDADES ==================== */}
+        <section
+          id="especialidades"
+          className="py-18 sm:py-26 border-b border-silkIvory"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-2xl space-y-3">
                 <span className="text-[10.5px] uppercase tracking-[0.26em] text-blushed font-semibold block">
                   Áreas de Especialização
@@ -430,129 +432,112 @@ export default function LandingPage() {
                 </h2>
               </div>
               <p className="text-sm sm:text-base text-oliveDeep/85 font-light max-w-md leading-relaxed">
-                Cada diagnóstico exige uma condução clínica específica,
-                respeitando seus exames, sintomas e fase de vida.
+                Selecione abaixo a área que mais conversa com a sua rotina para
+                ver como estruturamos a conduta clínica.
               </p>
-            </div>
+            </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {SPECIALTIES.map((spec) => (
-                <article
-                  key={spec.code}
-                  className={`${spec.surface} rounded-[28px] p-7 sm:p-9 shadow-luxury flex flex-col justify-between gap-6`}
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-4">
-                      <span
-                        className={`text-[10px] uppercase tracking-[0.26em] font-semibold ${spec.accent}`}
-                      >
-                        {spec.subtitle}
-                      </span>
-                      <span
-                        className={`font-serif italic text-2xl ${spec.accent}`}
-                      >
-                        {spec.code}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-3xl sm:text-4xl leading-tight">
-                      {spec.title}
-                    </h3>
-
-                    <p className="text-sm sm:text-[15px] leading-relaxed font-light opacity-90">
-                      {spec.desc}
-                    </p>
-                  </div>
-
-                  <ul className="space-y-2.5 pt-4 border-t border-current/15">
-                    {spec.highlights.map((hl) => (
-                      <li
-                        key={hl}
-                        className="flex items-start gap-2.5 text-xs sm:text-[13.5px] font-light opacity-95"
-                      >
-                        <Check
-                          className={`w-4 h-4 shrink-0 mt-0.5 ${spec.bulletColor}`}
-                        />
-                        <span>{hl}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
+            <Reveal delayMs={100}>
+              <SpecialtyShowcase />
+            </Reveal>
           </div>
         </section>
 
-        {/* ==================== DOBRA 4: COMO FUNCIONA (FOTO NO SOFÁ CREME) ==================== */}
+        {/* ==================== DOBRA 4: EXPERIÊNCIA INTERATIVA DO MÉTODO & APP ==================== */}
+        <section
+          id="metodo"
+          className="bg-silkIvory/40 py-18 sm:py-26 border-b border-silkIvory"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <Reveal className="max-w-3xl space-y-3">
+              <span className="text-[10.5px] uppercase tracking-[0.26em] text-oliveBrand font-semibold block">
+                Por Dentro do Acompanhamento
+              </span>
+              <h2 className="font-display text-3xl sm:text-5xl text-burgundy leading-[1.08]">
+                Veja na prática como{' '}
+                <span className="font-serif italic text-blushed">
+                  cuidamos de cada detalhe
+                </span>
+              </h2>
+              <p className="text-sm sm:text-base text-oliveDeep/90 font-light leading-relaxed">
+                Além da consulta clínica profunda, você recebe acesso ao
+                aplicativo exclusivo da clínica com ferramentas reais para o
+                dia a dia. Explore os 3 pilares interativos abaixo:
+              </p>
+            </Reveal>
+
+            <Reveal delayMs={120}>
+              <AppExperienceShowcase />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ==================== DOBRA 5: JORNADA PASSO A PASSO (FOTO NO SOFÁ CREME) ==================== */}
         <section
           id="como-funciona"
-          className="bg-silkIvory/40 py-16 sm:py-24 border-b border-silkIvory"
+          className="py-18 sm:py-26 border-b border-silkIvory"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              {/* Foto Real no Sofá Creme */}
-              <div className="lg:col-span-5 space-y-5">
-                <div className="rounded-[30px] overflow-hidden shadow-luxury border border-silkIvory bg-creamCard aspect-[4/3] lg:aspect-[4/5]">
+              <Reveal direction="left" className="lg:col-span-5 space-y-5">
+                <div className="group rounded-[32px] overflow-hidden shadow-luxury border border-silkIvory bg-creamCard aspect-[4/3] lg:aspect-[4/5]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/elen-sofa.jpg"
                     alt="Elen Azambuja em ambiente acolhedor de consultório"
-                    className="w-full h-full object-cover object-center"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="rounded-[22px] bg-creamCard border border-silkIvory p-5 flex items-center gap-4 shadow-soft">
+                <div className="card-luxury rounded-[24px] bg-creamCard border border-silkIvory p-5 flex items-center gap-4 shadow-soft">
                   <div className="w-11 h-11 rounded-2xl bg-oliveBrand/12 flex items-center justify-center shrink-0">
                     <Sparkles className="w-5 h-5 text-oliveBrand" />
                   </div>
                   <div>
                     <p className="font-display text-lg text-burgundy leading-tight">
-                      App Exclusivo Incluso no Acompanhamento
+                      Acompanhamento de Ponta a Ponta
                     </p>
                     <p className="text-xs text-oliveDeep/85 font-light mt-0.5">
-                      Cardápio com trocas em 1 toque, suplementação, leitura de
-                      exames e biblioteca VIP.
+                      Do estudo pré-consulta até o suporte contínuo no seu
+                      aplicativo exclusivo.
                     </p>
                   </div>
                 </div>
-              </div>
+              </Reveal>
 
-              {/* 4 Etapas Claras */}
               <div className="lg:col-span-7 space-y-8">
-                <div className="space-y-3">
+                <Reveal className="space-y-3">
                   <span className="text-[10.5px] uppercase tracking-[0.26em] text-sagebound font-semibold block">
                     Jornada da Paciente
                   </span>
                   <h2 className="font-display text-3xl sm:text-5xl text-burgundy leading-[1.08]">
                     Como funciona o seu{' '}
                     <span className="font-serif italic text-blushed">
-                      acompanhamento
+                      passo a passo
                     </span>
                   </h2>
                   <p className="text-sm sm:text-base text-oliveDeep/90 font-light leading-relaxed">
-                    Um processo claro, acolhedor e organizado do início ao fim —
-                    para você nunca sair da consulta perdida sobre o que comer
-                    na segunda-feira.
+                    Um processo claro, acolhedor e organizado — para você nunca
+                    sair da consulta perdida sobre o que comer na segunda-feira.
                   </p>
-                </div>
+                </Reveal>
 
-                <ol className="space-y-4">
-                  {JOURNEY_STEPS.map((item) => (
-                    <li
-                      key={item.step}
-                      className="rounded-[24px] bg-creamCard border border-silkIvory p-5 sm:p-6 shadow-soft flex items-start gap-4 sm:gap-5"
-                    >
-                      <span className="w-11 h-11 rounded-full bg-paperIvory border border-nudeEmber/70 flex items-center justify-center font-serif italic text-lg text-burgundy shrink-0">
-                        {item.step}
-                      </span>
-                      <div className="space-y-1">
-                        <h3 className="font-display text-xl sm:text-2xl text-burgundy leading-snug">
-                          {item.title}
-                        </h3>
-                        <p className="text-sm text-oliveDeep/85 font-light leading-relaxed">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </li>
+                <ol className="relative space-y-4">
+                  {JOURNEY_STEPS.map((item, idx) => (
+                    <Reveal key={item.step} delayMs={idx * 90}>
+                      <li className="card-luxury rounded-[24px] bg-creamCard border border-silkIvory p-5 sm:p-6 shadow-soft flex items-start gap-4 sm:gap-5">
+                        <span className="w-11 h-11 rounded-full bg-paperIvory border border-nudeEmber/70 flex items-center justify-center font-serif italic text-lg text-burgundy shrink-0">
+                          {item.step}
+                        </span>
+                        <div className="space-y-1">
+                          <h3 className="font-display text-xl sm:text-2xl text-burgundy leading-snug">
+                            {item.title}
+                          </h3>
+                          <p className="text-sm text-oliveDeep/85 font-light leading-relaxed">
+                            {item.desc}
+                          </p>
+                        </div>
+                      </li>
+                    </Reveal>
                   ))}
                 </ol>
               </div>
@@ -560,10 +545,10 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ==================== DOBRA 5: COMPARATIVO — SEM TERRORISMO ==================== */}
-        <section className="py-16 sm:py-24 border-b border-silkIvory">
+        {/* ==================== DOBRA 6: COMPARATIVO — SEM TERRORISMO ==================== */}
+        <section className="bg-silkIvory/40 py-18 sm:py-26 border-b border-silkIvory">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            <div className="text-center max-w-2xl mx-auto space-y-3">
+            <Reveal className="text-center max-w-2xl mx-auto space-y-3">
               <span className="text-[10.5px] uppercase tracking-[0.26em] text-blushed font-semibold block">
                 O Diferencial do Método
               </span>
@@ -573,60 +558,67 @@ export default function LandingPage() {
                   diferente de uma dieta comum
                 </span>
               </h2>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="rounded-[28px] bg-silkIvory/55 border border-silkIvory p-7 sm:p-9 space-y-5">
-                <span className="text-[10px] uppercase tracking-[0.24em] text-sagebound font-semibold block">
-                  O que não funciona a longo prazo
-                </span>
-                <h3 className="font-display text-2xl sm:text-3xl text-burgundy/80">
-                  Dietas Genéricas &amp; Restritivas
-                </h3>
-                <ul className="space-y-3.5">
-                  {COMPARISON_OLD.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-sm text-oliveDeep/80 font-light leading-relaxed"
-                    >
-                      <X className="w-4 h-4 text-roseBare shrink-0 mt-1" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <Reveal direction="left">
+                <div className="h-full rounded-[28px] bg-paperIvory border border-silkIvory p-7 sm:p-9 space-y-5">
+                  <span className="text-[10px] uppercase tracking-[0.24em] text-sagebound font-semibold block">
+                    O que não funciona a longo prazo
+                  </span>
+                  <h3 className="font-display text-2xl sm:text-3xl text-burgundy/80">
+                    Dietas Genéricas &amp; Restritivas
+                  </h3>
+                  <ul className="space-y-3.5">
+                    {COMPARISON_OLD.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-3 text-sm text-oliveDeep/80 font-light leading-relaxed"
+                      >
+                        <X className="w-4 h-4 text-roseBare shrink-0 mt-1" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
 
-              <div className="rounded-[28px] bg-creamCard border-2 border-oliveBrand/25 p-7 sm:p-9 shadow-luxury space-y-5">
-                <span className="text-[10px] uppercase tracking-[0.24em] text-oliveBrand font-semibold block">
-                  Método Elen Azambuja
-                </span>
-                <h3 className="font-display text-2xl sm:text-3xl text-burgundy">
-                  Nutrição Clínica Estratégica Feminina
-                </h3>
-                <ul className="space-y-3.5">
-                  {COMPARISON_ELEN.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-sm text-burgundy font-normal leading-relaxed"
-                    >
-                      <Check className="w-4 h-4 text-oliveBrand shrink-0 mt-1" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <Reveal direction="right" delayMs={100}>
+                <div className="card-luxury h-full rounded-[28px] bg-creamCard border-2 border-oliveBrand/30 p-7 sm:p-9 shadow-luxury space-y-5">
+                  <span className="text-[10px] uppercase tracking-[0.24em] text-oliveBrand font-semibold block">
+                    Método Elen Azambuja
+                  </span>
+                  <h3 className="font-display text-2xl sm:text-3xl text-burgundy">
+                    Nutrição Clínica Estratégica Feminina
+                  </h3>
+                  <ul className="space-y-3.5">
+                    {COMPARISON_ELEN.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-3 text-sm text-burgundy font-normal leading-relaxed"
+                      >
+                        <Check className="w-4 h-4 text-oliveBrand shrink-0 mt-1" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
             </div>
           </div>
         </section>
 
-        {/* ==================== DOBRA 6: SOBRE A ELEN (FOTO NA POLTRONA DE COURO) ==================== */}
+        {/* ==================== DOBRA 7: SOBRE A ELEN + SELO GIRANDO SUAVEMENTE ==================== */}
         <section
           id="sobre"
-          className="bg-olive-editorial text-silkIvory py-16 sm:py-24"
+          className="bg-olive-editorial text-silkIvory py-18 sm:py-26 overflow-hidden"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
+              <Reveal
+                direction="left"
+                className="lg:col-span-7 space-y-6 order-2 lg:order-1"
+              >
                 <span className="text-[10.5px] uppercase tracking-[0.28em] text-nudeEmber font-medium block">
                   Quem Vai Cuidar de Você
                 </span>
@@ -656,7 +648,7 @@ export default function LandingPage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                  <div className="rounded-2xl bg-silkIvory/8 border border-silkIvory/15 p-4 space-y-1.5">
+                  <div className="rounded-2xl bg-silkIvory/8 border border-silkIvory/16 p-4 space-y-1.5 backdrop-blur-sm">
                     <Stethoscope className="w-4 h-4 text-nudeEmber" />
                     <p className="font-display text-lg text-silkIvory">
                       Olhar Funcional
@@ -665,7 +657,7 @@ export default function LandingPage() {
                       Exames e sintomas analisados juntos, na causa raiz.
                     </p>
                   </div>
-                  <div className="rounded-2xl bg-silkIvory/8 border border-silkIvory/15 p-4 space-y-1.5">
+                  <div className="rounded-2xl bg-silkIvory/8 border border-silkIvory/16 p-4 space-y-1.5 backdrop-blur-sm">
                     <Utensils className="w-4 h-4 text-nudeEmber" />
                     <p className="font-display text-lg text-silkIvory">
                       Rotina Real
@@ -674,7 +666,7 @@ export default function LandingPage() {
                       Comida de verdade, prazerosa e possível no dia a dia.
                     </p>
                   </div>
-                  <div className="rounded-2xl bg-silkIvory/8 border border-silkIvory/15 p-4 space-y-1.5">
+                  <div className="rounded-2xl bg-silkIvory/8 border border-silkIvory/16 p-4 space-y-1.5 backdrop-blur-sm">
                     <ShieldCheck className="w-4 h-4 text-nudeEmber" />
                     <p className="font-display text-lg text-silkIvory">
                       Sigilo &amp; Escuta
@@ -690,41 +682,46 @@ export default function LandingPage() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-7 py-3.5 rounded-full bg-silkIvory hover:bg-paperIvory text-burgundy text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center gap-2 transition shadow-soft"
+                    className="btn-luxury px-7 py-3.5 rounded-full bg-silkIvory hover:bg-paperIvory text-burgundy text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center gap-2 shadow-soft"
                   >
                     <span>Falar com a Elen</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
-                  <CircularSealEA
-                    color="#E9E5DE"
-                    className="w-24 h-24 hidden sm:block"
-                    idSuffix="about-elen"
-                  />
+                  <div className="hidden sm:block animate-spin-slow">
+                    <CircularSealEA
+                      color="#E9E5DE"
+                      className="w-24 h-24"
+                      idSuffix="about-elen"
+                    />
+                  </div>
                 </div>
-              </div>
+              </Reveal>
 
-              {/* Retrato Poltrona de Couro */}
-              <div className="lg:col-span-5 order-1 lg:order-2">
-                <div className="rounded-[30px] overflow-hidden shadow-luxury border border-silkIvory/20 aspect-[4/3] lg:aspect-[4/5]">
+              <Reveal
+                direction="right"
+                delayMs={100}
+                className="lg:col-span-5 order-1 lg:order-2"
+              >
+                <div className="group rounded-[32px] overflow-hidden shadow-luxury border border-silkIvory/20 aspect-[4/3] lg:aspect-[4/5]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/elen-chair.jpg"
                     alt="Elen Azambuja sorrindo em poltrona de couro com blazer marrom"
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
 
-        {/* ==================== DOBRA 7: ANAMNESE PRÉ-CONSULTA EM 5 PASSOS ==================== */}
+        {/* ==================== DOBRA 8: ANAMNESE PRÉ-CONSULTA EM 5 PASSOS ==================== */}
         <section
           id="pre-consulta"
-          className="py-16 sm:py-24 border-b border-silkIvory scroll-mt-20"
+          className="py-18 sm:py-26 border-b border-silkIvory scroll-mt-20"
         >
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <Reveal className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <div className="md:col-span-8 space-y-3">
                 <span className="text-[10.5px] uppercase tracking-[0.26em] text-blushed font-semibold block">
                   Passo 1 Antes do Seu Atendimento
@@ -743,28 +740,30 @@ export default function LandingPage() {
                 </p>
               </div>
               <div className="md:col-span-4">
-                <div className="rounded-[24px] overflow-hidden border border-silkIvory shadow-soft aspect-[4/3]">
+                <div className="group rounded-[26px] overflow-hidden border border-silkIvory shadow-soft aspect-[4/3]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/elen-curtains.jpg"
                     alt="Elen Azambuja pronta para analisar sua anamnese pré-consulta"
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
                 </div>
               </div>
-            </div>
+            </Reveal>
 
-            <PreConsultWizard />
+            <Reveal delayMs={100}>
+              <PreConsultWizard />
+            </Reveal>
           </div>
         </section>
 
-        {/* ==================== DOBRA 8: PERGUNTAS FREQUENTES ==================== */}
+        {/* ==================== DOBRA 9: PERGUNTAS FREQUENTES ==================== */}
         <section
           id="duvidas"
-          className="bg-silkIvory/40 py-16 sm:py-24 border-b border-silkIvory"
+          className="bg-silkIvory/40 py-18 sm:py-26 border-b border-silkIvory"
         >
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            <div className="text-center space-y-3">
+            <Reveal className="text-center space-y-3">
               <span className="text-[10.5px] uppercase tracking-[0.26em] text-sagebound font-semibold block">
                 Transparência &amp; Segurança
               </span>
@@ -774,67 +773,71 @@ export default function LandingPage() {
                   Frequentes
                 </span>
               </h2>
-            </div>
+            </Reveal>
 
-            <LandingFaq />
+            <Reveal delayMs={80}>
+              <LandingFaq />
+            </Reveal>
           </div>
         </section>
 
-        {/* ==================== DOBRA 9: CHAMADA FINAL (TERNO OFF-WHITE) ==================== */}
-        <section className="py-16 sm:py-24">
+        {/* ==================== DOBRA 10: CHAMADA FINAL CINEMATOGRÁFICA ==================== */}
+        <section className="py-18 sm:py-26">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[32px] bg-satin-burgundy text-silkIvory overflow-hidden shadow-luxury">
-              <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-                <div className="lg:col-span-7 p-8 sm:p-12 lg:p-14 space-y-6">
-                  <span className="text-[10px] uppercase tracking-[0.28em] text-nudeEmber font-medium block">
-                    Próximo Passo
-                  </span>
-                  <h2 className="font-display text-3xl sm:text-5xl text-silkIvory leading-[1.06]">
-                    Pronta para cuidar do seu corpo{' '}
-                    <span className="font-serif italic text-nudeEmber">
-                      com estratégia e leveza?
+            <Reveal direction="scale">
+              <div className="group rounded-[34px] bg-satin-burgundy text-silkIvory overflow-hidden shadow-luxury">
+                <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+                  <div className="lg:col-span-7 p-8 sm:p-12 lg:p-14 space-y-6">
+                    <span className="text-[10px] uppercase tracking-[0.28em] text-nudeEmber font-medium block">
+                      Próximo Passo
                     </span>
-                  </h2>
-                  <p className="text-sm sm:text-base text-silkIvory/85 font-light leading-relaxed max-w-xl">
-                    Tire suas dúvidas pelo WhatsApp ou já envie sua anamnese
-                    pré-consulta aqui mesmo na página. Será um prazer cuidar da
-                    sua saúde.
-                  </p>
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-                    <a
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-7 py-4 rounded-full bg-silkIvory hover:bg-paperIvory text-burgundy text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 transition shadow-soft"
-                    >
-                      <MessageCircle className="w-4 h-4 text-oliveBrand" />
-                      <span>Agendar no WhatsApp</span>
-                    </a>
-                    <a
-                      href="#pre-consulta"
-                      className="px-7 py-4 rounded-full border border-nudeEmber/60 hover:bg-silkIvory/10 text-silkIvory text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 transition"
-                    >
-                      <span>Preencher Pré-Consulta</span>
-                    </a>
+                    <h2 className="font-display text-3xl sm:text-5xl text-silkIvory leading-[1.06]">
+                      Pronta para cuidar do seu corpo{' '}
+                      <span className="font-serif italic text-nudeEmber">
+                        com estratégia e leveza?
+                      </span>
+                    </h2>
+                    <p className="text-sm sm:text-base text-silkIvory/85 font-light leading-relaxed max-w-xl">
+                      Tire suas dúvidas pelo WhatsApp ou já envie sua anamnese
+                      pré-consulta aqui mesmo na página. Será um prazer cuidar
+                      da sua saúde.
+                    </p>
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-luxury px-7 py-4 rounded-full bg-silkIvory hover:bg-paperIvory text-burgundy text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 shadow-soft"
+                      >
+                        <MessageCircle className="w-4 h-4 text-oliveBrand" />
+                        <span>Agendar no WhatsApp</span>
+                      </a>
+                      <a
+                        href="#pre-consulta"
+                        className="px-7 py-4 rounded-full border border-nudeEmber/60 hover:bg-silkIvory/10 text-silkIvory text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 transition"
+                      >
+                        <span>Preencher Pré-Consulta</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 h-72 sm:h-96 lg:h-full overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/elen-white-suit.jpg"
+                      alt="Nutricionista Elen Azambuja"
+                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
                   </div>
                 </div>
-
-                <div className="lg:col-span-5 h-72 sm:h-96 lg:h-full">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/elen-white-suit.jpg"
-                    alt="Nutricionista Elen Azambuja"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
       </main>
 
-      {/* ==================== RODAPÉ EDITORIAL LIMPO (ZERO LINKS DE LOGIN) ==================== */}
-      <footer className="bg-creamCard border-t border-silkIvory py-12">
+      {/* ==================== RODAPÉ EDITORIAL LIMPO (ZERO LOGINS) ==================== */}
+      <footer className="bg-creamCard border-t border-silkIvory py-12 pb-24 sm:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex flex-col items-center md:items-start gap-2">
             <OfficialLogoEA
@@ -871,6 +874,8 @@ export default function LandingPage() {
           </p>
         </div>
       </footer>
+
+      <FloatingActionDock />
     </div>
   );
 }

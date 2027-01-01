@@ -35,8 +35,8 @@
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-montserrat), -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --shadow-luxury: 0 22px 52px -14px rgba(66, 32, 31, 0.14);
-  --shadow-soft: 0 6px 24px rgba(66, 32, 31, 0.05);
+  --shadow-luxury: 0 24px 60px -16px rgba(66, 32, 31, 0.16);
+  --shadow-soft: 0 8px 28px rgba(66, 32, 31, 0.06);
 }
 
 * {
@@ -54,20 +54,21 @@ body {
   font-family: var(--font-montserrat), -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   margin: 0;
+  overflow-x: clip;
 }
 
-/* Superfícies Editoriais Oficiais da Marca */
+/* Superfícies Editoriais Oficiais da Marca com profundidade tátil */
 .bg-satin-burgundy {
   background:
-    radial-gradient(ellipse at 18% 20%, rgba(124, 64, 76, 0.56) 0%, transparent 56%),
-    radial-gradient(ellipse at 86% 84%, rgba(152, 112, 74, 0.22) 0%, transparent 52%),
+    radial-gradient(ellipse at 18% 18%, rgba(124, 64, 76, 0.58) 0%, transparent 56%),
+    radial-gradient(ellipse at 86% 84%, rgba(152, 112, 74, 0.24) 0%, transparent 52%),
     linear-gradient(140deg, #2D1112 0%, #4C1E22 48%, #2E1113 100%);
 }
 
 .bg-olive-editorial {
   background:
-    radial-gradient(circle at 22% 18%, rgba(138, 130, 102, 0.44) 0%, transparent 56%),
-    radial-gradient(circle at 85% 88%, rgba(193, 162, 152, 0.16) 0%, transparent 46%),
+    radial-gradient(circle at 20% 18%, rgba(138, 130, 102, 0.46) 0%, transparent 56%),
+    radial-gradient(circle at 86% 86%, rgba(193, 162, 152, 0.18) 0%, transparent 48%),
     linear-gradient(150deg, #5D5F50 0%, #4F5044 58%, #3B3C32 100%);
 }
 
@@ -83,6 +84,27 @@ body {
     linear-gradient(145deg, #7C7358 0%, #635B45 60%, #4B4636 100%);
 }
 
+/* Textura orgânica sutil de papel editorial */
+.bg-paper-editorial {
+  background-color: #F5F2EC;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgba(193, 162, 152, 0.16) 0%, transparent 52%),
+    radial-gradient(ellipse at 92% 28%, rgba(124, 115, 88, 0.10) 0%, transparent 46%);
+}
+
+/* Superfície glassmórfica creme sobre fotos */
+.glass-ivory {
+  background: rgba(250, 248, 244, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-burgundy {
+  background: rgba(42, 18, 18, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -91,10 +113,12 @@ body {
   scrollbar-width: none;
 }
 
+/* ==================== SISTEMA DE ANIMAÇÕES DE LUXO ==================== */
+
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -102,8 +126,163 @@ body {
   }
 }
 
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes sheenSlide {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
 .animate-fade-in {
-  animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: fadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-1 {
+  animation: heroReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+}
+.animate-hero-2 {
+  animation: heroReveal 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+.animate-hero-3 {
+  animation: heroReveal 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+.animate-hero-4 {
+  animation: heroReveal 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+}
+
+.animate-spin-slow {
+  animation: slowSpin 34s linear infinite;
+}
+
+.animate-float-gentle {
+  animation: gentleFloat 6.5s ease-in-out infinite;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Botão editorial com brilho suave deslizante no hover */
+.btn-luxury {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
+}
+
+.btn-luxury::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(233, 229, 222, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn-luxury:hover {
+  transform: translateY(-2px);
+}
+
+.btn-luxury:hover::after {
+  animation: sheenSlide 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Card editorial com elevação suave */
+.card-luxury {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.card-luxury:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 56px -18px rgba(66, 32, 31, 0.16);
+  border-color: rgba(193, 162, 152, 0.85);
+}
+
+/* Acordeão com transição suave de altura */
+.accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-grid[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-hero-1,
+  .animate-hero-2,
+  .animate-hero-3,
+  .animate-hero-4,
+  .animate-spin-slow,
+  .animate-float-gentle,
+  .marquee-track {
+    animation: none !important;
+  }
+  .btn-luxury:hover,
+  .card-luxury:hover {
+    transform: none !important;
+  }
 }
 
 /* Impressão limpa de Receituário / Plano Alimentar */

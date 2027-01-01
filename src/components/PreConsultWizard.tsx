@@ -119,6 +119,11 @@ export function PreConsultWizard({
     e.preventDefault();
     setErrorMsg(null);
 
+    if (step < STEPS.length) {
+      goNext();
+      return;
+    }
+
     if (patientName.trim().length < 2) {
       setErrorMsg('Por favor, informe seu nome completo no Passo 1.');
       setStep(1);
@@ -913,20 +918,22 @@ export function PreConsultWizard({
 
           {step < STEPS.length ? (
             <button
+              key="wizard-next"
               type="button"
               id="wizard-next-btn"
               onClick={goNext}
-              className="px-7 py-3.5 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 transition shadow-soft cursor-pointer"
+              className="btn-luxury px-7 py-3.5 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 shadow-soft cursor-pointer"
             >
               <span>Próximo Passo ({step + 1}/{STEPS.length})</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
             <button
+              key="wizard-submit"
               type="submit"
               id="wizard-submit-btn"
               disabled={submitting}
-              className="px-8 py-4 rounded-full bg-burgundy hover:bg-burgundyDeep disabled:opacity-60 text-silkIvory text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 transition shadow-luxury cursor-pointer"
+              className="btn-luxury px-8 py-4 rounded-full bg-burgundy hover:bg-burgundyDeep disabled:opacity-60 text-silkIvory text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 shadow-luxury cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>

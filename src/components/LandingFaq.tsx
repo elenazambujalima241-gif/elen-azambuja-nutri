@@ -39,34 +39,40 @@ export function LandingFaq() {
   const [openIndex, setOpenIndex] = useState<number>(0);
 
   return (
-    <div className="divide-y divide-silkIvory rounded-[26px] bg-creamCard border border-silkIvory shadow-soft overflow-hidden">
+    <div className="divide-y divide-silkIvory rounded-[28px] bg-creamCard border border-silkIvory shadow-soft overflow-hidden">
       {FAQ_ITEMS.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
-          <div key={item.q}>
+          <div key={item.q} className="transition-colors">
             <button
               type="button"
               id={`faq-toggle-${idx}`}
               aria-expanded={isOpen}
               onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-              className="w-full px-6 sm:px-8 py-5 flex items-center justify-between gap-4 text-left hover:bg-paperIvory/70 transition cursor-pointer"
+              className="w-full px-6 sm:px-8 py-5 flex items-center justify-between gap-4 text-left hover:bg-paperIvory/75 transition cursor-pointer"
             >
               <span className="font-display text-lg sm:text-xl text-burgundy leading-snug">
                 {item.q}
               </span>
-              <ChevronDown
-                className={`w-4 h-4 text-blushed shrink-0 transition-transform duration-300 ${
-                  isOpen ? 'rotate-180' : ''
+              <span
+                className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${
+                  isOpen
+                    ? 'bg-burgundy border-burgundy text-silkIvory rotate-180'
+                    : 'bg-paperIvory border-silkIvory text-blushed'
                 }`}
-              />
+              >
+                <ChevronDown className="w-4 h-4" />
+              </span>
             </button>
-            {isOpen && (
-              <div className="px-6 sm:px-8 pb-6 pt-0.5 animate-fade-in">
-                <p className="text-sm text-oliveDeep/90 font-light leading-relaxed max-w-3xl">
-                  {item.a}
-                </p>
+            <div className="accordion-grid" data-open={isOpen ? 'true' : 'false'}>
+              <div className="accordion-inner">
+                <div className="px-6 sm:px-8 pb-6 pt-0.5">
+                  <p className="text-sm text-oliveDeep/90 font-light leading-relaxed max-w-3xl">
+                    {item.a}
+                  </p>
+                </div>
               </div>
-            )}
+            </div>
           </div>
         );
       })}
