@@ -18,6 +18,7 @@ export function PreConsultPage() {
   const initialEmail = searchParams.get('email') ?? '';
   const initialPhone = searchParams.get('telefone') ?? '';
   const initialConsultDate = searchParams.get('data') ?? '';
+  const appointmentToken = searchParams.get('token') ?? '';
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     'Olá, Elen! Estou preenchendo minha Anamnese Pré-Consulta e tenho uma dúvida.',
@@ -60,7 +61,9 @@ export function PreConsultPage() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-8 space-y-3">
             <span className="text-[10px] uppercase tracking-[0.26em] text-blushed font-semibold block">
-              Preparação para o Seu Atendimento
+              {initialConsultDate
+                ? `Preparação para sua consulta • ${initialConsultDate}`
+                : 'Preparação para o Seu Atendimento'}
             </span>
             <h1 className="font-display text-3xl sm:text-5xl text-burgundy leading-[1.08]">
               Conte sua história{' '}
@@ -91,6 +94,7 @@ export function PreConsultPage() {
           initialEmail={initialEmail}
           initialPhone={initialPhone}
           initialConsultDate={initialConsultDate}
+          appointmentToken={appointmentToken}
         />
 
         <footer className="pt-4 pb-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-feathers border-t border-silkIvory">

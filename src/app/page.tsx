@@ -3,10 +3,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import {
   ArrowDown,
-  ArrowRight,
   ArrowUpRight,
   Check,
-  ClipboardList,
   MessageCircle,
   ShieldCheck,
   Sparkles,
@@ -27,7 +25,6 @@ import {
 } from '@/components/MotionPrimitives';
 import { SpecialtyShowcase } from '@/components/SpecialtyShowcase';
 import { AppExperienceShowcase } from '@/components/AppExperienceShowcase';
-import { PreConsultWizard } from '@/components/PreConsultWizard';
 import { LandingFaq } from '@/components/LandingFaq';
 import {
   INSTAGRAM_HANDLE,
@@ -38,7 +35,7 @@ import {
 export const metadata: Metadata = {
   title: 'Elen Azambuja — Nutricionista Especialista em Saúde da Mulher',
   description:
-    'Acompanhamento nutricional clínico e individualizado para Endometriose, Lipedema, SOP e Ciclo Menstrual. Sem terrorismo nutricional. Preencha sua anamnese pré-consulta.',
+    'Acompanhamento nutricional clínico e individualizado para Endometriose, Lipedema, SOP e Ciclo Menstrual. Sem terrorismo nutricional. Agende sua consulta.',
   openGraph: {
     title: 'Elen Azambuja — Nutricionista | Saúde da Mulher',
     description:
@@ -84,13 +81,13 @@ const PAIN_SIGNS = [
 const JOURNEY_STEPS = [
   {
     step: '01',
-    title: 'Anamnese Pré-Consulta (em 5 passos aqui na página)',
-    desc: 'Antes do nosso encontro, você responde com calma sobre ciclo, sintomas, intestino e rotina. Eu estudo o seu caso antes de começarmos.',
+    title: 'Agendamento & Link Exclusivo Pré-Consulta',
+    desc: 'Você agenda seu horário pelo WhatsApp e recebe o seu link exclusivo da Anamnese Pré-Consulta para preencher com calma antes do encontro.',
   },
   {
     step: '02',
     title: 'Consulta Clínica Profunda (Online ou Presencial)',
-    desc: 'Escuta sem pressa e sem julgamentos. Investigamos a causa raiz dos seus sintomas e fazemos a leitura funcional dos seus exames.',
+    desc: 'Eu já chego conhecendo seu histórico. Sem pressa e sem julgamentos, investigamos a raiz dos seus sintomas e fazemos a leitura funcional dos seus exames.',
   },
   {
     step: '03',
@@ -130,7 +127,7 @@ export default function LandingPage() {
     <div className="min-h-screen bg-paper-editorial text-burgundy flex flex-col selection:bg-nudeEmber/40 selection:text-burgundy">
       <ScrollProgressBar />
 
-      {/* ==================== HEADER EDITORIAL MINIMALISTA (ZERO LOGINS) ==================== */}
+      {/* ==================== HEADER EDITORIAL MINIMALISTA (ZERO LOGINS / ZERO FORM PÚBLICO) ==================== */}
       <header className="sticky top-0 z-40 glass-ivory border-b border-silkIvory/90">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3 shrink-0 group">
@@ -174,6 +171,12 @@ export default function LandingPage() {
               O Método
             </a>
             <a
+              href="#como-funciona"
+              className="whitespace-nowrap hover:text-burgundy transition"
+            >
+              Como Funciona
+            </a>
+            <a
               href="#sobre"
               className="whitespace-nowrap hover:text-burgundy transition"
             >
@@ -187,24 +190,15 @@ export default function LandingPage() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <a
-              href="#pre-consulta"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-nudeEmber text-burgundy hover:bg-silkIvory/80 text-[10px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition"
-            >
-              <ClipboardList className="w-3.5 h-3.5 text-blushed" />
-              <span>Pré-Consulta</span>
-            </a>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-luxury px-4 sm:px-5 py-2.5 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10px] font-semibold uppercase tracking-[0.18em] inline-flex items-center gap-1.5 whitespace-nowrap shadow-soft"
-            >
-              <span>Agendar</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-luxury px-5 py-2.5 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10px] font-semibold uppercase tracking-[0.18em] inline-flex items-center gap-1.5 whitespace-nowrap shadow-soft shrink-0"
+          >
+            <span>Agendar Consulta</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
         </div>
       </header>
 
@@ -238,22 +232,22 @@ export default function LandingPage() {
 
                 <div className="animate-hero-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
                   <a
-                    id="hero-cta-preconsulta"
-                    href="#pre-consulta"
-                    className="btn-luxury px-7 py-4 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2.5 shadow-luxury"
-                  >
-                    <span>Preencher Anamnese Pré-Consulta</span>
-                    <ArrowDown className="w-4 h-4" />
-                  </a>
-                  <a
                     id="hero-cta-whatsapp"
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="btn-luxury px-8 py-4 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2.5 shadow-luxury"
+                  >
+                    <MessageCircle className="w-4 h-4 text-nudeEmber" />
+                    <span>Agendar Minha Consulta</span>
+                  </a>
+                  <a
+                    id="hero-cta-metodo"
+                    href="#metodo"
                     className="btn-luxury px-7 py-4 rounded-full bg-creamCard hover:bg-silkIvory border border-nudeEmber text-burgundy text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2"
                   >
-                    <MessageCircle className="w-4 h-4 text-oliveBrand" />
-                    <span>Agendar pelo WhatsApp</span>
+                    <span>Conhecer o Método</span>
+                    <ArrowDown className="w-4 h-4 text-blushed" />
                   </a>
                 </div>
 
@@ -289,7 +283,6 @@ export default function LandingPage() {
               {/* Coluna Retrato Editorial — Moldura Arquitetônica + Cartão Flutuante */}
               <div className="lg:col-span-5 order-1 lg:order-2 animate-hero-2">
                 <div className="relative group">
-                  {/* Borda arquitetônica deslocada sutil (profundidade editorial) */}
                   <div
                     aria-hidden="true"
                     className="hidden sm:block absolute -inset-2.5 rounded-[38px] border border-nudeEmber/45 translate-x-2 translate-y-2 pointer-events-none transition-transform duration-700 group-hover:translate-x-3 group-hover:translate-y-3"
@@ -329,7 +322,7 @@ export default function LandingPage() {
                   </div>
 
                   {/* Cartão editorial flutuante suave (desktop) */}
-                  <div className="hidden lg:flex animate-float-gentle absolute -left-8 top-10 glass-ivory border border-nudeEmber/50 rounded-2xl px-4 py-3 shadow-luxury items-center gap-3 max-w-[230px]">
+                  <div className="hidden lg:flex animate-float-gentle absolute -left-8 top-10 glass-ivory border border-nudeEmber/50 rounded-2xl px-4 py-3 shadow-luxury items-center gap-3 max-w-[235px]">
                     <div className="w-9 h-9 rounded-xl bg-burgundy text-silkIvory flex items-center justify-center shrink-0">
                       <Sparkles className="w-4 h-4 text-nudeEmber" />
                     </div>
@@ -338,7 +331,7 @@ export default function LandingPage() {
                         Atenção Individual
                       </span>
                       <span className="font-display text-sm text-burgundy">
-                        Análise Pré-Consulta Inclusa
+                        Estudo Pré-Consulta Incluso
                       </span>
                     </div>
                   </div>
@@ -347,11 +340,10 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Faixa Editorial Contínua Animada */}
           <EditorialMarquee />
         </section>
 
-        {/* ==================== DOBRA 2: IDENTIFICAÇÃO DE DORES (CARDS COM ELEVAÇÃO) ==================== */}
+        {/* ==================== DOBRA 2: IDENTIFICAÇÃO DE DORES ==================== */}
         <section
           id="sinais"
           className="bg-silkIvory/45 border-b border-silkIvory py-18 sm:py-26"
@@ -402,11 +394,13 @@ export default function LandingPage() {
                   estratégia pensada para a fisiologia feminina.&rdquo;
                 </p>
                 <a
-                  href="#pre-consulta"
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-luxury px-6 py-3.5 rounded-full bg-oliveBrand hover:bg-oliveDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-[0.2em] inline-flex items-center gap-2 shrink-0 shadow-soft"
                 >
-                  <span>Contar Meu Caso</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Agendar Consulta</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
             </Reveal>
@@ -497,8 +491,8 @@ export default function LandingPage() {
                       Acompanhamento de Ponta a Ponta
                     </p>
                     <p className="text-xs text-oliveDeep/85 font-light mt-0.5">
-                      Do estudo pré-consulta até o suporte contínuo no seu
-                      aplicativo exclusivo.
+                      Do link exclusivo de pré-consulta até o suporte contínuo
+                      no seu aplicativo.
                     </p>
                   </div>
                 </div>
@@ -715,49 +709,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ==================== DOBRA 8: ANAMNESE PRÉ-CONSULTA EM 5 PASSOS ==================== */}
-        <section
-          id="pre-consulta"
-          className="py-18 sm:py-26 border-b border-silkIvory scroll-mt-20"
-        >
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            <Reveal className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-              <div className="md:col-span-8 space-y-3">
-                <span className="text-[10.5px] uppercase tracking-[0.26em] text-blushed font-semibold block">
-                  Passo 1 Antes do Seu Atendimento
-                </span>
-                <h2 className="font-display text-3xl sm:text-5xl text-burgundy leading-[1.08]">
-                  Preencha sua{' '}
-                  <span className="font-serif italic text-blushed">
-                    Anamnese Pré-Consulta
-                  </span>
-                </h2>
-                <p className="text-sm sm:text-base text-oliveDeep/90 font-light leading-relaxed">
-                  Responda em <strong>5 passos rápidos</strong> — sem precisar
-                  criar conta ou senha. Assim que você enviar, suas informações
-                  chegam diretamente e com sigilo para a Elen analisar antes da
-                  sua consulta.
-                </p>
-              </div>
-              <div className="md:col-span-4">
-                <div className="group rounded-[26px] overflow-hidden border border-silkIvory shadow-soft aspect-[4/3]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/elen-curtains.jpg"
-                    alt="Elen Azambuja pronta para analisar sua anamnese pré-consulta"
-                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal delayMs={100}>
-              <PreConsultWizard />
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ==================== DOBRA 9: PERGUNTAS FREQUENTES ==================== */}
+        {/* ==================== DOBRA 8: PERGUNTAS FREQUENTES ==================== */}
         <section
           id="duvidas"
           className="bg-silkIvory/40 py-18 sm:py-26 border-b border-silkIvory"
@@ -781,7 +733,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ==================== DOBRA 10: CHAMADA FINAL CINEMATOGRÁFICA ==================== */}
+        {/* ==================== DOBRA 9: CHAMADA FINAL CINEMATOGRÁFICA ==================== */}
         <section className="py-18 sm:py-26">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <Reveal direction="scale">
@@ -798,25 +750,19 @@ export default function LandingPage() {
                       </span>
                     </h2>
                     <p className="text-sm sm:text-base text-silkIvory/85 font-light leading-relaxed max-w-xl">
-                      Tire suas dúvidas pelo WhatsApp ou já envie sua anamnese
-                      pré-consulta aqui mesmo na página. Será um prazer cuidar
-                      da sua saúde.
+                      Chame no WhatsApp para tirar suas dúvidas e reservar o seu
+                      horário. Assim que a consulta for confirmada, você recebe
+                      o seu link exclusivo de preparação pré-consulta.
                     </p>
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
                       <a
                         href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-luxury px-7 py-4 rounded-full bg-silkIvory hover:bg-paperIvory text-burgundy text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 shadow-soft"
+                        className="btn-luxury px-8 py-4 rounded-full bg-silkIvory hover:bg-paperIvory text-burgundy text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 shadow-soft"
                       >
                         <MessageCircle className="w-4 h-4 text-oliveBrand" />
-                        <span>Agendar no WhatsApp</span>
-                      </a>
-                      <a
-                        href="#pre-consulta"
-                        className="px-7 py-4 rounded-full border border-nudeEmber/60 hover:bg-silkIvory/10 text-silkIvory text-[11px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 transition"
-                      >
-                        <span>Preencher Pré-Consulta</span>
+                        <span>Agendar Minha Consulta no WhatsApp</span>
                       </a>
                     </div>
                   </div>
@@ -836,7 +782,7 @@ export default function LandingPage() {
         </section>
       </main>
 
-      {/* ==================== RODAPÉ EDITORIAL LIMPO (ZERO LOGINS) ==================== */}
+      {/* ==================== RODAPÉ EDITORIAL LIMPO (ZERO LOGINS / ZERO FORM PÚBLICO) ==================== */}
       <footer className="bg-creamCard border-t border-silkIvory py-12 pb-24 sm:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex flex-col items-center md:items-start gap-2">

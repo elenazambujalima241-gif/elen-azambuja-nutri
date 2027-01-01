@@ -4,7 +4,6 @@ import type { Metadata } from 'next';
 import {
   ArrowRight,
   ArrowUpRight,
-  ClipboardList,
   Globe,
   MessageCircle,
 } from 'lucide-react';
@@ -23,7 +22,7 @@ import {
 export const metadata: Metadata = {
   title: 'Elen Azambuja — Nutricionista | Saúde da Mulher',
   description:
-    'Agende sua consulta ou preencha a anamnese pré-consulta. Nutrição clínica para Endometriose, Lipedema, SOP e Ciclo Menstrual.',
+    'Agende sua consulta nutricional em Saúde da Mulher. Endometriose, Lipedema, SOP e Ciclo Menstrual sem terrorismo nutricional.',
   openGraph: {
     title: 'Elen Azambuja — Nutricionista | Saúde da Mulher',
     description:
@@ -36,8 +35,8 @@ export const metadata: Metadata = {
 const JOURNEY_STEPS = [
   {
     step: '01',
-    title: 'Anamnese Pré-Consulta em 5 Passos',
-    desc: 'Você responde antes do encontro (sem precisar de senha) para eu chegar conhecendo seu ciclo, rotina e sintomas.',
+    title: 'Agendamento & Link Exclusivo Pré-Consulta',
+    desc: 'Você confirma seu horário pelo WhatsApp e recebe o seu link exclusivo da Anamnese Pré-Consulta para preencher antes do encontro.',
   },
   {
     step: '02',
@@ -67,7 +66,7 @@ export default function InstagramBioPage() {
       </div>
 
       <main className="max-w-[540px] mx-auto px-4 sm:px-5 pt-5 pb-14 space-y-6">
-        {/* 1. CAPA EDITORIAL HERO COM FOTO REAL + CONTRASTE REFORÇADO */}
+        {/* 1. CAPA EDITORIAL HERO COM FOTO REAL */}
         <section
           aria-label="Apresentação Elen Azambuja"
           className="animate-hero-1 group relative rounded-[30px] overflow-hidden shadow-luxury border border-burgundy/10 bg-burgundyDeep"
@@ -141,7 +140,7 @@ export default function InstagramBioPage() {
           </div>
         </section>
 
-        {/* 2. BOTÕES DE AÇÃO PRINCIPAIS COM MICRO-ANIMAÇÕES (ZERO LOGINS) */}
+        {/* 2. BOTÕES DE AÇÃO PRINCIPAIS — ZERO LOGINS E ZERO FORM EXPOSTO */}
         <section aria-label="Acesso rápido" className="space-y-3">
           <a
             id="bio-cta-whatsapp"
@@ -174,35 +173,9 @@ export default function InstagramBioPage() {
           </a>
 
           <Link
-            id="bio-cta-anamnese"
-            href="/anamnese"
-            className="animate-hero-3 btn-luxury group block rounded-[24px] bg-olive-editorial text-silkIvory px-6 py-4.5 shadow-soft border border-oliveBrand/40"
-          >
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-4 min-w-0">
-                <div className="w-11 h-11 rounded-2xl bg-silkIvory/12 border border-silkIvory/20 flex items-center justify-center shrink-0">
-                  <ClipboardList className="w-5 h-5 text-silkIvory" />
-                </div>
-                <div className="min-w-0">
-                  <span className="text-[9.5px] uppercase tracking-[0.24em] text-nudeEmber font-medium block">
-                    Formulário em 5 Passos
-                  </span>
-                  <span className="font-display text-lg sm:text-xl tracking-[0.03em] text-silkIvory block mt-0.5 leading-tight">
-                    Preencher Anamnese Pré-Consulta
-                  </span>
-                  <span className="text-xs text-silkIvory/80 font-light block mt-0.5">
-                    Acesso direto sem senha • Enviada com sigilo para a Elen
-                  </span>
-                </div>
-              </div>
-              <ArrowRight className="w-4 h-4 text-nudeEmber shrink-0 transition-transform group-hover:translate-x-1" />
-            </div>
-          </Link>
-
-          <Link
             id="bio-cta-site"
             href="/"
-            className="animate-hero-4 card-luxury group block rounded-[24px] bg-creamCard text-burgundy px-6 py-4.5 shadow-soft border border-silkIvory"
+            className="animate-hero-3 card-luxury group block rounded-[24px] bg-creamCard text-burgundy px-6 py-4.5 shadow-soft border border-silkIvory"
           >
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-4 min-w-0">

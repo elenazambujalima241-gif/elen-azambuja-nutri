@@ -22,8 +22,8 @@ const FAQ_ITEMS: FaqItem[] = [
     a: 'De forma alguma. Meu trabalho é totalmente livre de terrorismo nutricional. Mudanças só acontecem quando fazem sentido clínico para reduzir sua dor, estufamento ou inflamação — sempre com substituições prazerosas, possíveis e adaptadas à sua rotina.',
   },
   {
-    q: 'Por que preencher a Anamnese Pré-Consulta aqui na página antes do encontro?',
-    a: 'Porque eu leio suas respostas antes mesmo de nos encontrarmos. Assim, não perdemos preciosos minutos de consulta preenchendo ficha básica e já vamos direto ao ponto: entender a raiz dos seus sintomas e montar sua estratégia.',
+    q: 'Como funciona a Anamnese Pré-Consulta depois que eu agendo?',
+    a: 'Assim que confirmamos o seu horário pelo WhatsApp, eu envio seu link exclusivo e sigiloso de Anamnese Pré-Consulta. Você responde em 5 passos rápidos antes do encontro e eu estudo cada detalhe antecipadamente para irmos direto ao ponto.',
   },
   {
     q: 'O que está incluso no acompanhamento após a consulta?',

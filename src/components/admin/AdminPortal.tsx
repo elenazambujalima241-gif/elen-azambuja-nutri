@@ -186,9 +186,13 @@ export function AdminPortal() {
   const [editExamVal, setEditExamVal] = useState('');
   const [editExamNote, setEditExamNote] = useState('');
 
-  // Add Appointment form
+  // Add Appointment form (suporta Nova Cliente ou Paciente já cadastrada)
+  const [apptMode, setApptMode] = useState<'guest' | 'patient'>('guest');
   const [apptPatientId, setApptPatientId] = useState('');
-  const [apptTitle, setApptTitle] = useState('Retorno Nutricional');
+  const [apptGuestName, setApptGuestName] = useState('');
+  const [apptGuestPhone, setApptGuestPhone] = useState('');
+  const [apptGuestEmail, setApptGuestEmail] = useState('');
+  const [apptTitle, setApptTitle] = useState('Primeira Consulta Nutricional');
   const [apptDate, setApptDate] = useState('');
   const [apptTime, setApptTime] = useState('14:30');
   const [apptModality, setApptModality] = useState<'On-line' | 'Presencial'>(
@@ -196,6 +200,8 @@ export function AdminPortal() {
   );
   const [apptUrl, setApptUrl] = useState('');
   const [apptNotes, setApptNotes] = useState('');
+  const [lastGeneratedAppt, setLastGeneratedAppt] =
+    useState<AppointmentItem | null>(null);
 
   // Invite Patient Modal
   const [inviteModalOpen, setInviteModalOpen] = useState(false);
@@ -401,11 +407,15 @@ export function AdminPortal() {
 
     const nameMap = new Map(pList.map((p) => [p.id, p]));
     setAllAppointments(
-      ((apptRes.data as AppointmentItem[]) || []).map((a) => ({
-        ...a,
-        patient_name: nameMap.get(a.patient_id)?.full_name || 'Paciente',
-        patient_phone: nameMap.get(a.patient_id)?.phone || null,
-      }))
+      ((apptRes.data as AppointmentItem[]) || []).map((a) => {
+        const linked = a.patient_id ? nameMap.get(a.patient_id) : undefined;
+        return {
+          ...a,
+          patient_name: linked?.full_name || a.guest_name || 'Cliente',
+          patient_phone: linked?.phone || a.guest_phone || null,
+          patient_email: linked?.email || a.guest_email || null,
+        };
+      })
     );
 
     const examsRaw = examRes.data || [];
@@ -803,20 +813,87 @@ export function AdminPortal() {
     showToast('Exame removido.');
   };
 
+  const buildAppointmentAnamnesisUrl = (appt: AppointmentItem) => {
+    const origin =
+      typeof window !== 'undefined'
+        ? window.location.origin
+        : 'https://elen-azambuja-nutri.vercel.app';
+    const params = new URLSearchParams();
+    if (appt.anamnesis_token) params.set('token', appt.anamnesis_token);
+    const name = appt.patient_name || appt.guest_name || '';
+    const phone = appt.patient_phone || appt.guest_phone || '';
+    const email = appt.patient_email || appt.guest_email || '';
+    const dateLabel = `${formatISODateToBR(appt.scheduled_date)}${
+      appt.scheduled_time ? ` às ${appt.scheduled_time}` : ''
+    }`;
+    if (name.trim()) params.set('nome', name.trim());
+    if (dateLabel.trim()) params.set('data', dateLabel.trim());
+    if (phone.trim()) params.set('telefone', phone.trim());
+    if (email.trim()) params.set('email', email.trim());
+    return `${origin}/anamnese?${params.toString()}`;
+  };
+
+  const buildAppointmentWhatsAppUrl = (appt: AppointmentItem) => {
+    const link = buildAppointmentAnamnesisUrl(appt);
+    const name = appt.patient_name || appt.guest_name || '';
+    const greeting = name.trim() ? `Olá, ${name.trim()}!` : 'Olá!';
+    const dateLabel = `${formatISODateToBR(appt.scheduled_date)}${
+      appt.scheduled_time ? ` às ${appt.scheduled_time}` : ''
+    }`;
+    const msg = `${greeting} Sua consulta (${appt.title} — ${appt.modality}) está confirmada para ${dateLabel}.\n\nPara que eu possa estudar o seu caso com atenção antes do nosso encontro, por favor preencha sua Anamnese Pré-Consulta neste link exclusivo (não precisa criar senha):\n\n${link}\n\nAssim que enviar, suas respostas chegam direto para mim com sigilo total. Até breve!`;
+    const cleanPhone = (appt.patient_phone || appt.guest_phone || '').replace(
+      /\D/g,
+      ''
+    );
+    const waTarget = cleanPhone
+      ? cleanPhone.startsWith('55')
+        ? cleanPhone
+        : `55${cleanPhone}`
+      : '';
+    return `https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}`;
+  };
+
+  const handleCopyApptAnamnesisLink = async (appt: AppointmentItem) => {
+    const url = buildAppointmentAnamnesisUrl(appt);
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(
+        `Link exclusivo de Anamnese de ${appt.patient_name || 'sua paciente'} copiado!`
+      );
+    } catch {
+      showToast(url);
+    }
+  };
+
   const handleCreateAppointment = async (
     e: React.FormEvent,
     targetPatientId?: string
   ) => {
     e.preventDefault();
-    const pid = targetPatientId || apptPatientId || selectedPatient?.id;
-    if (!pid) return;
+    const isGuest = !targetPatientId && apptMode === 'guest';
+    const pid = isGuest ? null : targetPatientId || apptPatientId || selectedPatient?.id || null;
+
+    if (isGuest && apptGuestName.trim().length < 2) {
+      showToast('Informe o nome da cliente para agendar e gerar o link da anamnese.');
+      return;
+    }
+    if (!isGuest && !pid) {
+      showToast('Selecione uma paciente cadastrada ou alterne para "Nova Cliente".');
+      return;
+    }
+
     const supabase = createClient();
 
     const { data, error } = await supabase
       .from('appointments')
       .insert({
         patient_id: pid,
-        title: apptTitle.trim() || 'Retorno Nutricional',
+        guest_name: isGuest ? apptGuestName.trim() : '',
+        guest_phone: isGuest ? apptGuestPhone.trim() : '',
+        guest_email: isGuest ? apptGuestEmail.trim() : '',
+        title:
+          apptTitle.trim() ||
+          (isGuest ? 'Primeira Consulta Nutricional' : 'Retorno Nutricional'),
         scheduled_date: apptDate,
         scheduled_time: apptTime.trim() || '14:30',
         modality: apptModality,
@@ -832,11 +909,12 @@ export function AdminPortal() {
       return;
     }
 
-    const pObj = patients.find((p) => p.id === pid);
+    const pObj = pid ? patients.find((p) => p.id === pid) : undefined;
     const created: AppointmentItem = {
       ...(data as AppointmentItem),
-      patient_name: pObj?.full_name || 'Paciente',
-      patient_phone: pObj?.phone || null,
+      patient_name: pObj?.full_name || apptGuestName.trim() || 'Cliente',
+      patient_phone: pObj?.phone || apptGuestPhone.trim() || null,
+      patient_email: pObj?.email || apptGuestEmail.trim() || null,
     };
 
     setAllAppointments((prev) =>
@@ -844,12 +922,18 @@ export function AdminPortal() {
         a.scheduled_date.localeCompare(b.scheduled_date)
       )
     );
-    if (selectedPatient?.id === pid) {
+    if (pid && selectedPatient?.id === pid) {
       setSelAppointments((prev) => [...prev, created]);
     }
+    setLastGeneratedAppt(created);
+    setApptGuestName('');
+    setApptGuestPhone('');
+    setApptGuestEmail('');
     setApptUrl('');
     setApptNotes('');
-    showToast('Consulta agendada e sincronizada com o portal da paciente!');
+    showToast(
+      `Consulta agendada! Link exclusivo de Anamnese gerado para ${created.patient_name}.`
+    );
   };
 
   const handleUpdateApptStatus = async (
@@ -1506,52 +1590,58 @@ export function AdminPortal() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                   <button
                     type="button"
-                    onClick={() => setSection('preconsultas')}
+                    onClick={() => setSection('agenda')}
                     className="text-left rounded-[22px] bg-satin-burgundy text-silkIvory p-5 shadow-soft hover:translate-y-[-2px] transition flex flex-col justify-between gap-4 cursor-pointer"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] uppercase tracking-[0.22em] text-nudeEmber font-semibold">
                         Passo 01
                       </span>
-                      {newPreConsultsCount > 0 && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-nudeEmber text-burgundyDeep text-[10px] font-bold">
-                          {newPreConsultsCount} nova(s)
-                        </span>
-                      )}
+                      <span className="px-2.5 py-0.5 rounded-full bg-silkIvory/15 text-silkIvory text-[10px] font-semibold">
+                        {upcomingAppointments.length} agendadas
+                      </span>
                     </div>
                     <div>
                       <p className="font-display text-xl text-silkIvory">
-                        Ler Pré-Consultas
+                        Agendar &amp; Gerar Link
                       </p>
                       <p className="text-xs text-silkIvory/80 font-light mt-1">
-                        Veja o que a paciente respondeu nos 5 passos antes do
-                        atendimento.
+                        Agende a consulta e o sistema cria na hora o link
+                        exclusivo da Anamnese para mandar no WhatsApp.
                       </p>
                     </div>
                     <span className="text-[10.5px] uppercase tracking-[0.18em] text-nudeEmber font-semibold inline-flex items-center gap-1">
-                      Abrir ({preConsults.length}) <ArrowRight className="w-3.5 h-3.5" />
+                      Ir para Agenda <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </button>
 
                   <button
                     type="button"
-                    onClick={() => setInviteModalOpen(true)}
+                    onClick={() => setSection('preconsultas')}
                     className="text-left rounded-[22px] bg-paperIvory border border-silkIvory hover:border-nudeEmber p-5 transition flex flex-col justify-between gap-4 cursor-pointer"
                   >
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-blushed font-semibold">
-                      Passo 02
-                    </span>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] uppercase tracking-[0.22em] text-blushed font-semibold">
+                        Passo 02
+                      </span>
+                      {newPreConsultsCount > 0 && (
+                        <span className="px-2.5 py-0.5 rounded-full bg-blushed text-silkIvory text-[10px] font-bold">
+                          {newPreConsultsCount} nova(s)
+                        </span>
+                      )}
+                    </div>
                     <div>
                       <p className="font-display text-xl text-burgundy">
-                        Cadastrar no App
+                        Ler Pré-Consultas
                       </p>
                       <p className="text-xs text-oliveDeep/85 font-light mt-1">
-                        Crie o convite privado da paciente e envie o acesso do
-                        app pelo WhatsApp.
+                        Veja tudo o que a paciente respondeu pelo link antes de
+                        iniciar o atendimento.
                       </p>
                     </div>
                     <span className="text-[10.5px] uppercase tracking-[0.18em] text-blushed font-semibold inline-flex items-center gap-1">
-                      Convidar agora <ArrowRight className="w-3.5 h-3.5" />
+                      Abrir ({preConsults.length}){' '}
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </button>
 
@@ -1580,7 +1670,7 @@ export function AdminPortal() {
 
                   <button
                     type="button"
-                    onClick={() => setSection('agenda')}
+                    onClick={() => setInviteModalOpen(true)}
                     className="text-left rounded-[22px] bg-paperIvory border border-silkIvory hover:border-nudeEmber p-5 transition flex flex-col justify-between gap-4 cursor-pointer"
                   >
                     <span className="text-[10px] uppercase tracking-[0.22em] text-sagebound font-semibold">
@@ -1588,16 +1678,15 @@ export function AdminPortal() {
                     </span>
                     <div>
                       <p className="font-display text-xl text-burgundy">
-                        Agenda &amp; Retornos
+                        Liberar App Privado
                       </p>
                       <p className="text-xs text-oliveDeep/85 font-light mt-1">
-                        Organize horários online/presenciais e acompanhe a
-                        evolução da paciente.
+                        Cadastre a paciente no aplicativo e envie o convite
+                        privado pelo WhatsApp.
                       </p>
                     </div>
                     <span className="text-[10.5px] uppercase tracking-[0.18em] text-sagebound font-semibold inline-flex items-center gap-1">
-                      Ver ({upcomingAppointments.length} agendadas){' '}
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      Convidar agora <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </button>
                 </div>
@@ -2674,45 +2763,89 @@ export function AdminPortal() {
                             </div>
                             <button
                               type="submit"
-                              className="px-6 py-2.5 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-widest transition"
+                              className="px-6 py-2.5 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-widest transition cursor-pointer"
                             >
-                              + Agendar Consulta
+                              + Agendar e Gerar Link da Anamnese
                             </button>
                           </form>
 
                           <div className="space-y-2.5">
-                            {selAppointments.map((a) => (
-                              <div
-                                key={a.id}
-                                className="bg-creamCard rounded-2xl p-4 border border-silkIvory flex flex-wrap items-center justify-between gap-3"
-                              >
-                                <div>
-                                  <p className="text-sm font-semibold text-burgundy">
-                                    {a.title} • {a.modality}
-                                  </p>
-                                  <p className="text-xs text-feathers">
-                                    {formatISODateToBR(a.scheduled_date)} às{' '}
-                                    {a.scheduled_time}
-                                  </p>
-                                </div>
-                                <select
-                                  value={a.status}
-                                  onChange={(e) =>
-                                    void handleUpdateApptStatus(
-                                      a.id,
-                                      e.target.value as AppointmentItem['status']
-                                    )
-                                  }
-                                  className="px-3 py-1.5 rounded-full bg-silkIvory text-burgundy text-[10.5px] font-semibold uppercase"
+                            {selAppointments.map((a) => {
+                              const enriched: AppointmentItem = {
+                                ...a,
+                                patient_name: selectedPatient.full_name,
+                                patient_phone: selectedPatient.phone,
+                                patient_email: selectedPatient.email,
+                              };
+                              return (
+                                <div
+                                  key={a.id}
+                                  className="bg-creamCard rounded-2xl p-4 border border-silkIvory space-y-3"
                                 >
-                                  <option value="agendada">Agendada</option>
-                                  <option value="confirmada">Confirmada</option>
-                                  <option value="realizada">Realizada</option>
-                                  <option value="remarcada">Remarcada</option>
-                                  <option value="cancelada">Cancelada</option>
-                                </select>
-                              </div>
-                            ))}
+                                  <div className="flex flex-wrap items-center justify-between gap-3">
+                                    <div>
+                                      <p className="text-sm font-semibold text-burgundy">
+                                        {a.title} • {a.modality}
+                                      </p>
+                                      <p className="text-xs text-feathers">
+                                        {formatISODateToBR(a.scheduled_date)} às{' '}
+                                        {a.scheduled_time}
+                                      </p>
+                                    </div>
+                                    <select
+                                      value={a.status}
+                                      onChange={(e) =>
+                                        void handleUpdateApptStatus(
+                                          a.id,
+                                          e.target.value as AppointmentItem['status']
+                                        )
+                                      }
+                                      className="px-3 py-1.5 rounded-full bg-silkIvory text-burgundy text-[10.5px] font-semibold uppercase"
+                                    >
+                                      <option value="agendada">Agendada</option>
+                                      <option value="confirmada">Confirmada</option>
+                                      <option value="realizada">Realizada</option>
+                                      <option value="remarcada">Remarcada</option>
+                                      <option value="cancelada">Cancelada</option>
+                                    </select>
+                                  </div>
+                                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-silkIvory">
+                                    {a.anamnesis_submitted_at ? (
+                                      <span className="px-3 py-1 rounded-full bg-oliveBrand/15 text-oliveDeep text-[10px] font-semibold uppercase inline-flex items-center gap-1">
+                                        <Check className="w-3 h-3" />
+                                        Anamnese Respondida
+                                      </span>
+                                    ) : (
+                                      <>
+                                        <a
+                                          href={buildAppointmentWhatsAppUrl(
+                                            enriched
+                                          )}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="px-3.5 py-1.5 rounded-full bg-oliveBrand hover:bg-oliveDeep text-silkIvory text-[10px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition"
+                                        >
+                                          <MessageCircle className="w-3 h-3" />
+                                          <span>Enviar Anamnese WhatsApp</span>
+                                        </a>
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            void handleCopyApptAnamnesisLink(
+                                              enriched
+                                            )
+                                          }
+                                          className="px-3.5 py-1.5 rounded-full border border-nudeEmber text-burgundy hover:bg-silkIvory text-[10px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition cursor-pointer"
+                                        >
+                                          <Copy className="w-3 h-3" />
+                                          <span>Copiar Link Anamnese</span>
+                                        </button>
+                                      </>
+                                    )}
+                                  </div>
+                                </div>
+                              );
+                            })}
                           </div>
                         </div>
                       )}
@@ -2797,12 +2930,12 @@ export function AdminPortal() {
             </div>
           )}
 
-          {/* ================= 3. AGENDA GLOBAL ================= */}
+          {/* ================= 3. AGENDA GLOBAL & LINK AUTOMÁTICO DE ANAMNESE ================= */}
           {section === 'agenda' && (
             <div className="space-y-6">
               <div className="border-b border-silkIvory pb-5">
                 <span className="text-[10px] uppercase tracking-[0.24em] text-blushed font-semibold block">
-                  Cronograma do Consultório
+                  Passo 1 • Agendamento &amp; Envio da Pré-Consulta
                 </span>
                 <h1 className="font-display text-3xl sm:text-5xl text-burgundy mt-1">
                   Agenda de{' '}
@@ -2810,92 +2943,309 @@ export function AdminPortal() {
                     Consultas &amp; Retornos
                   </span>
                 </h1>
+                <p className="text-xs sm:text-sm text-oliveDeep/85 font-light mt-2 max-w-2xl">
+                  Ao agendar qualquer consulta abaixo, o sistema gera
+                  automaticamente um{' '}
+                  <strong>link exclusivo da Anamnese Pré-Consulta</strong> para
+                  você enviar à cliente no WhatsApp. Assim que ela responder, o
+                  status muda aqui automaticamente.
+                </p>
               </div>
 
               <form
                 onSubmit={(e) => void handleCreateAppointment(e)}
-                className="bg-creamCard rounded-3xl p-6 border border-silkIvory shadow-soft space-y-4"
+                className="bg-creamCard rounded-3xl p-6 sm:p-7 border border-silkIvory shadow-soft space-y-5"
               >
-                <h2 className="font-display text-2xl text-burgundy">
-                  Marcar Nova Consulta
-                </h2>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h2 className="font-display text-2xl text-burgundy">
+                      Agendar Consulta &amp; Gerar Link da Anamnese
+                    </h2>
+                    <p className="text-xs text-feathers mt-0.5">
+                      Escolha se é uma nova cliente do WhatsApp ou uma paciente
+                      que já tem prontuário.
+                    </p>
+                  </div>
+                  <div className="inline-flex rounded-full bg-paperIvory border border-silkIvory p-1 self-start">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setApptMode('guest');
+                        setApptTitle('Primeira Consulta Nutricional');
+                      }}
+                      className={`px-4 py-1.5 rounded-full text-[10.5px] font-semibold uppercase tracking-wider transition cursor-pointer ${
+                        apptMode === 'guest'
+                          ? 'bg-burgundy text-silkIvory shadow-soft'
+                          : 'text-sagebound hover:text-burgundy'
+                      }`}
+                    >
+                      Nova Cliente
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setApptMode('patient');
+                        setApptTitle('Retorno Nutricional');
+                      }}
+                      className={`px-4 py-1.5 rounded-full text-[10.5px] font-semibold uppercase tracking-wider transition cursor-pointer ${
+                        apptMode === 'patient'
+                          ? 'bg-burgundy text-silkIvory shadow-soft'
+                          : 'text-sagebound hover:text-burgundy'
+                      }`}
+                    >
+                      Paciente Cadastrada
+                    </button>
+                  </div>
+                </div>
+
+                {apptMode === 'guest' ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input
+                      type="text"
+                      required
+                      value={apptGuestName}
+                      onChange={(e) => setApptGuestName(e.target.value)}
+                      placeholder="Nome completo da cliente *"
+                      className="px-4 py-3 rounded-2xl bg-paperIvory border border-silkIvory text-xs text-burgundy"
+                    />
+                    <input
+                      type="tel"
+                      value={apptGuestPhone}
+                      onChange={(e) => setApptGuestPhone(e.target.value)}
+                      placeholder="WhatsApp (ex: 67 99999-9999)"
+                      className="px-4 py-3 rounded-2xl bg-paperIvory border border-silkIvory text-xs text-burgundy"
+                    />
+                    <input
+                      type="email"
+                      value={apptGuestEmail}
+                      onChange={(e) => setApptGuestEmail(e.target.value)}
+                      placeholder="E-mail (opcional)"
+                      className="px-4 py-3 rounded-2xl bg-paperIvory border border-silkIvory text-xs text-burgundy"
+                    />
+                  </div>
+                ) : (
+                  <div>
+                    <select
+                      value={apptPatientId}
+                      onChange={(e) => setApptPatientId(e.target.value)}
+                      className="w-full px-4 py-3 rounded-2xl bg-paperIvory border border-silkIvory text-xs text-burgundy"
+                    >
+                      {patients.length === 0 ? (
+                        <option value="">
+                          Nenhuma paciente cadastrada ainda — use &ldquo;Nova
+                          Cliente&rdquo;
+                        </option>
+                      ) : (
+                        patients.map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {p.full_name} ({p.email || 'sem e-mail'})
+                          </option>
+                        ))
+                      )}
+                    </select>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                  <select
-                    value={apptPatientId}
-                    onChange={(e) => setApptPatientId(e.target.value)}
-                    className="sm:col-span-4 px-3.5 py-2.5 rounded-2xl bg-paperIvory border border-silkIvory text-xs"
-                  >
-                    {patients.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.full_name}
-                      </option>
-                    ))}
-                  </select>
                   <input
                     type="text"
                     value={apptTitle}
                     onChange={(e) => setApptTitle(e.target.value)}
                     placeholder="Tipo de consulta"
-                    className="sm:col-span-3 px-3.5 py-2.5 rounded-2xl bg-paperIvory border border-silkIvory text-xs"
+                    className="sm:col-span-4 px-4 py-3 rounded-2xl bg-paperIvory border border-silkIvory text-xs text-burgundy"
                   />
+                  <select
+                    value={apptModality}
+                    onChange={(e) =>
+                      setApptModality(
+                        e.target.value as 'On-line' | 'Presencial'
+                      )
+                    }
+                    className="sm:col-span-2 px-3.5 py-3 rounded-2xl bg-paperIvory border border-silkIvory text-xs text-burgundy"
+                  >
+                    <option value="On-line">On-line</option>
+                    <option value="Presencial">Presencial</option>
+                  </select>
                   <input
                     type="date"
                     required
                     value={apptDate}
                     onChange={(e) => setApptDate(e.target.value)}
-                    className="sm:col-span-2 px-3 py-2.5 rounded-2xl bg-paperIvory border border-silkIvory text-xs"
+                    className="sm:col-span-2 px-3.5 py-3 rounded-2xl bg-paperIvory border border-silkIvory text-xs text-burgundy"
                   />
                   <input
                     type="text"
                     value={apptTime}
                     onChange={(e) => setApptTime(e.target.value)}
                     placeholder="14:30"
-                    className="sm:col-span-1 px-3 py-2.5 rounded-2xl bg-paperIvory border border-silkIvory text-xs"
+                    className="sm:col-span-1 px-3 py-3 rounded-2xl bg-paperIvory border border-silkIvory text-xs text-burgundy"
                   />
                   <button
                     type="submit"
-                    className="sm:col-span-2 py-2.5 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10px] font-semibold uppercase tracking-widest transition"
+                    className="sm:col-span-3 py-3 px-4 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10px] font-semibold uppercase tracking-widest transition shadow-soft cursor-pointer"
                   >
-                    + Agendar
+                    + Agendar e Gerar Link
                   </button>
                 </div>
               </form>
 
-              <div className="space-y-3">
-                {allAppointments.map((a) => (
-                  <div
-                    key={a.id}
-                    className="bg-creamCard rounded-3xl p-5 border border-silkIvory shadow-soft flex flex-wrap items-center justify-between gap-4"
-                  >
-                    <div className="space-y-0.5">
-                      <p className="font-display text-2xl text-burgundy">
-                        {a.patient_name}{' '}
-                        <span className="font-sans text-xs font-normal text-sagebound">
-                          • {a.title} ({a.modality})
-                        </span>
-                      </p>
-                      <p className="text-xs text-feathers tabular-nums">
-                        {formatISODateToBR(a.scheduled_date)} às {a.scheduled_time}
+              {/* CARD CELEBRATÓRIO DO LINK RECÉM-GERADO */}
+              {lastGeneratedAppt && (
+                <div className="rounded-[28px] bg-satin-burgundy text-silkIvory p-6 sm:p-7 shadow-luxury space-y-4 animate-fade-in">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="space-y-1">
+                      <span className="text-[10px] uppercase tracking-[0.24em] text-nudeEmber font-semibold block">
+                        Consulta Agendada • Link Exclusivo Criado
+                      </span>
+                      <h3 className="font-display text-2xl sm:text-3xl text-silkIvory">
+                        Anamnese pronta para {lastGeneratedAppt.patient_name}
+                      </h3>
+                      <p className="text-xs text-silkIvory/80 font-light">
+                        {lastGeneratedAppt.title} ({lastGeneratedAppt.modality})
+                        • {formatISODateToBR(lastGeneratedAppt.scheduled_date)}{' '}
+                        às {lastGeneratedAppt.scheduled_time}
                       </p>
                     </div>
-                    <select
-                      value={a.status}
-                      onChange={(e) =>
-                        void handleUpdateApptStatus(
-                          a.id,
-                          e.target.value as AppointmentItem['status']
-                        )
-                      }
-                      className="px-4 py-2 rounded-full bg-silkIvory text-burgundy text-[10.5px] font-semibold uppercase"
+                    <button
+                      type="button"
+                      onClick={() => setLastGeneratedAppt(null)}
+                      className="p-2 rounded-full bg-silkIvory/10 hover:bg-silkIvory/20 text-silkIvory/80 transition cursor-pointer"
+                      aria-label="Fechar aviso"
                     >
-                      <option value="agendada">Agendada</option>
-                      <option value="confirmada">Confirmada</option>
-                      <option value="realizada">Realizada</option>
-                      <option value="remarcada">Remarcada</option>
-                      <option value="cancelada">Cancelada</option>
-                    </select>
+                      <X className="w-4 h-4" />
+                    </button>
                   </div>
-                ))}
+
+                  <div className="rounded-2xl bg-burgundyDeep/60 border border-silkIvory/15 px-4 py-3 text-xs text-nudeEmber break-all font-mono">
+                    {buildAppointmentAnamnesisUrl(lastGeneratedAppt)}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={buildAppointmentWhatsAppUrl(lastGeneratedAppt)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-6 py-3 rounded-full bg-silkIvory hover:bg-paperIvory text-burgundy text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center gap-2 transition shadow-soft"
+                    >
+                      <MessageCircle className="w-4 h-4 text-oliveBrand" />
+                      <span>Enviar Link no WhatsApp da Cliente</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handleCopyApptAnamnesisLink(lastGeneratedAppt)
+                      }
+                      className="px-5 py-3 rounded-full border border-nudeEmber/60 hover:bg-silkIvory/10 text-silkIvory text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center gap-2 transition cursor-pointer"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copiar Link da Anamnese</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* LISTA DE CONSULTAS COM LINK EXCLUSIVO + STATUS DA ANAMNESE */}
+              <div className="space-y-3">
+                {allAppointments.length === 0 ? (
+                  <div className="bg-creamCard rounded-3xl p-8 border border-silkIvory text-center text-sm text-feathers">
+                    Nenhuma consulta agendada ainda. Use o formulário acima para
+                    agendar e gerar o link exclusivo de Anamnese.
+                  </div>
+                ) : (
+                  allAppointments.map((a) => {
+                    const answered = Boolean(a.anamnesis_submitted_at);
+                    return (
+                      <div
+                        key={a.id}
+                        className="bg-creamCard rounded-3xl p-5 sm:p-6 border border-silkIvory shadow-soft space-y-4"
+                      >
+                        <div className="flex flex-wrap items-start justify-between gap-4">
+                          <div className="space-y-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <p className="font-display text-2xl text-burgundy">
+                                {a.patient_name}
+                              </p>
+                              {!a.patient_id && (
+                                <span className="px-2.5 py-0.5 rounded-full bg-nudeEmber/25 text-burgundy text-[9.5px] font-semibold uppercase tracking-wider">
+                                  Nova Cliente
+                                </span>
+                              )}
+                              {answered ? (
+                                <span className="px-2.5 py-0.5 rounded-full bg-oliveBrand/15 text-oliveDeep text-[9.5px] font-semibold uppercase tracking-wider inline-flex items-center gap-1">
+                                  <Check className="w-3 h-3" />
+                                  Anamnese Respondida
+                                </span>
+                              ) : (
+                                <span className="px-2.5 py-0.5 rounded-full bg-honeyGold/15 text-honeyGold text-[9.5px] font-semibold uppercase tracking-wider">
+                                  Aguardando Anamnese
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-xs text-sagebound">
+                              {a.title} ({a.modality}) •{' '}
+                              <span className="tabular-nums font-medium text-burgundy">
+                                {formatISODateToBR(a.scheduled_date)} às{' '}
+                                {a.scheduled_time}
+                              </span>
+                            </p>
+                          </div>
+
+                          <select
+                            value={a.status}
+                            onChange={(e) =>
+                              void handleUpdateApptStatus(
+                                a.id,
+                                e.target.value as AppointmentItem['status']
+                              )
+                            }
+                            className="px-4 py-2 rounded-full bg-silkIvory text-burgundy text-[10.5px] font-semibold uppercase"
+                          >
+                            <option value="agendada">Agendada</option>
+                            <option value="confirmada">Confirmada</option>
+                            <option value="realizada">Realizada</option>
+                            <option value="remarcada">Remarcada</option>
+                            <option value="cancelada">Cancelada</option>
+                          </select>
+                        </div>
+
+                        <div className="pt-3 border-t border-silkIvory flex flex-wrap items-center gap-2.5">
+                          {answered ? (
+                            <button
+                              type="button"
+                              onClick={() => setSection('preconsultas')}
+                              className="px-4 py-2 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10px] font-semibold uppercase tracking-widest inline-flex items-center gap-1.5 transition cursor-pointer"
+                            >
+                              <ClipboardList className="w-3.5 h-3.5" />
+                              <span>Ler Anamnese Recebida →</span>
+                            </button>
+                          ) : (
+                            <>
+                              <a
+                                href={buildAppointmentWhatsAppUrl(a)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-4 py-2 rounded-full bg-oliveBrand hover:bg-oliveDeep text-silkIvory text-[10px] font-semibold uppercase tracking-widest inline-flex items-center gap-1.5 transition"
+                              >
+                                <MessageCircle className="w-3.5 h-3.5" />
+                                <span>Enviar Link Anamnese no WhatsApp</span>
+                              </a>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  void handleCopyApptAnamnesisLink(a)
+                                }
+                                className="px-4 py-2 rounded-full border border-nudeEmber text-burgundy hover:bg-silkIvory text-[10px] font-semibold uppercase tracking-widest inline-flex items-center gap-1.5 transition cursor-pointer"
+                              >
+                                <Copy className="w-3.5 h-3.5" />
+                                <span>Copiar Link Anamnese</span>
+                              </button>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
               </div>
             </div>
           )}

@@ -27,6 +27,7 @@ interface PreConsultWizardProps {
   initialEmail?: string;
   initialPhone?: string;
   initialConsultDate?: string;
+  appointmentToken?: string;
   compactHeader?: boolean;
 }
 
@@ -43,6 +44,7 @@ export function PreConsultWizard({
   initialEmail = '',
   initialPhone = '',
   initialConsultDate = '',
+  appointmentToken = '',
   compactHeader = false,
 }: PreConsultWizardProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -142,6 +144,7 @@ export function PreConsultWizard({
         patient_email: patientEmail.trim() || null,
         patient_phone: patientPhone.trim() || null,
         consult_date: consultDate.trim(),
+        appointment_token: appointmentToken.trim() || null,
         anamnesis,
         completion_pct: completionPct,
         status: 'nova',

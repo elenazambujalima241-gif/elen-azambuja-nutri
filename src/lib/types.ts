@@ -187,9 +187,15 @@ export interface AnamnesisData {
 
 export interface AppointmentItem {
   id: string;
-  patient_id: string;
+  patient_id: string | null;
   patient_name?: string;
   patient_phone?: string | null;
+  patient_email?: string | null;
+  guest_name?: string;
+  guest_phone?: string;
+  guest_email?: string;
+  anamnesis_token?: string;
+  anamnesis_submitted_at?: string | null;
   title: string;
   scheduled_date: string;
   scheduled_time: string;

@@ -232,20 +232,20 @@ export function SpecialtyShowcase() {
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               <a
-                href="#pre-consulta"
-                className="btn-luxury px-6 py-3.5 rounded-full bg-silkIvory hover:bg-paperIvory text-burgundy text-[10.5px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 shadow-soft"
-              >
-                <span>Preencher Pré-Consulta</span>
-                <ArrowDown className="w-3.5 h-3.5" />
-              </a>
-              <a
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="btn-luxury px-6 py-3.5 rounded-full bg-silkIvory hover:bg-paperIvory text-burgundy text-[10.5px] font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 shadow-soft"
+              >
+                <span>Agendar sobre {active.title.split(' &')[0]}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="#metodo"
                 className="px-6 py-3.5 rounded-full border border-nudeEmber/55 hover:bg-silkIvory/10 text-silkIvory text-[10.5px] font-semibold uppercase tracking-[0.18em] inline-flex items-center justify-center gap-2 transition"
               >
-                <span>Conversar sobre {active.title.split(' &')[0]}</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <span>Ver Como Funciona</span>
+                <ArrowDown className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>

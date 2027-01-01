@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { ClipboardList, MessageCircle } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '@/lib/brand';
 
 interface RevealProps {
@@ -179,20 +179,19 @@ export function FloatingActionDock() {
     >
       <div className="pointer-events-auto glass-ivory border border-nudeEmber/55 rounded-full px-2.5 py-2 shadow-luxury flex items-center gap-2">
         <a
-          href="#pre-consulta"
-          className="btn-luxury px-4 sm:px-5 py-2.5 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.18em] inline-flex items-center gap-1.5"
+          href="#especialidades"
+          className="px-4 sm:px-5 py-2.5 rounded-full bg-creamCard hover:bg-silkIvory text-burgundy border border-silkIvory text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.18em] inline-flex items-center gap-1.5 transition"
         >
-          <ClipboardList className="w-3.5 h-3.5 text-nudeEmber" />
-          <span>Pré-Consulta</span>
+          <span>Especialidades</span>
         </a>
         <a
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-luxury px-4 sm:px-5 py-2.5 rounded-full bg-oliveBrand hover:bg-oliveDeep text-silkIvory text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.18em] inline-flex items-center gap-1.5"
+          className="btn-luxury px-4 sm:px-5 py-2.5 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.18em] inline-flex items-center gap-1.5"
         >
-          <MessageCircle className="w-3.5 h-3.5 text-silkIvory" />
-          <span>WhatsApp</span>
+          <MessageCircle className="w-3.5 h-3.5 text-nudeEmber" />
+          <span>Agendar Consulta</span>
         </a>
       </div>
     </div>
