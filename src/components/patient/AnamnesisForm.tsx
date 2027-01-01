@@ -27,6 +27,8 @@ interface AnamnesisFormProps {
   value: AnamnesisData;
   onChange: (next: AnamnesisData) => void;
   onSubmit: (e: React.FormEvent) => Promise<void> | void;
+  submitLabel?: string;
+  hideWhatsAppButton?: boolean;
 }
 
 const STEPS = [
@@ -42,6 +44,8 @@ export function AnamnesisForm({
   value,
   onChange,
   onSubmit,
+  submitLabel = 'Salvar Anamnese',
+  hideWhatsAppButton = false,
 }: AnamnesisFormProps) {
   const [step, setStep] = useState(0);
   const [saving, setSaving] = useState(false);
@@ -809,21 +813,23 @@ export function AnamnesisForm({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={handleSendWhatsApp}
-            className="px-4 py-3 rounded-full border border-nudeEmber hover:bg-silkIvory text-burgundy text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center justify-center gap-1.5 transition"
-          >
-            <MessageCircle className="w-3.5 h-3.5 text-oliveBrand" />
-            <span>Avisar Elen</span>
-          </button>
+          {!hideWhatsAppButton && (
+            <button
+              type="button"
+              onClick={handleSendWhatsApp}
+              className="px-4 py-3 rounded-full border border-nudeEmber hover:bg-silkIvory text-burgundy text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center justify-center gap-1.5 transition"
+            >
+              <MessageCircle className="w-3.5 h-3.5 text-oliveBrand" />
+              <span>Avisar Elen</span>
+            </button>
+          )}
           <button
             type="submit"
             disabled={saving}
             className="px-6 py-3 rounded-full bg-oliveBrand hover:bg-oliveDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center justify-center gap-1.5 transition shadow-soft disabled:opacity-60"
           >
             <Save className="w-3.5 h-3.5" />
-            <span>{saving ? 'Salvando...' : 'Salvar Anamnese'}</span>
+            <span>{saving ? 'Enviando...' : submitLabel}</span>
           </button>
         </div>
       </div>

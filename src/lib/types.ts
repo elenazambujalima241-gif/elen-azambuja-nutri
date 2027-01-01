@@ -220,6 +220,20 @@ export interface PatientInvite {
   created_at: string;
 }
 
+export interface PreConsultAnamnesis {
+  id: string;
+  patient_id: string | null;
+  patient_name: string;
+  patient_email: string | null;
+  patient_phone: string | null;
+  consult_date: string;
+  anamnesis: AnamnesisData;
+  completion_pct: number;
+  status: 'nova' | 'lida' | 'revisada';
+  created_at: string;
+  updated_at: string;
+}
+
 export interface PatientProfileData {
   id?: string;
   role: UserRole;

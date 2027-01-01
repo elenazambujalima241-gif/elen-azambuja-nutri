@@ -111,13 +111,16 @@ export default function LandingPage() {
             </div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-8 text-[11px] font-medium uppercase tracking-[0.18em] text-sagebound">
+          <nav className="hidden lg:flex items-center gap-7 text-[11px] font-medium uppercase tracking-[0.18em] text-sagebound">
             <a href="#especialidades" className="hover:text-burgundy transition">
               Especialidades
             </a>
             <a href="#plataforma" className="hover:text-burgundy transition">
               Portal da Paciente
             </a>
+            <Link href="/anamnese" className="hover:text-burgundy transition text-blushed font-semibold">
+              Anamnese Pré-Consulta
+            </Link>
             <a href="#consultorio" className="hover:text-burgundy transition">
               Painel Clínico
             </a>

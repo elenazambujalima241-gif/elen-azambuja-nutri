@@ -50,14 +50,17 @@ import type {
   MealItem,
   MealPlanRecord,
   PatientInvite,
+  PreConsultAnamnesis,
   RoutineItem,
 } from '@/lib/types';
 import { MonogramEA, OfficialLogoEA } from '@/components/Monogram';
 import { MealPlanBuilder } from '@/components/admin/MealPlanBuilder';
 import { AnamnesisSummary } from '@/components/admin/AnamnesisSummary';
+import { PreConsultInbox } from '@/components/admin/PreConsultInbox';
 
 type AdminSection =
   | 'dashboard'
+  | 'preconsultas'
   | 'pacientes'
   | 'agenda'
   | 'biblioteca'
@@ -126,6 +129,7 @@ export function AdminPortal() {
   // Global Data
   const [patients, setPatients] = useState<PatientRow[]>([]);
   const [invites, setInvites] = useState<PatientInvite[]>([]);
+  const [preConsults, setPreConsults] = useState<PreConsultAnamnesis[]>([]);
   const [allAppointments, setAllAppointments] = useState<AppointmentItem[]>([]);
   const [allExamsCount, setAllExamsCount] = useState({ total: 0, attention: 0 });
   const [recentCheckinsCount, setRecentCheckinsCount] = useState(0);
@@ -350,7 +354,7 @@ export function AdminPortal() {
 
     setIsNutri(true);
 
-    const [profRes, invRes, apptRes, examRes, logRes, guideRes] =
+    const [profRes, invRes, preRes, apptRes, examRes, logRes, guideRes] =
       await Promise.all([
         supabase
           .from('profiles')
@@ -358,6 +362,10 @@ export function AdminPortal() {
           .order('created_at', { ascending: false }),
         supabase
           .from('patient_invites')
+          .select('*')
+          .order('created_at', { ascending: false }),
+        supabase
+          .from('pre_consult_anamneses')
           .select('*')
           .order('created_at', { ascending: false }),
         supabase
@@ -381,6 +389,12 @@ export function AdminPortal() {
     }));
     setPatients(pList);
     setInvites((invRes.data as PatientInvite[]) || []);
+    setPreConsults(
+      ((preRes.data as PreConsultAnamnesis[]) || []).map((pc) => ({
+        ...pc,
+        anamnesis: { ...DEFAULT_ANAMNESIS, ...(pc.anamnesis || {}) },
+      }))
+    );
 
     const nameMap = new Map(pList.map((p) => [p.id, p]));
     setAllAppointments(
@@ -1198,12 +1212,54 @@ export function AdminPortal() {
   }
 
   // --- MAIN ADMIN SAAS WORKBENCH ---
+  const handleUpdatePreConsultStatus = async (
+    id: string,
+    status: PreConsultAnamnesis['status']
+  ) => {
+    const supabase = createClient();
+    await supabase
+      .from('pre_consult_anamneses')
+      .update({ status })
+      .eq('id', id);
+    setPreConsults((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, status } : item))
+    );
+  };
+
+  const handleDeletePreConsult = async (id: string) => {
+    const supabase = createClient();
+    await supabase.from('pre_consult_anamneses').delete().eq('id', id);
+    setPreConsults((prev) => prev.filter((item) => item.id !== id));
+    showToast('Anamnese pré-consulta removida.');
+  };
+
+  const handleCopyAnamneseLink = async () => {
+    const url = `${window.location.origin}/anamnese`;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('Link da Anamnese Pré-Consulta (/anamnese) copiado!');
+    } catch {
+      showToast(url);
+    }
+  };
+
+  const newPreConsultsCount = preConsults.filter(
+    (p) => p.status === 'nova'
+  ).length;
+
   const SIDEBAR_ITEMS: {
     id: AdminSection;
     label: string;
     icon: React.ComponentType<{ className?: string }>;
+    badge?: number;
   }[] = [
     { id: 'dashboard', label: 'Visão do Consultório', icon: LayoutDashboard },
+    {
+      id: 'preconsultas',
+      label: 'Pré-Consultas',
+      icon: ClipboardList,
+      badge: newPreConsultsCount,
+    },
     { id: 'pacientes', label: 'Pacientes & Prontuários', icon: Users },
     { id: 'agenda', label: 'Agenda de Consultas', icon: Calendar },
     { id: 'biblioteca', label: 'Biblioteca VIP (CMS)', icon: BookOpen },
@@ -1220,7 +1276,7 @@ export function AdminPortal() {
   return (
     <div className="min-h-screen bg-paperIvory text-burgundy flex flex-col lg:flex-row">
       {/* SIDEBAR FIXA ADMIN */}
-      <aside className="lg:w-72 lg:shrink-0 bg-olive-editorial text-silkIvory lg:sticky lg:top-0 lg:h-screen p-6 flex flex-col justify-between">
+      <aside className="no-print lg:w-72 lg:shrink-0 bg-olive-editorial text-silkIvory lg:sticky lg:top-0 lg:h-screen p-6 flex flex-col justify-between">
         <div className="space-y-8">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center gap-3">
@@ -1238,7 +1294,7 @@ export function AdminPortal() {
             </Link>
           </div>
 
-          <nav className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-1 gap-1.5">
+          <nav className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5">
             {SIDEBAR_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = section === item.id;
@@ -1247,18 +1303,31 @@ export function AdminPortal() {
                   key={item.id}
                   type="button"
                   onClick={() => setSection(item.id)}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-medium transition ${
+                  className={`flex items-center justify-between gap-2 px-4 py-3 rounded-2xl text-xs font-medium transition ${
                     active
                       ? 'bg-paperIvory text-burgundy shadow-soft'
                       : 'text-silkIvory/80 hover:bg-white/10 hover:text-white'
                   }`}
                 >
-                  <Icon
-                    className={`w-4 h-4 shrink-0 ${
-                      active ? 'text-oliveBrand' : 'text-nudeEmber'
-                    }`}
-                  />
-                  <span className="truncate">{item.label}</span>
+                  <span className="flex items-center gap-3 min-w-0">
+                    <Icon
+                      className={`w-4 h-4 shrink-0 ${
+                        active ? 'text-oliveBrand' : 'text-nudeEmber'
+                      }`}
+                    />
+                    <span className="truncate">{item.label}</span>
+                  </span>
+                  {item.badge && item.badge > 0 ? (
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
+                        active
+                          ? 'bg-blushed text-silkIvory'
+                          : 'bg-nudeEmber text-burgundyDeep'
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  ) : null}
                 </button>
               );
             })}
@@ -1268,11 +1337,11 @@ export function AdminPortal() {
         <div className="hidden lg:block space-y-3 pt-6 border-t border-white/15">
           <button
             type="button"
-            onClick={() => setInviteModalOpen(true)}
-            className="w-full py-3 rounded-full bg-silkIvory hover:bg-white text-burgundy text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center justify-center gap-2 transition"
+            onClick={() => void handleCopyAnamneseLink()}
+            className="w-full py-3 rounded-full bg-silkIvory hover:bg-white text-burgundy text-[10px] font-semibold uppercase tracking-widest inline-flex items-center justify-center gap-2 transition"
           >
-            <UserPlus className="w-4 h-4" />
-            <span>Nova Paciente</span>
+            <Copy className="w-3.5 h-3.5" />
+            <span>Link Pré-Consulta</span>
           </button>
           <div className="grid grid-cols-2 gap-2">
             <Link
@@ -1314,11 +1383,11 @@ export function AdminPortal() {
                 <div className="flex flex-wrap gap-2.5">
                   <button
                     type="button"
-                    onClick={handleCopyPortalLink}
-                    className="px-4 py-2.5 rounded-full bg-silkIvory hover:bg-nudeEmber/35 text-burgundy text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center gap-1.5 transition"
+                    onClick={() => void handleCopyAnamneseLink()}
+                    className="px-4 py-2.5 rounded-full bg-oliveBrand hover:bg-oliveDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center gap-1.5 transition shadow-soft"
                   >
                     <Copy className="w-3.5 h-3.5" />
-                    <span>Copiar Link de Acesso</span>
+                    <span>Copiar Link Pré-Consulta</span>
                   </button>
                   <button
                     type="button"
@@ -1330,6 +1399,32 @@ export function AdminPortal() {
                   </button>
                 </div>
               </div>
+
+              {/* Alerta de Anamneses Pré-Consulta Recebidas */}
+              <section className="bg-satin-burgundy text-silkIvory rounded-3xl p-6 shadow-luxury flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <span className="text-[9.5px] uppercase tracking-[0.24em] text-nudeEmber font-semibold block">
+                    Anamneses Pré-Consulta • Antes do Atendimento
+                  </span>
+                  <h2 className="font-display text-2xl sm:text-3xl text-white">
+                    {newPreConsultsCount > 0
+                      ? `Você tem ${newPreConsultsCount} ${newPreConsultsCount === 1 ? 'anamnese nova' : 'anamneses novas'} aguardando leitura`
+                      : 'Envie o link da Anamnese Pré-Consulta antes do atendimento'}
+                  </h2>
+                  <p className="text-xs text-silkIvory/80 font-light">
+                    {preConsults.length > 0
+                      ? `Total de ${preConsults.length} anamneses recebidas. Leia tudo antes da consulta para personalizar sua conduta.`
+                      : 'Sua paciente responde pelo link /anamnese sem precisar criar senha e tudo aparece aqui imediatamente.'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSection('preconsultas')}
+                  className="px-6 py-3 rounded-full bg-silkIvory hover:bg-white text-burgundy text-[10.5px] font-semibold uppercase tracking-widest shrink-0 transition"
+                >
+                  Abrir Pré-Consultas →
+                </button>
+              </section>
 
               {/* 4 KPIs Reais */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1348,25 +1443,29 @@ export function AdminPortal() {
 
                 <div className="bg-creamCard rounded-3xl p-6 border border-silkIvory shadow-soft">
                   <span className="text-[10px] uppercase tracking-[0.2em] text-blushed font-semibold">
-                    Exames p/ Otimizar
+                    Pré-Consultas
                   </span>
                   <p className="font-display text-4xl text-blushed mt-1 tabular-nums">
-                    {allExamsCount.attention}
+                    {preConsults.length}
                   </p>
-                  <p className="text-xs text-feathers mt-1">
-                    de {allExamsCount.total} marcadores totais
-                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSection('preconsultas')}
+                    className="text-xs text-oliveBrand font-medium hover:underline mt-1"
+                  >
+                    {newPreConsultsCount} novas p/ ler →
+                  </button>
                 </div>
 
                 <div className="bg-creamCard rounded-3xl p-6 border border-silkIvory shadow-soft">
                   <span className="text-[10px] uppercase tracking-[0.2em] text-sagebound font-semibold">
-                    Check-ins Registrados
+                    Exames p/ Otimizar
                   </span>
                   <p className="font-display text-4xl text-oliveBrand mt-1 tabular-nums">
-                    {recentCheckinsCount}
+                    {allExamsCount.attention}
                   </p>
                   <p className="text-xs text-feathers mt-1">
-                    diários clínicos na nuvem
+                    de {allExamsCount.total} marcadores ({recentCheckinsCount} check-ins)
                   </p>
                 </div>
 
@@ -1473,6 +1572,16 @@ export function AdminPortal() {
                 </section>
               </div>
             </div>
+          )}
+
+          {/* ================= 1B. ANAMNESES PRÉ-CONSULTA ================= */}
+          {section === 'preconsultas' && (
+            <PreConsultInbox
+              items={preConsults}
+              onUpdateStatus={handleUpdatePreConsultStatus}
+              onDelete={handleDeletePreConsult}
+              onCopySuccess={showToast}
+            />
           )}
 
           {/* ================= 2. PACIENTES & PRONTUÁRIO COMPLETO ================= */}

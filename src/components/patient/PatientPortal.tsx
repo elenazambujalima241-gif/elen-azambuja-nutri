@@ -25,6 +25,7 @@ import {
 import { createClient } from '@/lib/supabase/client';
 import {
   buildShoppingList,
+  calculateAnamnesisCompletion,
   createDefaultPatientState,
   CYCLE_PHASES,
   DEFAULT_ANAMNESIS,
@@ -855,8 +856,22 @@ export function PatientPortal() {
         showToast('Erro ao salvar anamnese.');
         return;
       }
+
+      // Notifica automaticamente a caixa de Pré-Consultas da Elen no Painel Admin
+      await supabase.from('pre_consult_anamneses').insert({
+        patient_id: userId,
+        patient_name: state.profile.fullName || 'Paciente',
+        patient_email: userEmail || state.profile.email || null,
+        patient_phone: state.profile.phone || null,
+        consult_date: state.appointments[0]
+          ? `${formatISODateToBR(state.appointments[0].scheduled_date)} ${state.appointments[0].scheduled_time}`
+          : state.profile.nextConsultDate,
+        anamnesis: state.profile.anamnesis,
+        completion_pct: calculateAnamnesisCompletion(state.profile.anamnesis),
+        status: 'nova',
+      });
     }
-    showToast('Anamnese salva! A Elen já pode visualizar no seu prontuário.');
+    showToast('Anamnese enviada! A Elen já recebeu no painel dela antes da consulta.');
   };
 
   const handleTogglePreConsult = (key: keyof PreConsultChecks) => {
