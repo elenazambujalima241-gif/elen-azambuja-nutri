@@ -35,30 +35,25 @@
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-montserrat), -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --shadow-luxury: 0 22px 52px -14px rgba(66, 32, 31, 0.16);
-  --shadow-device: 0 32px 80px -18px rgba(42, 18, 18, 0.34);
-  --shadow-soft: 0 6px 22px rgba(66, 32, 31, 0.06);
+  --shadow-luxury: 0 22px 52px -14px rgba(66, 32, 31, 0.14);
+  --shadow-soft: 0 6px 24px rgba(66, 32, 31, 0.05);
 }
 
 * {
   -webkit-tap-highlight-color: transparent;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
-  background-color: #E9E5DE;
+  background-color: #F5F2EC;
   color: #42201F;
   font-family: var(--font-montserrat), -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   margin: 0;
-}
-
-.ea-stage-bg {
-  background-color: #E9E5DE;
-  background-image:
-    radial-gradient(circle at 14% 18%, rgba(85, 87, 73, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 88% 82%, rgba(124, 64, 76, 0.14) 0%, transparent 48%),
-    linear-gradient(155deg, #F5F2EC 0%, #E9E5DE 100%);
 }
 
 /* Superfícies Editoriais Oficiais da Marca */
@@ -88,72 +83,6 @@ body {
     linear-gradient(145deg, #7C7358 0%, #635B45 60%, #4B4636 100%);
 }
 
-/* Moldura do Smartphone no Desktop vs App Nativo no Celular */
-.phone-shell {
-  width: 100%;
-  max-width: 420px;
-  height: min(856px, calc(100vh - 96px));
-  border-radius: 46px;
-  background: #2A1212;
-  padding: 10px;
-  box-shadow: 0 34px 85px -18px rgba(42, 18, 18, 0.38), 0 0 0 1px rgba(193, 162, 152, 0.35);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.phone-screen {
-  width: 100%;
-  height: 100%;
-  border-radius: 37px;
-  background: #F5F2EC;
-  overflow: hidden;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
-
-.fullscreen-stage {
-  background: #F5F2EC !important;
-  padding: 0 !important;
-  min-height: 100vh;
-}
-
-.fullscreen-stage .phone-shell {
-  max-width: 520px;
-  height: 100vh;
-  border-radius: 0;
-  padding: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.fullscreen-stage .phone-screen {
-  border-radius: 0;
-}
-
-@media (max-width: 640px) {
-  .desktop-topbar {
-    display: none !important;
-  }
-  .stage-wrapper {
-    padding: 0 !important;
-    min-height: 100dvh !important;
-  }
-  .phone-shell {
-    max-width: 100% !important;
-    height: 100dvh !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-  .phone-screen {
-    border-radius: 0 !important;
-  }
-  .phone-notch {
-    display: none !important;
-  }
-}
-
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -162,30 +91,28 @@ body {
   scrollbar-width: none;
 }
 
-@keyframes tabFade {
+@keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
-}
-.tab-animate {
-  animation: tabFade 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes sheetUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.animate-fade-in {
+  animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.sheet-animate {
-  animation: sheetUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+
+/* Impressão limpa de Receituário / Plano Alimentar */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #F5F2EC !important;
+    color: #42201F !important;
+  }
 }

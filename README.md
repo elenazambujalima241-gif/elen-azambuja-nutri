@@ -1,30 +1,32 @@
-# Elen Azambuja — App de Nutrição | Saúde da Mulher
+# Elen Azambuja — Plataforma Clínica SaaS de Nutrição & Saúde da Mulher
 
-Aplicativo web (PWA) completo de acompanhamento nutricional desenvolvido sob a identidade visual oficial **Elen Azambuja • Nutricionista | Saúde da Mulher**, integrado ao **Supabase** (autenticação e banco de dados seguro com Row-Level Security) e hospedado na **Vercel**.
+Plataforma web completa (site oficial + portal da paciente + painel administrativo da nutricionista) construída sob a identidade visual oficial **Elen Azambuja • Nutricionista | Saúde da Mulher**, integrada ao **Supabase** e hospedada na **Vercel**.
 
-## ✨ Funcionalidades do Aplicativo
+## ✨ Estrutura da Plataforma
 
-### 📱 App da Paciente (5 Abas)
-1. **Hoje** — Bússola interativa do Ciclo Menstrual (Menstrual, Folicular, Ovulatória e Lútea), meta diária de hidratação (`+250 ml` / `-250 ml`), protocolo diário de Suplementação & Chás personalizável e atalhos rápidos.
-2. **Plano** — Cardápio anti-inflamatório sem terrorismo nutricional (zero contagem de calorias), **Substituições Inteligentes em 1 Toque** e **Lista de Compras** sincronizada automaticamente com as trocas da paciente.
-3. **Saúde** — Diário de Sintomas (check-in de 30s com foco em Endometriose, SOP e Lipedema), gráfico editorial *"Evolução Além da Balança"* e **Painel de Leitura Funcional de Exames Laboratoriais** (Referência do Laboratório vs. Faixa Ideal Funcional + Olhar Clínico da Elen).
-4. **Guia** — Biblioteca Exclusiva Elen Azambuja com receitas anti-inflamatórias, leitura de rótulos, restaurantes e saúde intestinal.
-5. **Elen** — Próximo encontro, checklist de pré-consulta, suporte direto no WhatsApp `(67) 98131-0151` e sincronização na nuvem.
+### 1. Site Institucional & Portal de Entrada (`/`)
+- Apresentação editorial das especialidades (Endometriose, Lipedema, SOP e Ciclo Menstrual), recursos do portal e acesso direto para pacientes e nutricionista.
 
-### 🩺 Painel Clínico da Nutricionista (`/nutri`)
-- Gestão de todas as pacientes cadastradas.
-- Edição de objetivo do ciclo, foco bioativo, próxima consulta e meta de hidratação.
-- Acompanhamento dos check-ins recentes de sintomas e hidratação.
-- Atualização de exames laboratoriais e do **Olhar Clínico da Elen**.
-- Prescrição individualizada de suplementos & chás.
-- Publicação de novos guias e receitas na Biblioteca do app.
+### 2. Autenticação Editorial (`/login`)
+- Login e criação de conta com suporte a **Paciente** e **Nutricionista (Admin)** via Supabase Auth.
 
-## 🎨 Identidade Visual Oficial
-- **Paleta:** Oliva Oficial (`#555749`), Burgundy (`#42201F`), Blushed Earth (`#7C404C`), Rose Bare (`#A2726D`), Nude Ember (`#C1A298`), Sagebound (`#7C7358`), Honey Gold (`#98704A`), Silk Ivory (`#E9E5DE`), Paper Ivory (`#F5F2EC`).
-- **Tipografia:** `Forum` (Display/Marca), `Cormorant Garamond Italic` (Ênfase Poética) e `Montserrat` (Interface & Corpo).
-- **Monograma:** Traço contínuo oficial `EA`.
+### 3. Portal da Paciente (`/app`)
+Layout SaaS responsivo completo (sidebar editorial no desktop + barra inferior no celular):
+- **Visão Geral:** KPIs diários, Bússola do Ciclo Menstrual (4 fases), meta de hidratação e protocolo de suplementação & chás.
+- **Plano Alimentar:** Receituário personalizado por paciente, impressão/PDF, Substituições Inteligentes em 1 toque e Lista de Compras automática.
+- **Diário & Evolução:** Gráfico *Evolução Além da Balança* + check-in clínico de 7 sintomas + envio de resumo no WhatsApp.
+- **Exames Funcionais:** Comparativo *Referência Comum vs. Faixa Ideal Funcional* + *Olhar Clínico da Elen*.
+- **Biblioteca VIP:** Busca, filtros e leitor editorial sincronizados com o Supabase.
+- **Consultas & Anamnese:** Próximas consultas, checklist de pré-consulta e questionário de Anamnese em Saúde da Mulher.
 
-## 🚀 Stack Tecnológica
-- **Next.js (App Router) + React + TypeScript + Tailwind CSS**
-- **Supabase** (Auth + PostgreSQL + RLS + Triggers)
-- **Vercel** (Hospedagem e deploy contínuo via GitHub)
+### 4. Painel Administrativo da Nutricionista (`/admin`)
+- **Visão do Consultório:** KPIs reais (pacientes ativas, exames a otimizar, check-ins, próximas consultas).
+- **Pacientes & Prontuário Eletrônico (6 abas):**
+  - Resumo clínico, Anamnese da paciente e **Notas Privadas** (sigilo clínico só no Admin).
+  - **Construtor de Plano Alimentar** por paciente com substituições.
+  - Prescrição de **Suplementos & Chás** com templates em 1 clique.
+  - **Exames Laboratoriais Funcionais** com templates de Saúde da Mulher.
+  - Histórico de **Evolução & Sintomas**.
+  - **Consultas** e **Pré-cadastro/Convite de Novas Pacientes** com link de boas-vindas no WhatsApp.
+- **Agenda Global:** Todas as consultas do consultório com controle de status.
+- **Biblioteca VIP (CMS):** Criar, editar e excluir receitas e guias publicados para todas as pacientes.

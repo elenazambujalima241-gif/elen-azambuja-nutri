@@ -1,11 +1,12 @@
 import type {
-  AppState,
+  AnamnesisData,
   CyclePhase,
   CyclePhaseId,
   GuideItem,
   LabExam,
   MealItem,
   MealOption,
+  PatientAppState,
   RoutineItem,
   SymptomField,
 } from './types';
@@ -13,6 +14,149 @@ import type {
 export const WHATSAPP_NUMBER = '5567981310151';
 export const WHATSAPP_DISPLAY = '(67) 98131-0151';
 export const INSTAGRAM_HANDLE = '@elenazambuja.nutri';
+
+export const CLINICAL_CONDITIONS = [
+  'Endometriose',
+  'Lipedema',
+  'SOP (Ovários Policísticos)',
+  'TPM / Ciclo Irregular',
+  'Resistência à Insulina',
+  'Inflamação Intestinal / Disbiose',
+  'Fadiga & Queda Capilar',
+  'Tireoide / Hipotireoidismo',
+];
+
+export const EXAM_TEMPLATES: Omit<LabExam, 'id' | 'value' | 'date'>[] = [
+  {
+    code: 'ferritina',
+    name: 'Ferritina',
+    category: 'Energia & Queda Capilar',
+    unit: 'ng/mL',
+    labRange: '15 a 150 ng/mL',
+    idealMin: 70,
+    idealMax: 110,
+    scaleMax: 140,
+    idealLabel: '70 a 110 ng/mL',
+    note: 'Ferritina abaixo de 70 costuma explicar fadiga, queda capilar e cansaço na fase menstrual. Reforçar ferro + vitamina C nas refeições principais.',
+  },
+  {
+    code: 'vitd',
+    name: 'Vitamina D (25-OH)',
+    category: 'Imunidade & Inflamação',
+    unit: 'ng/mL',
+    labRange: 'Acima de 20 ng/mL',
+    idealMin: 45,
+    idealMax: 65,
+    scaleMax: 85,
+    idealLabel: '45 a 65 ng/mL',
+    note: 'Fundamental para modulação inflamatória em endometriose, lipedema e SOP. Ajustar exposição solar e suplementação individualizada.',
+  },
+  {
+    code: 'insulina',
+    name: 'Insulina em Jejum',
+    category: 'Metabolismo & SOP',
+    unit: 'µU/mL',
+    labRange: '2,0 a 25,0 µU/mL',
+    idealMin: 2.0,
+    idealMax: 6.0,
+    scaleMax: 18,
+    idealLabel: 'Abaixo de 6,0 µU/mL',
+    note: 'Insulina acima de 6 pode favorecer sono pós-almoço, desejo urgente de doce às 16h e ciclos irregulares.',
+  },
+  {
+    code: 'b12',
+    name: 'Vitamina B12',
+    category: 'Disposição & Foco',
+    unit: 'pg/mL',
+    labRange: '200 a 900 pg/mL',
+    idealMin: 600,
+    idealMax: 850,
+    scaleMax: 950,
+    idealLabel: '600 a 850 pg/mL',
+    note: 'Níveis ótimos preservam memória, disposição e metabolismo celular.',
+  },
+  {
+    code: 'tsh',
+    name: 'TSH (Tireoide)',
+    category: 'Ritmo Metabólico',
+    unit: 'mUI/L',
+    labRange: '0,4 a 4,5 mUI/L',
+    idealMin: 0.8,
+    idealMax: 2.2,
+    scaleMax: 5,
+    idealLabel: '0,8 a 2,2 mUI/L',
+    note: 'Avaliação funcional da tireoide junto a selênio, zinco e aporte proteico adequado.',
+  },
+  {
+    code: 'pcr',
+    name: 'PCR Ultrassensível',
+    category: 'Marcador Inflamatório',
+    unit: 'mg/L',
+    labRange: 'Abaixo de 5,0 mg/L',
+    idealMin: 0,
+    idealMax: 1.0,
+    scaleMax: 4,
+    idealLabel: 'Abaixo de 1,0 mg/L',
+    note: 'Indica nível de inflamação sistêmica de baixo grau, essencial no acompanhamento de lipedema e endometriose.',
+  },
+  {
+    code: 'homocisteina',
+    name: 'Homocisteína',
+    category: 'Metilação & Inflamação',
+    unit: 'µmol/L',
+    labRange: '5,0 a 15,0 µmol/L',
+    idealMin: 5.0,
+    idealMax: 7.5,
+    scaleMax: 16,
+    idealLabel: 'Abaixo de 7,5 µmol/L',
+    note: 'Marcador sensível de vitaminas do complexo B (B6, B9, B12) e saúde vascular.',
+  },
+  {
+    code: 'zinco',
+    name: 'Zinco Sérico',
+    category: 'Pele, Ciclo & Imunidade',
+    unit: 'µg/dL',
+    labRange: '70 a 120 µg/dL',
+    idealMin: 90,
+    idealMax: 115,
+    scaleMax: 140,
+    idealLabel: '90 a 115 µg/dL',
+    note: 'Cofator crucial para ovulação, controle de acne na SOP e saúde capilar.',
+  },
+];
+
+export const SUPPLEMENT_TEMPLATES = [
+  {
+    time: '07h30',
+    title: 'Shot Anti-inflamatório',
+    desc: 'Cúrcuma, pimenta-do-reino e meio limão em 50 ml de água',
+  },
+  {
+    time: '12h30',
+    title: 'Ômega-3 EPA/DHA',
+    desc: '2 cápsulas logo após o almoço para melhor absorção',
+  },
+  {
+    time: '16h30',
+    title: 'Chá Digestivo & Desinchaço',
+    desc: 'Infusão morna de erva-doce com gengibre (ou cavalinha)',
+  },
+  {
+    time: '21h30',
+    title: 'Magnésio Inositol + Camomila',
+    desc: 'Apoio ao relaxamento muscular, sono reparador e TPM',
+  },
+  {
+    time: '08h00',
+    title: 'Mio-Inositol 2g',
+    desc: 'Diluído em água para sensibilidade à insulina e SOP',
+  },
+  {
+    time: '12h30',
+    title: 'Vitamina D3 + K2',
+    desc: 'Junto ao almoço com fonte de gordura boa (azeite)',
+  },
+];
 
 export const CYCLE_PHASES: Record<CyclePhaseId, CyclePhase> = {
   menstrual: {
@@ -777,11 +921,26 @@ export const DEFAULT_SELECTED_OPTIONS: Record<string, string> = {
   'jantar-item': 'creme-abobora-frango',
 };
 
-export function createDefaultState(): AppState {
+export const DEFAULT_ANAMNESIS: AnamnesisData = {
+  main_complaint: '',
+  conditions: [],
+  allergies: '',
+  medications: '',
+  sleep_hours: '',
+  water_habit: '',
+  bowel_frequency: '',
+  routine_notes: '',
+};
+
+export function createDefaultPatientState(): PatientAppState {
   return {
     profile: {
       role: 'patient',
-      fullName: 'Marina',
+      fullName: 'Marina Silva',
+      status: 'ativa',
+      focusTags: ['Modulação Inflamatória', 'Ciclo Menstrual'],
+      cycleDay: 22,
+      cycleLength: 28,
       planType: 'Plano Trimestral Ativo',
       cycleObjective:
         'Reduzir cólicas e inchaço pré-menstrual através de densidade nutricional e controle glicêmico.',
@@ -791,17 +950,20 @@ export function createDefaultState(): AppState {
       nextConsultDate: '18 de Maio',
       nextConsultTime: '14h30 (MS)',
       nextConsultMode: 'On-line',
+      anamnesis: { ...DEFAULT_ANAMNESIS },
     },
-    activeTab: 'hoje',
-    planSubTab: 'cardapio',
-    symptomsSubTab: 'checkin',
-    guideCategory: 'Todos',
     cyclePhase: 'lutea',
     waterMl: 1500,
     waterGoalMl: 2250,
     routine: DEFAULT_ROUTINE.map((r) => ({ ...r })),
     exams: DEFAULT_EXAMS.map((e) => ({ ...e })),
-    expandedExamId: 'ferritina',
+    mealPlan: {
+      title: 'Plano Alimentar Anti-inflamatório',
+      phaseFocus: 'Adaptação por Fases do Ciclo',
+      notes:
+        'Priorize mastigação consciente, ordem inteligente do prato (fibras + proteína) e substituições livres conforme sua rotina — sem contagem de calorias.',
+      meals: MEAL_CATALOG,
+    },
     mealsDone: { cafe: true, almoco: true, lanche: false, jantar: false },
     selectedOptions: { ...DEFAULT_SELECTED_OPTIONS },
     shoppingChecked: {},
@@ -817,29 +979,31 @@ export function createDefaultState(): AppState {
     symptomNote: '',
     symptomLoggedToday: false,
     weeklyHistory: [
-      { label: 'Sem 1', discomfort: 82, energy: 38 },
-      { label: 'Sem 2', discomfort: 64, energy: 55 },
-      { label: 'Sem 3', discomfort: 46, energy: 72 },
-      { label: 'Sem 4', discomfort: 32, energy: 84 },
-      { label: 'Hoje', discomfort: 25, energy: 88 },
+      { date: 'Sem 1', label: 'Sem 1', discomfort: 82, energy: 38 },
+      { date: 'Sem 2', label: 'Sem 2', discomfort: 64, energy: 55 },
+      { date: 'Sem 3', label: 'Sem 3', discomfort: 46, energy: 72 },
+      { date: 'Sem 4', label: 'Sem 4', discomfort: 32, energy: 84 },
+      { date: 'Hoje', label: 'Hoje', discomfort: 25, energy: 88 },
     ],
     preConsultChecks: {
       exames: true,
       duvidas: false,
       diario: true,
     },
+    appointments: [],
   };
 }
 
 export function getOptionForSlot(
   slotId: string,
-  selectedOptions: Record<string, string>
+  selectedOptions: Record<string, string>,
+  meals: MealItem[] = MEAL_CATALOG
 ): MealOption | null {
-  for (const meal of MEAL_CATALOG) {
+  for (const meal of meals) {
     for (const slot of meal.slots) {
       if (slot.slotId === slotId) {
         const chosenId = selectedOptions[slotId];
-        return slot.options.find((o) => o.id === chosenId) || slot.options[0];
+        return slot.options.find((o) => o.id === chosenId) || slot.options[0] || null;
       }
     }
   }
@@ -847,7 +1011,8 @@ export function getOptionForSlot(
 }
 
 export function buildShoppingList(
-  selectedOptions: Record<string, string>
+  selectedOptions: Record<string, string>,
+  meals: MealItem[] = MEAL_CATALOG
 ): Record<string, string[]> {
   const grouped: Record<string, string[]> = {
     Hortifruti: [],
@@ -856,16 +1021,22 @@ export function buildShoppingList(
   };
   const seen = new Set<string>(['Chá de camomila, erva-doce e melissa']);
 
-  for (const meal of MEAL_CATALOG) {
+  for (const meal of meals) {
     for (const slot of meal.slots) {
-      const opt = getOptionForSlot(slot.slotId, selectedOptions);
-      if (opt && opt.shopping) {
-        for (const entry of opt.shopping) {
-          if (!seen.has(entry.item)) {
-            seen.add(entry.item);
-            if (!grouped[entry.cat]) grouped[entry.cat] = [];
-            grouped[entry.cat].push(entry.item);
+      const opt = getOptionForSlot(slot.slotId, selectedOptions, meals);
+      if (opt) {
+        if (opt.shopping && opt.shopping.length > 0) {
+          for (const entry of opt.shopping) {
+            if (!seen.has(entry.item)) {
+              seen.add(entry.item);
+              if (!grouped[entry.cat]) grouped[entry.cat] = [];
+              grouped[entry.cat].push(entry.item);
+            }
           }
+        } else if (!seen.has(opt.name)) {
+          seen.add(opt.name);
+          if (!grouped['Itens do Plano']) grouped['Itens do Plano'] = [];
+          grouped['Itens do Plano'].push(opt.name);
         }
       }
     }
@@ -920,5 +1091,11 @@ export function todayBRDate(): string {
   const d = String(now.getDate()).padStart(2, '0');
   const m = String(now.getMonth() + 1).padStart(2, '0');
   const y = now.getFullYear();
+  return `${d}/${m}/${y}`;
+}
+
+export function formatISODateToBR(iso: string): string {
+  if (!iso || iso.length < 10) return iso;
+  const [y, m, d] = iso.slice(0, 10).split('-');
   return `${d}/${m}/${y}`;
 }

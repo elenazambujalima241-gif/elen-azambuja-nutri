@@ -1,9 +1,19 @@
 export type CyclePhaseId = 'menstrual' | 'folicular' | 'ovulatoria' | 'lutea';
 export type UserRole = 'patient' | 'nutritionist';
-export type TabId = 'hoje' | 'plano' | 'sintomas' | 'guia' | 'elen';
-export type PlanSubTab = 'cardapio' | 'compras';
-export type SymptomsSubTab = 'checkin' | 'exames';
-export type GuideCategory = 'Todos' | 'Receitas' | 'Rótulos' | 'Restaurantes' | 'Intestino';
+export type PatientSection =
+  | 'inicio'
+  | 'plano'
+  | 'saude'
+  | 'exames'
+  | 'biblioteca'
+  | 'consultas';
+
+export type GuideCategory =
+  | 'Todos'
+  | 'Receitas'
+  | 'Rótulos'
+  | 'Restaurantes'
+  | 'Intestino';
 
 export interface CyclePhase {
   id: CyclePhaseId;
@@ -27,7 +37,7 @@ export interface MealOption {
   id: string;
   name: string;
   portion: string;
-  shopping: ShoppingEntry[];
+  shopping?: ShoppingEntry[];
 }
 
 export interface MealSlot {
@@ -43,11 +53,13 @@ export interface MealItem {
   slots: MealSlot[];
 }
 
-export interface SymptomField {
-  id: keyof SymptomScores;
-  label: string;
-  type: 'pain' | 'positive';
-  scale: [string, string, string, string];
+export interface MealPlanRecord {
+  id?: string;
+  userId?: string;
+  title: string;
+  phaseFocus: string;
+  notes: string;
+  meals: MealItem[];
 }
 
 export interface SymptomScores {
@@ -58,6 +70,13 @@ export interface SymptomScores {
   energia: number;
   sono: number;
   intestino: number;
+}
+
+export interface SymptomField {
+  id: keyof SymptomScores;
+  label: string;
+  type: 'pain' | 'positive';
+  scale: [string, string, string, string];
 }
 
 export interface RoutineItem {
@@ -104,9 +123,12 @@ export interface GuideItem {
 }
 
 export interface WeeklyPoint {
+  date: string;
   label: string;
   discomfort: number;
   energy: number;
+  waterMl?: number;
+  note?: string;
 }
 
 export interface PreConsultChecks {
@@ -115,11 +137,62 @@ export interface PreConsultChecks {
   diario: boolean;
 }
 
+export interface AnamnesisData {
+  main_complaint: string;
+  conditions: string[];
+  allergies: string;
+  medications: string;
+  sleep_hours: string;
+  water_habit: string;
+  bowel_frequency: string;
+  routine_notes: string;
+}
+
+export interface AppointmentItem {
+  id: string;
+  patient_id: string;
+  patient_name?: string;
+  patient_phone?: string | null;
+  title: string;
+  scheduled_date: string;
+  scheduled_time: string;
+  modality: 'On-line' | 'Presencial';
+  status: 'agendada' | 'confirmada' | 'realizada' | 'remarcada' | 'cancelada';
+  meeting_url: string;
+  summary_notes: string;
+}
+
+export interface ClinicalNote {
+  id: string;
+  patient_id: string;
+  author_id: string;
+  title: string;
+  content: string;
+  created_at: string;
+}
+
+export interface PatientInvite {
+  id: string;
+  full_name: string;
+  email: string | null;
+  phone: string | null;
+  plan_type: string;
+  focus_tags: string[];
+  cycle_objective: string;
+  status: 'pendente' | 'aceito';
+  created_at: string;
+}
+
 export interface PatientProfileData {
   id?: string;
   role: UserRole;
   fullName: string;
   email?: string;
+  phone?: string;
+  status: 'ativa' | 'pausada' | 'alta';
+  focusTags: string[];
+  cycleDay: number;
+  cycleLength: number;
   planType: string;
   cycleObjective: string;
   bioactiveFocus: string;
@@ -127,20 +200,17 @@ export interface PatientProfileData {
   nextConsultDate: string;
   nextConsultTime: string;
   nextConsultMode: string;
+  anamnesis: AnamnesisData;
 }
 
-export interface AppState {
+export interface PatientAppState {
   profile: PatientProfileData;
-  activeTab: TabId;
-  planSubTab: PlanSubTab;
-  symptomsSubTab: SymptomsSubTab;
-  guideCategory: GuideCategory;
   cyclePhase: CyclePhaseId;
   waterMl: number;
   waterGoalMl: number;
   routine: RoutineItem[];
   exams: LabExam[];
-  expandedExamId: string | null;
+  mealPlan: MealPlanRecord;
   mealsDone: Record<string, boolean>;
   selectedOptions: Record<string, string>;
   shoppingChecked: Record<string, boolean>;
@@ -149,4 +219,5 @@ export interface AppState {
   symptomLoggedToday: boolean;
   weeklyHistory: WeeklyPoint[];
   preConsultChecks: PreConsultChecks;
+  appointments: AppointmentItem[];
 }
