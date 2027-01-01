@@ -127,13 +127,13 @@ export function CircularSealEA({
       <text
         fill={color}
         fontFamily="var(--font-montserrat), sans-serif"
-        fontSize="8.3"
-        fontWeight="300"
-        letterSpacing="4.1"
+        fontSize="7.4"
+        fontWeight="400"
+        letterSpacing="2.45"
         opacity="0.88"
       >
         <textPath href={`#${pathId}`} startOffset="0%">
-          ELEN AZAMBUJA • NUTRICIONISTA •
+          ELEN AZAMBUJA • NUTRICIONISTA • SAÚDE DA MULHER •
         </textPath>
       </text>
       <g

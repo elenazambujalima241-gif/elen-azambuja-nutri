@@ -81,12 +81,12 @@ export default function InstagramBioPage() {
               alt="Seda burgundy, linho creme, ramos de oliveira e chá herbal — estética editorial Elen Azambuja"
               className="absolute inset-0 w-full h-full object-cover object-center"
             />
-            {/* Gradiente atmosférico burgundy para contraste perfeito do texto */}
+            {/* Gradiente atmosférico burgundy para contraste perfeito no topo e na base */}
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(42,18,18,0.44) 0%, rgba(42,18,18,0.16) 34%, rgba(42,18,18,0.78) 64%, rgba(42,18,18,0.96) 100%)',
+                  'linear-gradient(180deg, rgba(42,18,18,0.82) 0%, rgba(42,18,18,0.46) 24%, rgba(42,18,18,0.22) 42%, rgba(42,18,18,0.86) 62%, rgba(42,18,18,0.97) 100%)',
               }}
             />
 
