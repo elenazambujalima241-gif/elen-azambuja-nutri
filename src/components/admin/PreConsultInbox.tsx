@@ -8,6 +8,7 @@ import {
   MessageCircle,
   Send,
   Trash2,
+  UserPlus,
 } from 'lucide-react';
 import { formatISODateToBR } from '@/lib/brand';
 import type { PreConsultAnamnesis } from '@/lib/types';
@@ -21,6 +22,7 @@ interface PreConsultInboxProps {
   ) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
   onCopySuccess: (msg: string) => void;
+  onConvertToPatient?: (item: PreConsultAnamnesis) => void;
 }
 
 export function PreConsultInbox({
@@ -28,6 +30,7 @@ export function PreConsultInbox({
   onUpdateStatus,
   onDelete,
   onCopySuccess,
+  onConvertToPatient,
 }: PreConsultInboxProps) {
   const [filter, setFilter] = useState<'todas' | 'nova' | 'lida' | 'revisada'>(
     'todas'
@@ -311,6 +314,16 @@ export function PreConsultInbox({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
+                  {onConvertToPatient && (
+                    <button
+                      type="button"
+                      onClick={() => onConvertToPatient(selected)}
+                      className="px-4 py-2 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition shadow-soft cursor-pointer"
+                    >
+                      <UserPlus className="w-3.5 h-3.5" />
+                      <span>Cadastrar no App →</span>
+                    </button>
+                  )}
                   {selected.patient_phone && (
                     <a
                       href={`https://wa.me/${selected.patient_phone.replace(/\D/g, '').startsWith('55') ? selected.patient_phone.replace(/\D/g, '') : `55${selected.patient_phone.replace(/\D/g, '')}`}`}
@@ -330,7 +343,7 @@ export function PreConsultInbox({
                         selected.status === 'revisada' ? 'lida' : 'revisada'
                       )
                     }
-                    className="px-3.5 py-2 rounded-full bg-silkIvory hover:bg-nudeEmber/35 text-burgundy text-[10px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition"
+                    className="px-3.5 py-2 rounded-full bg-silkIvory hover:bg-nudeEmber/35 text-burgundy text-[10px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition cursor-pointer"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 text-oliveBrand" />
                     <span>
@@ -342,7 +355,7 @@ export function PreConsultInbox({
                   <button
                     type="button"
                     onClick={() => void onDelete(selected.id)}
-                    className="p-2 rounded-full border border-nudeEmber/50 text-feathers hover:text-blushed transition"
+                    className="p-2 rounded-full border border-nudeEmber/50 text-feathers hover:text-blushed transition cursor-pointer"
                     title="Excluir anamnese"
                   >
                     <Trash2 className="w-4 h-4" />

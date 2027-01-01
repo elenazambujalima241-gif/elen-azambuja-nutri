@@ -5,8 +5,11 @@ import Link from 'next/link';
 import {
   Activity,
   AlertCircle,
+  ArrowLeft,
+  ArrowRight,
   BookOpen,
   Calendar,
+  Check,
   CheckCircle2,
   ClipboardList,
   Copy,
@@ -1023,6 +1026,25 @@ export function AdminPortal() {
     }
   };
 
+  const handleConvertPreConsultToInvite = (item: PreConsultAnamnesis) => {
+    setInvName(item.patient_name || '');
+    setInvEmail(item.patient_email || '');
+    setInvPhone(item.patient_phone || '');
+    if (item.anamnesis?.goal_90_days) {
+      setInvObjective(item.anamnesis.goal_90_days);
+    }
+    if (
+      Array.isArray(item.anamnesis?.conditions) &&
+      item.anamnesis.conditions.length > 0
+    ) {
+      setInvTags(item.anamnesis.conditions);
+    }
+    setInviteModalOpen(true);
+    showToast(
+      `Dados de ${item.patient_name} carregados! Confirme o pré-cadastro para gerar o acesso privado ao App.`,
+    );
+  };
+
   const handleSignOut = async () => {
     const supabase = createClient();
     await supabase.auth.signOut();
@@ -1260,20 +1282,47 @@ export function AdminPortal() {
   const SIDEBAR_ITEMS: {
     id: AdminSection;
     label: string;
+    shortLabel: string;
     icon: React.ComponentType<{ className?: string }>;
     badge?: number;
   }[] = [
-    { id: 'dashboard', label: 'Visão do Consultório', icon: LayoutDashboard },
+    {
+      id: 'dashboard',
+      label: 'Início • Fluxo Clínico',
+      shortLabel: 'Início',
+      icon: LayoutDashboard,
+    },
     {
       id: 'preconsultas',
-      label: 'Pré-Consultas',
+      label: '1. Pré-Consultas',
+      shortLabel: '1. Pré-Consultas',
       icon: ClipboardList,
       badge: newPreConsultsCount,
     },
-    { id: 'pacientes', label: 'Pacientes & Prontuários', icon: Users },
-    { id: 'agenda', label: 'Agenda de Consultas', icon: Calendar },
-    { id: 'biblioteca', label: 'Biblioteca VIP (CMS)', icon: BookOpen },
-    { id: 'config', label: 'Configurações', icon: Settings },
+    {
+      id: 'pacientes',
+      label: '2. Prontuário & App',
+      shortLabel: '2. Prontuários',
+      icon: Users,
+    },
+    {
+      id: 'agenda',
+      label: '3. Agenda & Retornos',
+      shortLabel: '3. Agenda',
+      icon: Calendar,
+    },
+    {
+      id: 'biblioteca',
+      label: '4. Biblioteca VIP',
+      shortLabel: '4. Biblioteca',
+      icon: BookOpen,
+    },
+    {
+      id: 'config',
+      label: 'Links & Configurações',
+      shortLabel: 'Links',
+      icon: Settings,
+    },
   ];
 
   const activePatientsCount = patients.filter(
@@ -1285,26 +1334,41 @@ export function AdminPortal() {
 
   return (
     <div className="min-h-screen bg-paperIvory text-burgundy flex flex-col lg:flex-row">
-      {/* SIDEBAR FIXA ADMIN */}
-      <aside className="no-print lg:w-72 lg:shrink-0 bg-olive-editorial text-silkIvory lg:sticky lg:top-0 lg:h-screen p-6 flex flex-col justify-between">
-        <div className="space-y-8">
-          <div className="flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-white/12 border border-nudeEmber/40 flex items-center justify-center p-2">
-                <MonogramEA stroke="#F4F1EA" className="w-full h-full" strokeWidth={2.3} />
+      {/* SIDEBAR FIXA DESKTOP + HEADER COMPACTO MOBILE */}
+      <aside className="no-print lg:w-72 lg:shrink-0 bg-olive-editorial text-silkIvory lg:sticky lg:top-0 lg:h-screen px-4 py-4 sm:px-6 lg:p-6 flex flex-col justify-between gap-4 border-b border-silkIvory/10 lg:border-b-0">
+        <div className="space-y-4 lg:space-y-7">
+          <div className="flex items-center justify-between gap-3">
+            <Link href="/" className="flex items-center gap-3 min-w-0">
+              <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-nudeEmber/60 shadow-soft shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/elen-burgundy.jpg"
+                  alt="Elen Azambuja"
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
-              <div className="leading-none">
-                <p className="font-display text-lg tracking-[0.14em] text-white">
+              <div className="leading-none min-w-0">
+                <p className="font-display text-base sm:text-lg tracking-[0.12em] text-silkIvory truncate">
                   ELEN AZAMBUJA
                 </p>
-                <p className="text-[8.5px] uppercase tracking-[0.26em] text-nudeEmber mt-1">
-                  Painel Admin • Clínica
+                <p className="text-[8.5px] uppercase tracking-[0.24em] text-nudeEmber mt-1">
+                  Painel Clínico Privado
                 </p>
               </div>
             </Link>
+
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="lg:hidden px-3 py-1.5 rounded-full border border-silkIvory/20 text-nudeEmber text-[10px] uppercase tracking-wider inline-flex items-center gap-1"
+            >
+              <LogOut className="w-3 h-3" />
+              <span>Sair</span>
+            </button>
           </div>
 
-          <nav className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5">
+          {/* Navegação horizontal limpa no mobile, vertical no desktop */}
+          <nav className="flex lg:flex-col items-center lg:items-stretch gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
             {SIDEBAR_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = section === item.id;
@@ -1313,19 +1377,22 @@ export function AdminPortal() {
                   key={item.id}
                   type="button"
                   onClick={() => setSection(item.id)}
-                  className={`flex items-center justify-between gap-2 px-4 py-3 rounded-2xl text-xs font-medium transition ${
+                  className={`flex items-center justify-between gap-2 px-3.5 lg:px-4 py-2.5 lg:py-3 rounded-full lg:rounded-2xl text-xs font-medium whitespace-nowrap shrink-0 transition cursor-pointer ${
                     active
                       ? 'bg-paperIvory text-burgundy shadow-soft'
-                      : 'text-silkIvory/80 hover:bg-white/10 hover:text-white'
+                      : 'text-silkIvory/82 hover:bg-silkIvory/10 hover:text-silkIvory'
                   }`}
                 >
-                  <span className="flex items-center gap-3 min-w-0">
+                  <span className="flex items-center gap-2.5 min-w-0">
                     <Icon
                       className={`w-4 h-4 shrink-0 ${
                         active ? 'text-oliveBrand' : 'text-nudeEmber'
                       }`}
                     />
-                    <span className="truncate">{item.label}</span>
+                    <span className="lg:hidden">{item.shortLabel}</span>
+                    <span className="hidden lg:inline truncate">
+                      {item.label}
+                    </span>
                   </span>
                   {item.badge && item.badge > 0 ? (
                     <span
@@ -1344,26 +1411,36 @@ export function AdminPortal() {
           </nav>
         </div>
 
-        <div className="hidden lg:block space-y-3 pt-6 border-t border-white/15">
+        <div className="hidden lg:block space-y-2.5 pt-5 border-t border-silkIvory/15">
+          <button
+            type="button"
+            onClick={() =>
+              handleCopyPath('/bio', 'Link da Bio do Instagram (/bio) copiado!')
+            }
+            className="w-full py-2.5 rounded-full bg-silkIvory hover:bg-paperIvory text-burgundy text-[10px] font-semibold uppercase tracking-widest inline-flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <Copy className="w-3.5 h-3.5" />
+            <span>Copiar Link da Bio</span>
+          </button>
           <button
             type="button"
             onClick={() => void handleCopyAnamneseLink()}
-            className="w-full py-3 rounded-full bg-silkIvory hover:bg-white text-burgundy text-[10px] font-semibold uppercase tracking-widest inline-flex items-center justify-center gap-2 transition"
+            className="w-full py-2.5 rounded-full bg-silkIvory/12 hover:bg-silkIvory/20 text-silkIvory text-[10px] font-semibold uppercase tracking-widest inline-flex items-center justify-center gap-2 transition cursor-pointer"
           >
-            <Copy className="w-3.5 h-3.5" />
-            <span>Link Pré-Consulta</span>
+            <Copy className="w-3.5 h-3.5 text-nudeEmber" />
+            <span>Copiar Pré-Consulta</span>
           </button>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2 pt-1">
             <Link
               href="/app"
-              className="py-2 rounded-full bg-white/10 hover:bg-white/15 text-silkIvory text-[10px] font-semibold uppercase tracking-wider text-center transition"
+              className="py-2 rounded-full bg-silkIvory/10 hover:bg-silkIvory/18 text-silkIvory text-[10px] font-semibold uppercase tracking-wider text-center transition"
             >
               Ver App
             </Link>
             <button
               type="button"
               onClick={handleSignOut}
-              className="py-2 rounded-full border border-white/20 hover:bg-white/10 text-nudeEmber text-[10px] font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-1 transition"
+              className="py-2 rounded-full border border-silkIvory/20 hover:bg-silkIvory/10 text-nudeEmber text-[10px] font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-1 transition cursor-pointer"
             >
               <LogOut className="w-3 h-3" />
               <span>Sair</span>
@@ -1375,18 +1452,18 @@ export function AdminPortal() {
       {/* CONTEÚDO PRINCIPAL DO ADMIN */}
       <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-10">
         <div className="max-w-6xl mx-auto space-y-8 animate-fade-in">
-          {/* ================= 1. DASHBOARD DO CONSULTÓRIO ================= */}
+          {/* ================= 1. DASHBOARD PASSO A PASSO ================= */}
           {section === 'dashboard' && (
             <div className="space-y-8">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-silkIvory pb-5">
                 <div>
                   <span className="text-[10px] uppercase tracking-[0.24em] text-blushed font-semibold block">
-                    Consultório Digital • Saúde da Mulher
+                    Painel Clínico Guiado • Saúde da Mulher
                   </span>
                   <h1 className="font-display text-3xl sm:text-5xl text-burgundy mt-1">
-                    Visão Geral do{' '}
+                    Olá, Elen —{' '}
                     <span className="font-serif italic text-blushed">
-                      Consultório
+                      seu fluxo do dia
                     </span>
                   </h1>
                 </div>
@@ -1394,46 +1471,136 @@ export function AdminPortal() {
                   <button
                     type="button"
                     onClick={() => void handleCopyAnamneseLink()}
-                    className="px-4 py-2.5 rounded-full bg-oliveBrand hover:bg-oliveDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center gap-1.5 transition shadow-soft"
+                    className="px-4 py-2.5 rounded-full bg-oliveBrand hover:bg-oliveDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center gap-1.5 transition shadow-soft cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5" />
-                    <span>Copiar Link Pré-Consulta</span>
+                    <span>Copiar Pré-Consulta</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setInviteModalOpen(true)}
-                    className="px-5 py-2.5 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center gap-1.5 transition shadow-soft"
+                    className="px-5 py-2.5 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center gap-1.5 transition shadow-soft cursor-pointer"
                   >
                     <UserPlus className="w-4 h-4" />
-                    <span>Cadastrar Paciente</span>
+                    <span>Nova Paciente</span>
                   </button>
                 </div>
               </div>
 
-              {/* Alerta de Anamneses Pré-Consulta Recebidas */}
-              <section className="bg-satin-burgundy text-silkIvory rounded-3xl p-6 shadow-luxury flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <span className="text-[9.5px] uppercase tracking-[0.24em] text-nudeEmber font-semibold block">
-                    Anamneses Pré-Consulta • Antes do Atendimento
+              {/* ROTEIRO PASSO A PASSO DE CADA ATENDIMENTO */}
+              <section className="rounded-[28px] bg-creamCard border border-silkIvory p-6 sm:p-7 shadow-soft space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] uppercase tracking-[0.24em] text-sagebound font-semibold block">
+                      Como Atender Passo a Passo
+                    </span>
+                    <h2 className="font-display text-2xl sm:text-3xl text-burgundy mt-0.5">
+                      Roteiro Clínico de Cada Paciente
+                    </h2>
+                  </div>
+                  <span className="text-xs text-feathers">
+                    Siga os 4 passos em ordem
                   </span>
-                  <h2 className="font-display text-2xl sm:text-3xl text-white">
-                    {newPreConsultsCount > 0
-                      ? `Você tem ${newPreConsultsCount} ${newPreConsultsCount === 1 ? 'anamnese nova' : 'anamneses novas'} aguardando leitura`
-                      : 'Envie o link da Anamnese Pré-Consulta antes do atendimento'}
-                  </h2>
-                  <p className="text-xs text-silkIvory/80 font-light">
-                    {preConsults.length > 0
-                      ? `Total de ${preConsults.length} anamneses recebidas. Leia tudo antes da consulta para personalizar sua conduta.`
-                      : 'Sua paciente responde pelo link /anamnese sem precisar criar senha e tudo aparece aqui imediatamente.'}
-                  </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setSection('preconsultas')}
-                  className="px-6 py-3 rounded-full bg-silkIvory hover:bg-white text-burgundy text-[10.5px] font-semibold uppercase tracking-widest shrink-0 transition"
-                >
-                  Abrir Pré-Consultas →
-                </button>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setSection('preconsultas')}
+                    className="text-left rounded-[22px] bg-satin-burgundy text-silkIvory p-5 shadow-soft hover:translate-y-[-2px] transition flex flex-col justify-between gap-4 cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] uppercase tracking-[0.22em] text-nudeEmber font-semibold">
+                        Passo 01
+                      </span>
+                      {newPreConsultsCount > 0 && (
+                        <span className="px-2.5 py-0.5 rounded-full bg-nudeEmber text-burgundyDeep text-[10px] font-bold">
+                          {newPreConsultsCount} nova(s)
+                        </span>
+                      )}
+                    </div>
+                    <div>
+                      <p className="font-display text-xl text-silkIvory">
+                        Ler Pré-Consultas
+                      </p>
+                      <p className="text-xs text-silkIvory/80 font-light mt-1">
+                        Veja o que a paciente respondeu nos 5 passos antes do
+                        atendimento.
+                      </p>
+                    </div>
+                    <span className="text-[10.5px] uppercase tracking-[0.18em] text-nudeEmber font-semibold inline-flex items-center gap-1">
+                      Abrir ({preConsults.length}) <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setInviteModalOpen(true)}
+                    className="text-left rounded-[22px] bg-paperIvory border border-silkIvory hover:border-nudeEmber p-5 transition flex flex-col justify-between gap-4 cursor-pointer"
+                  >
+                    <span className="text-[10px] uppercase tracking-[0.22em] text-blushed font-semibold">
+                      Passo 02
+                    </span>
+                    <div>
+                      <p className="font-display text-xl text-burgundy">
+                        Cadastrar no App
+                      </p>
+                      <p className="text-xs text-oliveDeep/85 font-light mt-1">
+                        Crie o convite privado da paciente e envie o acesso do
+                        app pelo WhatsApp.
+                      </p>
+                    </div>
+                    <span className="text-[10.5px] uppercase tracking-[0.18em] text-blushed font-semibold inline-flex items-center gap-1">
+                      Convidar agora <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setSection('pacientes')}
+                    className="text-left rounded-[22px] bg-paperIvory border border-silkIvory hover:border-nudeEmber p-5 transition flex flex-col justify-between gap-4 cursor-pointer"
+                  >
+                    <span className="text-[10px] uppercase tracking-[0.22em] text-oliveBrand font-semibold">
+                      Passo 03
+                    </span>
+                    <div>
+                      <p className="font-display text-xl text-burgundy">
+                        Montar Prontuário
+                      </p>
+                      <p className="text-xs text-oliveDeep/85 font-light mt-1">
+                        Siga as 6 etapas guiadas: anamnese, plano alimentar,
+                        suplementos e exames.
+                      </p>
+                    </div>
+                    <span className="text-[10.5px] uppercase tracking-[0.18em] text-oliveBrand font-semibold inline-flex items-center gap-1">
+                      Abrir ({activePatientsCount} ativas){' '}
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setSection('agenda')}
+                    className="text-left rounded-[22px] bg-paperIvory border border-silkIvory hover:border-nudeEmber p-5 transition flex flex-col justify-between gap-4 cursor-pointer"
+                  >
+                    <span className="text-[10px] uppercase tracking-[0.22em] text-sagebound font-semibold">
+                      Passo 04
+                    </span>
+                    <div>
+                      <p className="font-display text-xl text-burgundy">
+                        Agenda &amp; Retornos
+                      </p>
+                      <p className="text-xs text-oliveDeep/85 font-light mt-1">
+                        Organize horários online/presenciais e acompanhe a
+                        evolução da paciente.
+                      </p>
+                    </div>
+                    <span className="text-[10.5px] uppercase tracking-[0.18em] text-sagebound font-semibold inline-flex items-center gap-1">
+                      Ver ({upcomingAppointments.length} agendadas){' '}
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </button>
+                </div>
               </section>
 
               {/* 4 KPIs Reais */}
@@ -1591,6 +1758,7 @@ export function AdminPortal() {
               onUpdateStatus={handleUpdatePreConsultStatus}
               onDelete={handleDeletePreConsult}
               onCopySuccess={showToast}
+              onConvertToPatient={handleConvertPreConsultToInvite}
             />
           )}
 
@@ -1777,41 +1945,136 @@ export function AdminPortal() {
                           )}
                         </div>
 
-                        {/* 6 Abas do Prontuário */}
-                        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 border-t border-silkIvory">
-                          {(
-                            [
-                              { id: 'resumo', label: 'Resumo & Anamnese', icon: ClipboardList },
-                              { id: 'plano', label: 'Plano Alimentar', icon: Utensils },
-                              { id: 'suplementos', label: 'Suplementos', icon: Pill },
-                              { id: 'exames', label: 'Exames', icon: Stethoscope },
-                              { id: 'evolucao', label: 'Evolução', icon: Activity },
-                              { id: 'consultas', label: 'Consultas', icon: Calendar },
-                            ] as {
-                              id: PatientRecordTab;
-                              label: string;
-                              icon: React.ComponentType<{ className?: string }>;
-                            }[]
-                          ).map((tab) => {
-                            const Icon = tab.icon;
-                            const active = recordTab === tab.id;
-                            return (
-                              <button
-                                key={tab.id}
-                                type="button"
-                                onClick={() => setRecordTab(tab.id)}
-                                className={`px-3.5 py-2 rounded-full text-[10.5px] font-semibold uppercase tracking-wider whitespace-nowrap inline-flex items-center gap-1.5 transition ${
-                                  active
-                                    ? 'bg-burgundy text-silkIvory shadow-soft'
-                                    : 'bg-paperIvory text-burgundy/75 hover:bg-silkIvory'
-                                }`}
-                              >
-                                <Icon className="w-3.5 h-3.5" />
-                                <span>{tab.label}</span>
-                              </button>
-                            );
-                          })}
-                        </div>
+                        {/* Roteiro Passo a Passo do Prontuário (6 Etapas) */}
+                        {(() => {
+                          const recordSteps: {
+                            id: PatientRecordTab;
+                            num: number;
+                            label: string;
+                            meta: string;
+                            icon: React.ComponentType<{ className?: string }>;
+                          }[] = [
+                            {
+                              id: 'resumo',
+                              num: 1,
+                              label: 'Anamnese & Perfil',
+                              meta: 'Histórico',
+                              icon: ClipboardList,
+                            },
+                            {
+                              id: 'plano',
+                              num: 2,
+                              label: 'Plano Alimentar',
+                              meta: `${selMealPlan.meals.length} refeições`,
+                              icon: Utensils,
+                            },
+                            {
+                              id: 'suplementos',
+                              num: 3,
+                              label: 'Suplementos',
+                              meta: `${selRoutine.length} itens`,
+                              icon: Pill,
+                            },
+                            {
+                              id: 'exames',
+                              num: 4,
+                              label: 'Exames',
+                              meta: `${selExams.length} marcadores`,
+                              icon: Stethoscope,
+                            },
+                            {
+                              id: 'evolucao',
+                              num: 5,
+                              label: 'Evolução',
+                              meta: `${selLogs.length} registros`,
+                              icon: Activity,
+                            },
+                            {
+                              id: 'consultas',
+                              num: 6,
+                              label: 'Agenda & App',
+                              meta: `${selAppointments.length} horários`,
+                              icon: Calendar,
+                            },
+                          ];
+                          const currentIdx = Math.max(
+                            0,
+                            recordSteps.findIndex((s) => s.id === recordTab),
+                          );
+                          const pct = Math.round(
+                            ((currentIdx + 1) / recordSteps.length) * 100,
+                          );
+
+                          return (
+                            <div className="pt-3 border-t border-silkIvory space-y-3">
+                              <div className="flex items-center justify-between text-[10.5px]">
+                                <span className="uppercase tracking-[0.2em] text-blushed font-semibold">
+                                  Etapa {currentIdx + 1} de {recordSteps.length}{' '}
+                                  • {recordSteps[currentIdx].label}
+                                </span>
+                                <span className="text-feathers font-medium tabular-nums">
+                                  {pct}% do roteiro
+                                </span>
+                              </div>
+                              <div className="h-1.5 w-full rounded-full bg-silkIvory overflow-hidden">
+                                <div
+                                  className="h-full rounded-full bg-oliveBrand transition-all duration-300"
+                                  style={{ width: `${pct}%` }}
+                                />
+                              </div>
+                              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+                                {recordSteps.map((stepItem, idx) => {
+                                  const active = recordTab === stepItem.id;
+                                  const passed = idx < currentIdx;
+                                  return (
+                                    <button
+                                      key={stepItem.id}
+                                      type="button"
+                                      onClick={() => setRecordTab(stepItem.id)}
+                                      className={`p-2.5 rounded-2xl text-left border transition cursor-pointer ${
+                                        active
+                                          ? 'bg-burgundy text-silkIvory border-burgundy shadow-soft'
+                                          : passed
+                                            ? 'bg-oliveBrand/10 text-burgundy border-oliveBrand/25 hover:bg-oliveBrand/15'
+                                            : 'bg-paperIvory text-burgundy/80 border-silkIvory hover:border-nudeEmber'
+                                      }`}
+                                    >
+                                      <div className="flex items-center gap-1.5">
+                                        <span
+                                          className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-semibold shrink-0 ${
+                                            active
+                                              ? 'bg-nudeEmber text-burgundyDeep'
+                                              : passed
+                                                ? 'bg-oliveBrand text-silkIvory'
+                                                : 'bg-silkIvory text-burgundy'
+                                          }`}
+                                        >
+                                          {passed ? (
+                                            <Check className="w-3 h-3" />
+                                          ) : (
+                                            stepItem.num
+                                          )}
+                                        </span>
+                                        <span className="text-[11px] font-semibold truncate">
+                                          {stepItem.label}
+                                        </span>
+                                      </div>
+                                      <span
+                                        className={`text-[9.5px] block mt-1 pl-6 truncate ${
+                                          active
+                                            ? 'text-nudeEmber'
+                                            : 'text-feathers'
+                                        }`}
+                                      >
+                                        {stepItem.meta}
+                                      </span>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          );
+                        })()}
                       </div>
 
                       {/* SUB-ABA 1: RESUMO, ANAMNESE & NOTAS PRIVADAS */}
@@ -2453,6 +2716,75 @@ export function AdminPortal() {
                           </div>
                         </div>
                       )}
+
+                      {/* BARRA GUIADA PASSO A PASSO NO RODAPÉ DO PRONTUÁRIO */}
+                      {(() => {
+                        const orderedTabs: {
+                          id: PatientRecordTab;
+                          label: string;
+                        }[] = [
+                          { id: 'resumo', label: 'Anamnese & Perfil' },
+                          { id: 'plano', label: 'Plano Alimentar' },
+                          { id: 'suplementos', label: 'Suplementos' },
+                          { id: 'exames', label: 'Exames Funcionais' },
+                          { id: 'evolucao', label: 'Evolução' },
+                          { id: 'consultas', label: 'Agenda & Entrega' },
+                        ];
+                        const idx = orderedTabs.findIndex(
+                          (t) => t.id === recordTab,
+                        );
+                        const prevTab = idx > 0 ? orderedTabs[idx - 1] : null;
+                        const nextTab =
+                          idx >= 0 && idx < orderedTabs.length - 1
+                            ? orderedTabs[idx + 1]
+                            : null;
+                        const appAccessMsg = `Olá, ${selectedPatient.full_name}! Seu acompanhamento nutricional e seu plano alimentar no App Exclusivo Elen Azambuja já estão atualizados. Acesse seu aplicativo privado por aqui: ${typeof window !== 'undefined' ? window.location.origin : 'https://elen-azambuja-nutri.vercel.app'}/login`;
+                        const cleanPhone = (selectedPatient.phone || '').replace(
+                          /\D/g,
+                          '',
+                        );
+                        const waAppUrl = `https://wa.me/${cleanPhone ? (cleanPhone.startsWith('55') ? cleanPhone : `55${cleanPhone}`) : ''}?text=${encodeURIComponent(appAccessMsg)}`;
+
+                        return (
+                          <div className="bg-creamCard rounded-3xl p-4 sm:p-5 border border-silkIvory shadow-soft flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                            {prevTab ? (
+                              <button
+                                type="button"
+                                onClick={() => setRecordTab(prevTab.id)}
+                                className="px-5 py-2.5 rounded-full border border-nudeEmber text-burgundy hover:bg-silkIvory text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
+                              >
+                                <ArrowLeft className="w-3.5 h-3.5" />
+                                <span>Voltar: {prevTab.label}</span>
+                              </button>
+                            ) : (
+                              <span className="text-[11px] text-feathers text-center sm:text-left">
+                                Etapa 1 de 6 • Comece revisando o perfil clínico
+                              </span>
+                            )}
+
+                            {nextTab ? (
+                              <button
+                                type="button"
+                                onClick={() => setRecordTab(nextTab.id)}
+                                className="px-6 py-3 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center justify-center gap-1.5 transition shadow-soft cursor-pointer"
+                              >
+                                <span>Próxima Etapa: {nextTab.label}</span>
+                                <ArrowRight className="w-3.5 h-3.5" />
+                              </button>
+                            ) : (
+                              <a
+                                href={waAppUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-6 py-3 rounded-full bg-oliveBrand hover:bg-oliveDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center justify-center gap-2 transition shadow-soft"
+                              >
+                                <MessageCircle className="w-4 h-4" />
+                                <span>Enviar Acesso do App no WhatsApp</span>
+                              </a>
+                            )}
+                          </div>
+                        );
+                      })()}
                     </>
                   ) : (
                     <div className="bg-creamCard rounded-3xl p-10 border border-silkIvory text-center text-sm text-feathers">

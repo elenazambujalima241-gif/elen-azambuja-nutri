@@ -7,7 +7,6 @@ import {
   ClipboardList,
   Globe,
   MessageCircle,
-  Smartphone,
 } from 'lucide-react';
 import { CircularSealEA, MonogramEA } from '@/components/Monogram';
 import {
@@ -23,12 +22,12 @@ import {
 export const metadata: Metadata = {
   title: 'Elen Azambuja — Nutricionista | Saúde da Mulher',
   description:
-    'Agende sua consulta, preencha a anamnese pré-consulta ou acesse o Portal da Paciente. Nutrição clínica para Endometriose, Lipedema, SOP e Ciclo Menstrual.',
+    'Agende sua consulta ou preencha a anamnese pré-consulta. Nutrição clínica para Endometriose, Lipedema, SOP e Ciclo Menstrual.',
   openGraph: {
     title: 'Elen Azambuja — Nutricionista | Saúde da Mulher',
     description:
       'Nutrição feminina baseada em evidências para viver sem dor. Endometriose, Lipedema, SOP e Ciclo Menstrual.',
-    images: ['/images/bio-editorial.jpg'],
+    images: ['/images/elen-burgundy.jpg'],
     type: 'website',
   },
 };
@@ -36,18 +35,18 @@ export const metadata: Metadata = {
 const JOURNEY_STEPS = [
   {
     step: '01',
-    title: 'Anamnese Pré-Consulta',
-    desc: 'Você responde antes do nosso encontro para eu chegar conhecendo seu ciclo, rotina e sintomas.',
+    title: 'Anamnese Pré-Consulta em 5 Passos',
+    desc: 'Você responde antes do encontro (sem precisar de senha) para eu chegar conhecendo seu ciclo, rotina e sintomas.',
   },
   {
     step: '02',
-    title: 'Consulta & Estratégia Real',
-    desc: 'Escuta clínica profunda, leitura funcional de exames e plano alimentar feito para sua vida — sem cortar tudo.',
+    title: 'Consulta Clínica & Estratégia Real',
+    desc: 'Escuta profunda, leitura funcional de exames e plano alimentar feito para sua vida — sem terrorismo nutricional.',
   },
   {
     step: '03',
-    title: 'App Exclusivo de Acompanhamento',
-    desc: 'Cardápio com trocas em 1 toque, suplementação, diário de sintomas e biblioteca VIP na palma da mão.',
+    title: 'Acompanhamento com App Exclusivo',
+    desc: 'Cardápio com trocas em 1 toque, suplementação, diário de sintomas e biblioteca VIP entregues após a consulta.',
   },
 ];
 
@@ -59,7 +58,6 @@ export default function InstagramBioPage() {
 
   return (
     <div className="min-h-screen bg-paperIvory text-burgundy selection:bg-nudeEmber/40 selection:text-burgundy">
-      {/* Faixa editorial sutil no topo (desktop e mobile) */}
       <div className="w-full border-b border-silkIvory/90 bg-paperIvory/85 backdrop-blur-sm">
         <div className="max-w-[540px] mx-auto px-5 py-3 flex items-center justify-between text-[9.5px] uppercase tracking-[0.26em] text-sagebound font-medium">
           <span>Elen Azambuja</span>
@@ -68,29 +66,26 @@ export default function InstagramBioPage() {
       </div>
 
       <main className="max-w-[540px] mx-auto px-4 sm:px-5 pt-5 pb-14 space-y-6">
-        {/* 1. CAPA EDITORIAL HERO — FOTOGRAFIA BESPOKE + TIPOGRAFIA DE REVISTA */}
+        {/* 1. CAPA EDITORIAL HERO COM FOTO REAL DA ELEN NO TERNO BURGUNDY */}
         <section
           aria-label="Apresentação Elen Azambuja"
           className="relative rounded-[28px] overflow-hidden shadow-luxury border border-burgundy/10 bg-burgundyDeep"
         >
-          <div className="relative min-h-[430px] sm:min-h-[470px] flex flex-col justify-between">
-            {/* Fotografia editorial */}
+          <div className="relative min-h-[480px] sm:min-h-[520px] flex flex-col justify-between">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/bio-editorial.jpg"
-              alt="Seda burgundy, linho creme, ramos de oliveira e chá herbal — estética editorial Elen Azambuja"
-              className="absolute inset-0 w-full h-full object-cover object-center"
+              src="/images/elen-burgundy.jpg"
+              alt="Elen Azambuja — Nutricionista especialista em Saúde da Mulher"
+              className="absolute inset-0 w-full h-full object-cover object-top"
             />
-            {/* Gradiente atmosférico burgundy para contraste perfeito no topo e na base */}
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(42,18,18,0.84) 0%, rgba(42,18,18,0.44) 22%, rgba(42,18,18,0.18) 38%, rgba(42,18,18,0.72) 52%, rgba(42,18,18,0.94) 68%, rgba(42,18,18,0.98) 100%)',
+                  'linear-gradient(180deg, rgba(42,18,18,0.68) 0%, rgba(42,18,18,0.12) 26%, rgba(42,18,18,0.14) 48%, rgba(42,18,18,0.82) 66%, rgba(42,18,18,0.97) 100%)',
               }}
             />
 
-            {/* Metadados superiores no estilo capa Vogue/Brandbook */}
             <div className="relative z-10 flex items-center justify-between gap-2 px-5 sm:px-6 pt-5 sm:pt-6">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-10 h-10 rounded-full bg-oliveBrand/90 backdrop-blur-sm border border-silkIvory/30 flex items-center justify-center p-2 shadow-soft shrink-0">
@@ -119,8 +114,7 @@ export default function InstagramBioPage() {
               </a>
             </div>
 
-            {/* Título Editorial Principal na base da foto */}
-            <div className="relative z-10 px-6 pb-7 pt-36 sm:pt-40 space-y-3.5">
+            <div className="relative z-10 px-6 pb-7 pt-44 sm:pt-48 space-y-3.5">
               <p className="text-[10px] uppercase tracking-[0.28em] text-nudeEmber font-medium">
                 Nutrição Clínica Feminina
               </p>
@@ -130,7 +124,7 @@ export default function InstagramBioPage() {
                   para viver sem dor.
                 </span>
               </h1>
-              <p className="text-[13.5px] sm:text-sm text-silkIvory/85 leading-relaxed font-light max-w-md">
+              <p className="text-[13.5px] sm:text-sm text-silkIvory/88 leading-relaxed font-light max-w-md">
                 Acompanhamento estratégico e acolhedor em{' '}
                 <strong className="font-medium text-silkIvory">
                   Endometriose, Lipedema, SOP e Ciclo Menstrual
@@ -146,9 +140,8 @@ export default function InstagramBioPage() {
           </div>
         </section>
 
-        {/* 2. BOTÕES DE AÇÃO PRINCIPAIS (CONVERSÃO DIRETA NA BIO) */}
+        {/* 2. BOTÕES DE AÇÃO PRINCIPAIS — SEM LINKS DE LOGIN */}
         <section aria-label="Acesso rápido" className="space-y-3">
-          {/* CTA 1 — Principal: Agendar Consulta no WhatsApp */}
           <a
             id="bio-cta-whatsapp"
             href={whatsappConsultUrl}
@@ -179,7 +172,6 @@ export default function InstagramBioPage() {
             </div>
           </a>
 
-          {/* CTA 2 — Anamnese Pré-Consulta (Sem Login) */}
           <Link
             id="bio-cta-anamnese"
             href="/anamnese"
@@ -192,7 +184,7 @@ export default function InstagramBioPage() {
                 </div>
                 <div className="min-w-0">
                   <span className="text-[9.5px] uppercase tracking-[0.24em] text-nudeEmber font-medium block">
-                    Já Tenho Consulta Marcada
+                    Formulário em 5 Passos
                   </span>
                   <span className="font-display text-lg sm:text-xl tracking-[0.03em] text-silkIvory block mt-0.5 leading-tight">
                     Preencher Anamnese Pré-Consulta
@@ -206,59 +198,34 @@ export default function InstagramBioPage() {
             </div>
           </Link>
 
-          {/* CTA 3 — Portal / App da Paciente */}
           <Link
-            id="bio-cta-app"
-            href="/login"
+            id="bio-cta-site"
+            href="/"
             className="group block rounded-[24px] bg-creamCard text-burgundy px-6 py-4.5 shadow-soft border border-silkIvory hover:border-nudeEmber hover:translate-y-[-2px] transition-all duration-300"
           >
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-4 min-w-0">
                 <div className="w-11 h-11 rounded-2xl bg-paperIvory border border-silkIvory flex items-center justify-center shrink-0">
-                  <Smartphone className="w-5 h-5 text-blushed" />
+                  <Globe className="w-5 h-5 text-blushed" />
                 </div>
                 <div className="min-w-0">
                   <span className="text-[9.5px] uppercase tracking-[0.24em] text-sagebound font-medium block">
-                    Já Sou Paciente
+                    Site Oficial &amp; Método Completo
                   </span>
                   <span className="font-display text-lg sm:text-xl tracking-[0.03em] text-burgundy block mt-0.5 leading-tight">
-                    Acessar Meu App &amp; Plano Alimentar
+                    Conhecer o Acompanhamento Completo
                   </span>
                   <span className="text-xs text-oliveDeep/85 font-light block mt-0.5">
-                    Cardápio, bússola do ciclo, exames e biblioteca VIP
+                    Veja como funciona a consulta, especialidades e dúvidas
                   </span>
                 </div>
               </div>
               <ArrowRight className="w-4 h-4 text-blushed shrink-0 transition-transform group-hover:translate-x-1" />
             </div>
           </Link>
-
-          {/* CTA 4 — Site Institucional Completo */}
-          <Link
-            id="bio-cta-site"
-            href="/"
-            className="group block rounded-[22px] bg-creamCard/75 text-burgundy px-6 py-4 border border-silkIvory hover:border-nudeEmber hover:bg-creamCard transition-all duration-200"
-          >
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-9 h-9 rounded-full bg-paperIvory border border-silkIvory flex items-center justify-center shrink-0">
-                  <Globe className="w-4 h-4 text-sagebound" />
-                </div>
-                <div className="min-w-0">
-                  <span className="font-display text-[17px] text-burgundy block leading-tight">
-                    Conhecer o Site &amp; Método Completo
-                  </span>
-                  <span className="text-[11.5px] text-sagebound font-light block mt-0.5">
-                    Veja como funciona a plataforma e a leitura funcional de exames
-                  </span>
-                </div>
-              </div>
-              <ArrowRight className="w-4 h-4 text-sagebound shrink-0 transition-transform group-hover:translate-x-1 group-hover:text-burgundy" />
-            </div>
-          </Link>
         </section>
 
-        {/* 3. ESPECIALIDADES INTERATIVAS — PARA QUEM CHEGA DE UM REEL / POST */}
+        {/* 3. ESPECIALIDADES INTERATIVAS */}
         <section aria-labelledby="bio-specialties-heading" className="pt-3 space-y-3.5">
           <div className="px-1 flex items-end justify-between gap-4">
             <div>
@@ -283,7 +250,7 @@ export default function InstagramBioPage() {
           <BioSpecialtiesAccordion />
         </section>
 
-        {/* 4. COMO FUNCIONA O ACOMPANHAMENTO (3 PASSOS CLAROS) */}
+        {/* 4. COMO FUNCIONA */}
         <section
           aria-labelledby="bio-journey-heading"
           className="rounded-[24px] bg-silkIvory/55 border border-silkIvory px-6 py-6 space-y-5"
@@ -322,7 +289,7 @@ export default function InstagramBioPage() {
           </ol>
         </section>
 
-        {/* 5. FECHAMENTO POÉTICO + SELO CIRCULAR OFICIAL + CONTATOS */}
+        {/* 5. RODAPÉ LIMPO — ZERO LINKS DE LOGIN */}
         <footer className="rounded-[28px] bg-creamCard border border-silkIvory px-6 py-8 text-center shadow-soft space-y-5">
           <div className="flex justify-center">
             <CircularSealEA
@@ -375,14 +342,8 @@ export default function InstagramBioPage() {
             <BioShareButton />
           </div>
 
-          <div className="pt-4 border-t border-silkIvory flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-feathers">
-            <span>© Elen Azambuja</span>
-            <Link
-              href="/admin"
-              className="hover:text-burgundy transition"
-            >
-              Área da Nutricionista
-            </Link>
+          <div className="pt-4 border-t border-silkIvory text-[10px] uppercase tracking-[0.2em] text-feathers">
+            © Elen Azambuja • Nutricionista
           </div>
         </footer>
       </main>
