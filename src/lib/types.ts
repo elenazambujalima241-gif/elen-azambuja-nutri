@@ -138,13 +138,50 @@ export interface PreConsultChecks {
 }
 
 export interface AnamnesisData {
+  // Bloco 1: Histórico & Objetivos
+  age: string;
+  occupation: string;
   main_complaint: string;
+  goal_90_days: string;
   conditions: string[];
-  allergies: string;
-  medications: string;
-  sleep_hours: string;
-  water_habit: string;
+  family_history: string;
+
+  // Bloco 2: Saúde Hormonal & Ciclo Menstrual
+  menstruates: string;
+  contraceptive_method: string;
+  cycle_duration_days: string;
+  flow_duration_days: string;
+  flow_intensity: string;
+  cramp_intensity: string;
+  pms_symptoms: string[];
+  hormonal_diagnoses_notes: string;
+
+  // Bloco 3: Saúde Intestinal & Digestiva
   bowel_frequency: string;
+  bristol_scale: string;
+  digestive_symptoms: string[];
+  trigger_foods: string;
+
+  // Bloco 4: Rotina Alimentar & Hidratação
+  wake_sleep_schedule: string;
+  meals_per_day: string;
+  cooking_routine: string;
+  typical_day_food: string;
+  craving_peak_time: string;
+  food_relationship: string;
+  water_habit: string;
+  caffeine_alcohol: string;
+  allergies: string;
+  food_preferences: string;
+
+  // Bloco 5: Sono, Estresse, Movimento & Medicações
+  sleep_hours: string;
+  sleep_quality: string;
+  stress_level: string;
+  physical_activity: string;
+  medications: string;
+  supplements_in_use: string;
+  surgeries_and_notes: string;
   routine_notes: string;
 }
 

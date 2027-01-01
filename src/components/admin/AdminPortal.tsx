@@ -54,6 +54,7 @@ import type {
 } from '@/lib/types';
 import { MonogramEA, OfficialLogoEA } from '@/components/Monogram';
 import { MealPlanBuilder } from '@/components/admin/MealPlanBuilder';
+import { AnamnesisSummary } from '@/components/admin/AnamnesisSummary';
 
 type AdminSection =
   | 'dashboard'
@@ -1827,45 +1828,11 @@ export function AdminPortal() {
                             </div>
                           </form>
 
-                          {/* Anamnese preenchida pela paciente */}
-                          <section className="bg-creamCard rounded-3xl p-6 border border-silkIvory shadow-soft space-y-3">
-                            <span className="text-[10px] uppercase tracking-[0.22em] text-oliveBrand font-semibold block">
-                              Anamnese Enviada pela Paciente
-                            </span>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                              <div className="p-3.5 rounded-2xl bg-paperIvory border border-silkIvory sm:col-span-2">
-                                <strong className="block text-[10px] uppercase tracking-wider text-sagebound mb-1">
-                                  Queixa Principal
-                                </strong>
-                                {selectedPatient.anamnesis?.main_complaint ||
-                                  'Ainda não preenchida pela paciente.'}
-                              </div>
-                              <div className="p-3.5 rounded-2xl bg-paperIvory border border-silkIvory">
-                                <strong className="block text-[10px] uppercase tracking-wider text-sagebound mb-1">
-                                  Alergias / Intolerâncias
-                                </strong>
-                                {selectedPatient.anamnesis?.allergies || '—'}
-                              </div>
-                              <div className="p-3.5 rounded-2xl bg-paperIvory border border-silkIvory">
-                                <strong className="block text-[10px] uppercase tracking-wider text-sagebound mb-1">
-                                  Medicações em Uso
-                                </strong>
-                                {selectedPatient.anamnesis?.medications || '—'}
-                              </div>
-                              <div className="p-3.5 rounded-2xl bg-paperIvory border border-silkIvory">
-                                <strong className="block text-[10px] uppercase tracking-wider text-sagebound mb-1">
-                                  Sono
-                                </strong>
-                                {selectedPatient.anamnesis?.sleep_hours || '—'}
-                              </div>
-                              <div className="p-3.5 rounded-2xl bg-paperIvory border border-silkIvory">
-                                <strong className="block text-[10px] uppercase tracking-wider text-sagebound mb-1">
-                                  Ritmo Intestinal
-                                </strong>
-                                {selectedPatient.anamnesis?.bowel_frequency || '—'}
-                              </div>
-                            </div>
-                          </section>
+                          {/* Anamnese completa preenchida pela paciente */}
+                          <AnamnesisSummary
+                            patientName={selectedPatient.full_name}
+                            anamnesis={selectedPatient.anamnesis}
+                          />
 
                           {/* Notas Privadas da Nutricionista (Prontuário Secreto) */}
                           <section className="bg-creamCard rounded-3xl p-6 border border-silkIvory shadow-soft space-y-4">

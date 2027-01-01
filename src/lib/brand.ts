@@ -24,6 +24,40 @@ export const CLINICAL_CONDITIONS = [
   'Inflamação Intestinal / Disbiose',
   'Fadiga & Queda Capilar',
   'Tireoide / Hipotireoidismo',
+  'Candidíase de Repetição',
+  'Enxaqueca Menstrual',
+];
+
+export const PMS_SYMPTOMS_OPTIONS = [
+  'Inchaço / retenção de líquido',
+  'Cólica ou dor pélvica',
+  'Dor ou peso nas pernas',
+  'Vontade intensa de doce',
+  'Irritabilidade / alteração de humor',
+  'Enxaqueca / dor de cabeça',
+  'Acne hormonal',
+  'Sensibilidade nas mamas',
+  'Fadiga / cansaço extremo',
+  'Queda de cabelo / unhas fracas',
+];
+
+export const DIGESTIVE_SYMPTOMS_OPTIONS = [
+  'Estufamento abdominal às 18h',
+  'Gases excessivos',
+  'Intestino preso / constipação',
+  'Azia ou refluxo',
+  'Digestão lenta / peso no estômago',
+  'Dor ou cólica intestinal após comer',
+  'Fezes amolecidas / urgência',
+  'Náuseas frequentes',
+];
+
+export const BRISTOL_OPTIONS = [
+  'Tipo 1–2 • Ressecadas / em bolinhas (esforço para evacuar)',
+  'Tipo 3–4 • Formadas, macias e lisas (padrão ideal)',
+  'Tipo 5–6 • Pastosas / fragmentadas / amolecidas',
+  'Tipo 7 • Líquidas / diarreia frequente',
+  'Alterna entre preso e solto ao longo do ciclo',
 ];
 
 export const EXAM_TEMPLATES: Omit<LabExam, 'id' | 'value' | 'date'>[] = [
@@ -922,15 +956,69 @@ export const DEFAULT_SELECTED_OPTIONS: Record<string, string> = {
 };
 
 export const DEFAULT_ANAMNESIS: AnamnesisData = {
+  age: '',
+  occupation: '',
   main_complaint: '',
+  goal_90_days: '',
   conditions: [],
-  allergies: '',
-  medications: '',
-  sleep_hours: '',
-  water_habit: '',
+  family_history: '',
+
+  menstruates: '',
+  contraceptive_method: '',
+  cycle_duration_days: '',
+  flow_duration_days: '',
+  flow_intensity: '',
+  cramp_intensity: '',
+  pms_symptoms: [],
+  hormonal_diagnoses_notes: '',
+
   bowel_frequency: '',
+  bristol_scale: '',
+  digestive_symptoms: [],
+  trigger_foods: '',
+
+  wake_sleep_schedule: '',
+  meals_per_day: '',
+  cooking_routine: '',
+  typical_day_food: '',
+  craving_peak_time: '',
+  food_relationship: '',
+  water_habit: '',
+  caffeine_alcohol: '',
+  allergies: '',
+  food_preferences: '',
+
+  sleep_hours: '',
+  sleep_quality: '',
+  stress_level: '',
+  physical_activity: '',
+  medications: '',
+  supplements_in_use: '',
+  surgeries_and_notes: '',
   routine_notes: '',
 };
+
+export function calculateAnamnesisCompletion(a: AnamnesisData): number {
+  const checks = [
+    Boolean(a.age?.trim()),
+    Boolean(a.main_complaint?.trim()),
+    Boolean(a.goal_90_days?.trim()),
+    a.conditions.length > 0,
+    Boolean(a.menstruates?.trim()),
+    Boolean(a.cramp_intensity?.trim()),
+    a.pms_symptoms.length > 0,
+    Boolean(a.bowel_frequency?.trim()),
+    Boolean(a.bristol_scale?.trim()),
+    Boolean(a.typical_day_food?.trim()),
+    Boolean(a.water_habit?.trim()),
+    Boolean(a.sleep_hours?.trim()),
+    Boolean(a.stress_level?.trim()),
+    Boolean(a.physical_activity?.trim()),
+    Boolean(a.medications?.trim()),
+  ];
+  const filled = checks.filter(Boolean).length;
+  return Math.round((filled / checks.length) * 100);
+}
 
 export function createDefaultPatientState(): PatientAppState {
   return {

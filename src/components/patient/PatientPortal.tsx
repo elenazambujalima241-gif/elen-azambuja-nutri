@@ -25,7 +25,6 @@ import {
 import { createClient } from '@/lib/supabase/client';
 import {
   buildShoppingList,
-  CLINICAL_CONDITIONS,
   createDefaultPatientState,
   CYCLE_PHASES,
   DEFAULT_ANAMNESIS,
@@ -58,6 +57,7 @@ import type {
   WeeklyPoint,
 } from '@/lib/types';
 import { MonogramEA } from '@/components/Monogram';
+import { AnamnesisForm } from '@/components/patient/AnamnesisForm';
 import {
   PatientExamModal,
   PatientGuideModal,
@@ -440,7 +440,14 @@ export function PatientPortal() {
             setState((prev) => ({
               ...prev,
               ...parsed,
-              profile: { ...prev.profile, ...(parsed.profile || {}) },
+              profile: {
+                ...prev.profile,
+                ...(parsed.profile || {}),
+                anamnesis: {
+                  ...DEFAULT_ANAMNESIS,
+                  ...(parsed.profile?.anamnesis || {}),
+                },
+              },
             }));
           }
         } catch {
@@ -2229,195 +2236,23 @@ export function PatientPortal() {
                   </section>
                 </div>
 
-                {/* Formulário de Anamnese de Saúde da Mulher */}
-                <form
-                  onSubmit={handleSaveAnamnesis}
-                  className="lg:col-span-7 bg-creamCard rounded-3xl p-6 sm:p-8 border border-silkIvory shadow-soft space-y-5"
-                >
-                  <div className="border-b border-silkIvory pb-4">
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-blushed font-semibold block">
-                      Questionário Pré-consulta
-                    </span>
-                    <h2 className="font-display text-3xl text-burgundy mt-0.5">
-                      Minha Anamnese em Saúde da Mulher
-                    </h2>
-                    <p className="text-xs text-burgundy/75 font-light mt-1">
-                      Suas respostas ficam disponíveis automaticamente no
-                      prontuário da Elen Azambuja.
-                    </p>
-                  </div>
-
-                  <div className="space-y-2">
-                    <span className="text-[10px] font-semibold uppercase tracking-widest text-sagebound block">
-                      Condições / Focos de Acompanhamento
-                    </span>
-                    <div className="flex flex-wrap gap-2">
-                      {CLINICAL_CONDITIONS.map((cond) => {
-                        const selected =
-                          state.profile.anamnesis.conditions.includes(cond);
-                        return (
-                          <button
-                            key={cond}
-                            type="button"
-                            onClick={() => {
-                              const nextConds = selected
-                                ? state.profile.anamnesis.conditions.filter(
-                                    (c) => c !== cond
-                                  )
-                                : [...state.profile.anamnesis.conditions, cond];
-                              updateState((prev) => ({
-                                ...prev,
-                                profile: {
-                                  ...prev.profile,
-                                  anamnesis: {
-                                    ...prev.profile.anamnesis,
-                                    conditions: nextConds,
-                                  },
-                                },
-                              }));
-                            }}
-                            className={`px-3.5 py-2 rounded-full text-xs font-medium border transition ${
-                              selected
-                                ? 'bg-oliveBrand text-silkIvory border-oliveBrand'
-                                : 'bg-paperIvory text-burgundy/80 border-silkIvory hover:border-nudeEmber'
-                            }`}
-                          >
-                            {cond}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-[10px] font-semibold uppercase tracking-widest text-sagebound block">
-                      Principal Queixa ou Objetivo Atual
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={state.profile.anamnesis.main_complaint}
-                      onChange={(e) =>
-                        updateState((prev) => ({
-                          ...prev,
-                          profile: {
-                            ...prev.profile,
-                            anamnesis: {
-                              ...prev.profile.anamnesis,
-                              main_complaint: e.target.value,
-                            },
-                          },
-                        }))
-                      }
-                      placeholder="Ex.: Cólicas fortes nos 2 primeiros dias, cansaço à tarde e inchaço abdominal..."
-                      className="w-full px-4 py-3 rounded-2xl bg-paperIvory border border-silkIvory focus:border-oliveBrand focus:outline-none text-xs sm:text-sm resize-none"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1.5">
-                      <label className="text-[10px] font-semibold uppercase tracking-widest text-sagebound block">
-                        Alergias / Intolerâncias
-                      </label>
-                      <input
-                        type="text"
-                        value={state.profile.anamnesis.allergies}
-                        onChange={(e) =>
-                          updateState((prev) => ({
-                            ...prev,
-                            profile: {
-                              ...prev.profile,
-                              anamnesis: {
-                                ...prev.profile.anamnesis,
-                                allergies: e.target.value,
-                              },
-                            },
-                          }))
-                        }
-                        placeholder="Ex.: Lactose, glúten, amendoim..."
-                        className="w-full px-4 py-3 rounded-2xl bg-paperIvory border border-silkIvory text-xs sm:text-sm"
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <label className="text-[10px] font-semibold uppercase tracking-widest text-sagebound block">
-                        Medicações / Suplementos em Uso
-                      </label>
-                      <input
-                        type="text"
-                        value={state.profile.anamnesis.medications}
-                        onChange={(e) =>
-                          updateState((prev) => ({
-                            ...prev,
-                            profile: {
-                              ...prev.profile,
-                              anamnesis: {
-                                ...prev.profile.anamnesis,
-                                medications: e.target.value,
-                              },
-                            },
-                          }))
-                        }
-                        placeholder="Ex.: Anticoncepcional, levotiroxina, magnésio..."
-                        className="w-full px-4 py-3 rounded-2xl bg-paperIvory border border-silkIvory text-xs sm:text-sm"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1.5">
-                      <label className="text-[10px] font-semibold uppercase tracking-widest text-sagebound block">
-                        Horas de Sono / Qualidade
-                      </label>
-                      <input
-                        type="text"
-                        value={state.profile.anamnesis.sleep_hours}
-                        onChange={(e) =>
-                          updateState((prev) => ({
-                            ...prev,
-                            profile: {
-                              ...prev.profile,
-                              anamnesis: {
-                                ...prev.profile.anamnesis,
-                                sleep_hours: e.target.value,
-                              },
-                            },
-                          }))
-                        }
-                        placeholder="Ex.: 6h30, acordo cansada"
-                        className="w-full px-4 py-3 rounded-2xl bg-paperIvory border border-silkIvory text-xs sm:text-sm"
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <label className="text-[10px] font-semibold uppercase tracking-widest text-sagebound block">
-                        Ritmo Intestinal
-                      </label>
-                      <input
-                        type="text"
-                        value={state.profile.anamnesis.bowel_frequency}
-                        onChange={(e) =>
-                          updateState((prev) => ({
-                            ...prev,
-                            profile: {
-                              ...prev.profile,
-                              anamnesis: {
-                                ...prev.profile.anamnesis,
-                                bowel_frequency: e.target.value,
-                              },
-                            },
-                          }))
-                        }
-                        placeholder="Ex.: A cada 2 dias, sensação de gases"
-                        className="w-full px-4 py-3 rounded-2xl bg-paperIvory border border-silkIvory text-xs sm:text-sm"
-                      />
-                    </div>
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full py-4 rounded-full bg-oliveBrand hover:bg-oliveDeep text-silkIvory text-[11px] font-semibold uppercase tracking-widest transition shadow-soft"
-                  >
-                    Salvar Anamnese no Prontuário
-                  </button>
-                </form>
+                {/* Formulário Completo de Anamnese de Saúde da Mulher (5 Blocos) */}
+                <div className="lg:col-span-7">
+                  <AnamnesisForm
+                    patientName={state.profile.fullName}
+                    value={state.profile.anamnesis}
+                    onChange={(nextAnamnesis) =>
+                      updateState((prev) => ({
+                        ...prev,
+                        profile: {
+                          ...prev.profile,
+                          anamnesis: nextAnamnesis,
+                        },
+                      }))
+                    }
+                    onSubmit={handleSaveAnamnesis}
+                  />
+                </div>
               </div>
             </div>
           )}
