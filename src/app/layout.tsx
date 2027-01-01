@@ -25,6 +25,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://elen-azambuja-nutri.vercel.app'),
   title: 'Elen Azambuja — App de Nutrição | Saúde da Mulher',
   description:
     'Acompanhamento nutricional individualizado para Saúde da Mulher: ciclo menstrual, endometriose, lipedema, SOP, cardápio inteligente, sintomas e leitura funcional de exames.',

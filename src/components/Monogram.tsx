@@ -93,3 +93,64 @@ export function OfficialLogoEA({
     </svg>
   );
 }
+
+interface CircularSealProps {
+  color?: string;
+  className?: string;
+  idSuffix?: string;
+}
+
+/**
+ * Selo Circular Oficial Elen Azambuja (Seção 5.3 do Brandbook):
+ * Texto circular em Montserrat Light uppercase + Monograma EA contínuo ao centro.
+ */
+export function CircularSealEA({
+  color = '#42201F',
+  className = 'w-28 h-28',
+  idSuffix = 'ea-seal',
+}: CircularSealProps) {
+  const pathId = `circular-seal-path-${idSuffix}`;
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 160 160"
+      className={className}
+      role="img"
+      aria-label="Selo oficial Elen Azambuja Nutricionista"
+    >
+      <defs>
+        <path
+          id={pathId}
+          d="M 80, 80 m -56, 0 a 56,56 0 1,1 112,0 a 56,56 0 1,1 -112,0"
+        />
+      </defs>
+      <text
+        fill={color}
+        fontFamily="var(--font-montserrat), sans-serif"
+        fontSize="8.3"
+        fontWeight="300"
+        letterSpacing="4.1"
+        opacity="0.88"
+      >
+        <textPath href={`#${pathId}`} startOffset="0%">
+          ELEN AZAMBUJA • NUTRICIONISTA •
+        </textPath>
+      </text>
+      <g
+        transform="translate(46, 46) scale(0.98)"
+        fill="none"
+        stroke={color}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <g transform="translate(-146, -36)">
+          <path d="M 183 42 C 165 40, 152 50, 152 67 C 152 86, 165 98, 178 98 C 190 98, 198 86, 196 68" />
+          <path d="M 153 68 L 176 68" />
+          <path d="M 168 98 L 188 42 L 208 98" />
+          <path d="M 176 79 C 184 77, 194 77, 202 80" />
+        </g>
+      </g>
+    </svg>
+  );
+}

@@ -1013,6 +1013,16 @@ export function AdminPortal() {
     }
   };
 
+  const handleCopyPath = async (path: string, message: string) => {
+    const url = `${window.location.origin}${path}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(message);
+    } catch {
+      showToast(url);
+    }
+  };
+
   const handleSignOut = async () => {
     const supabase = createClient();
     await supabase.auth.signOut();
@@ -2759,21 +2769,49 @@ export function AdminPortal() {
                   <div className="flex items-center gap-2 text-blushed">
                     <CheckCircle2 className="w-5 h-5" />
                     <h2 className="font-display text-2xl text-burgundy">
-                      Link para Pacientes
+                      Links Oficiais da Clínica
                     </h2>
                   </div>
                   <p className="text-xs text-burgundy/80 font-light leading-relaxed">
-                    Envie este link após a consulta ou deixe na bio do Instagram
-                    para suas pacientes criarem a conta e acessarem o plano.
+                    Copie rapidamente o link da bio do Instagram, da anamnese
+                    pré-consulta (sem login) ou do cadastro das pacientes.
                   </p>
-                  <button
-                    type="button"
-                    onClick={handleCopyPortalLink}
-                    className="px-6 py-3 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center gap-2 transition"
-                  >
-                    <Copy className="w-4 h-4" />
-                    <span>Copiar Link de Cadastro das Pacientes</span>
-                  </button>
+                  <div className="flex flex-col gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleCopyPath(
+                          '/bio',
+                          'Link da Bio do Instagram (/bio) copiado!',
+                        )
+                      }
+                      className="px-5 py-3 rounded-full bg-burgundy hover:bg-burgundyDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center justify-center gap-2 transition"
+                    >
+                      <Copy className="w-4 h-4" />
+                      <span>Copiar Link da Bio do Instagram (/bio)</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleCopyPath(
+                          '/anamnese',
+                          'Link da Anamnese Pré-Consulta (/anamnese) copiado!',
+                        )
+                      }
+                      className="px-5 py-3 rounded-full bg-oliveBrand hover:bg-oliveDeep text-silkIvory text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center justify-center gap-2 transition"
+                    >
+                      <Copy className="w-4 h-4" />
+                      <span>Copiar Link Anamnese Pré-Consulta</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleCopyPortalLink}
+                      className="px-5 py-3 rounded-full border border-nudeEmber text-burgundy hover:bg-silkIvory text-[10.5px] font-semibold uppercase tracking-widest inline-flex items-center justify-center gap-2 transition"
+                    >
+                      <Copy className="w-4 h-4" />
+                      <span>Copiar Link de Cadastro das Pacientes</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
