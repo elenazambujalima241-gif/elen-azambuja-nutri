@@ -86,25 +86,25 @@ export default function InstagramBioPage() {
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(42,18,18,0.82) 0%, rgba(42,18,18,0.46) 24%, rgba(42,18,18,0.22) 42%, rgba(42,18,18,0.86) 62%, rgba(42,18,18,0.97) 100%)',
+                  'linear-gradient(180deg, rgba(42,18,18,0.84) 0%, rgba(42,18,18,0.44) 22%, rgba(42,18,18,0.18) 38%, rgba(42,18,18,0.72) 52%, rgba(42,18,18,0.94) 68%, rgba(42,18,18,0.98) 100%)',
               }}
             />
 
             {/* Metadados superiores no estilo capa Vogue/Brandbook */}
-            <div className="relative z-10 flex items-center justify-between px-6 pt-6">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-full bg-oliveBrand/90 backdrop-blur-sm border border-silkIvory/30 flex items-center justify-center p-2 shadow-soft">
+            <div className="relative z-10 flex items-center justify-between gap-2 px-5 sm:px-6 pt-5 sm:pt-6">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-10 h-10 rounded-full bg-oliveBrand/90 backdrop-blur-sm border border-silkIvory/30 flex items-center justify-center p-2 shadow-soft shrink-0">
                   <MonogramEA
                     stroke="#F4F1EA"
                     className="w-full h-full"
                     strokeWidth={2.2}
                   />
                 </div>
-                <div className="leading-none">
-                  <span className="font-display text-base tracking-[0.16em] text-silkIvory block">
+                <div className="leading-none min-w-0">
+                  <span className="font-display text-[13.5px] sm:text-base tracking-[0.13em] text-silkIvory block whitespace-nowrap">
                     ELEN AZAMBUJA
                   </span>
-                  <span className="text-[9px] uppercase tracking-[0.26em] text-nudeEmber block mt-1">
+                  <span className="text-[8.5px] uppercase tracking-[0.24em] text-nudeEmber block mt-1">
                     Nutricionista
                   </span>
                 </div>
@@ -113,14 +113,14 @@ export default function InstagramBioPage() {
                 href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[10px] tracking-[0.12em] text-silkIvory/90 hover:text-nudeEmber transition bg-burgundyDeep/45 backdrop-blur-sm px-3 py-1.5 rounded-full border border-silkIvory/20"
+                className="text-[9.5px] tracking-[0.08em] text-silkIvory/90 hover:text-nudeEmber transition bg-burgundyDeep/55 backdrop-blur-sm px-2.5 py-1.5 rounded-full border border-silkIvory/20 shrink-0 whitespace-nowrap"
               >
                 {INSTAGRAM_HANDLE}
               </a>
             </div>
 
             {/* Título Editorial Principal na base da foto */}
-            <div className="relative z-10 px-6 pb-7 pt-24 space-y-3.5">
+            <div className="relative z-10 px-6 pb-7 pt-36 sm:pt-40 space-y-3.5">
               <p className="text-[10px] uppercase tracking-[0.28em] text-nudeEmber font-medium">
                 Nutrição Clínica Feminina
               </p>
