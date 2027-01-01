@@ -1,26 +1,191 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ea-olive: #555749;
+  --ea-olive-deep: #4F5044;
+  --ea-burgundy: #42201F;
+  --ea-burgundy-deep: #2A1212;
+  --ea-blushed: #7C404C;
+  --ea-rose-bare: #A2726D;
+  --ea-nude-ember: #C1A298;
+  --ea-sagebound: #7C7358;
+  --ea-honey-gold: #98704A;
+  --ea-feathers: #A3998E;
+  --ea-silk-ivory: #E9E5DE;
+  --ea-paper-ivory: #F5F2EC;
+  --ea-cream-card: #FAF8F4;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-oliveBrand: #555749;
+  --color-oliveDeep: #4F5044;
+  --color-sagebound: #7C7358;
+  --color-burgundy: #42201F;
+  --color-burgundyDeep: #2A1212;
+  --color-blushed: #7C404C;
+  --color-roseBare: #A2726D;
+  --color-nudeEmber: #C1A298;
+  --color-feathers: #A3998E;
+  --color-silkIvory: #E9E5DE;
+  --color-paperIvory: #F5F2EC;
+  --color-creamCard: #FAF8F4;
+  --color-honeyGold: #98704A;
+
+  --font-display: var(--font-forum), Georgia, serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-montserrat), -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --shadow-luxury: 0 22px 52px -14px rgba(66, 32, 31, 0.16);
+  --shadow-device: 0 32px 80px -18px rgba(42, 18, 18, 0.34);
+  --shadow-soft: 0 6px 22px rgba(66, 32, 31, 0.06);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background-color: #E9E5DE;
+  color: #42201F;
+  font-family: var(--font-montserrat), -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+.ea-stage-bg {
+  background-color: #E9E5DE;
+  background-image:
+    radial-gradient(circle at 14% 18%, rgba(85, 87, 73, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(124, 64, 76, 0.14) 0%, transparent 48%),
+    linear-gradient(155deg, #F5F2EC 0%, #E9E5DE 100%);
+}
+
+/* Superfícies Editoriais Oficiais da Marca */
+.bg-satin-burgundy {
+  background:
+    radial-gradient(ellipse at 18% 20%, rgba(124, 64, 76, 0.56) 0%, transparent 56%),
+    radial-gradient(ellipse at 86% 84%, rgba(152, 112, 74, 0.22) 0%, transparent 52%),
+    linear-gradient(140deg, #2D1112 0%, #4C1E22 48%, #2E1113 100%);
+}
+
+.bg-olive-editorial {
+  background:
+    radial-gradient(circle at 22% 18%, rgba(138, 130, 102, 0.44) 0%, transparent 56%),
+    radial-gradient(circle at 85% 88%, rgba(193, 162, 152, 0.16) 0%, transparent 46%),
+    linear-gradient(150deg, #5D5F50 0%, #4F5044 58%, #3B3C32 100%);
+}
+
+.bg-blushed-editorial {
+  background:
+    radial-gradient(circle at 24% 20%, rgba(162, 114, 109, 0.45) 0%, transparent 55%),
+    linear-gradient(145deg, #824450 0%, #6A3440 55%, #4A1F28 100%);
+}
+
+.bg-sage-editorial {
+  background:
+    radial-gradient(circle at 25% 20%, rgba(152, 112, 74, 0.32) 0%, transparent 55%),
+    linear-gradient(145deg, #7C7358 0%, #635B45 60%, #4B4636 100%);
+}
+
+/* Moldura do Smartphone no Desktop vs App Nativo no Celular */
+.phone-shell {
+  width: 100%;
+  max-width: 420px;
+  height: min(856px, calc(100vh - 96px));
+  border-radius: 46px;
+  background: #2A1212;
+  padding: 10px;
+  box-shadow: 0 34px 85px -18px rgba(42, 18, 18, 0.38), 0 0 0 1px rgba(193, 162, 152, 0.35);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 37px;
+  background: #F5F2EC;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.fullscreen-stage {
+  background: #F5F2EC !important;
+  padding: 0 !important;
+  min-height: 100vh;
+}
+
+.fullscreen-stage .phone-shell {
+  max-width: 520px;
+  height: 100vh;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.fullscreen-stage .phone-screen {
+  border-radius: 0;
+}
+
+@media (max-width: 640px) {
+  .desktop-topbar {
+    display: none !important;
+  }
+  .stage-wrapper {
+    padding: 0 !important;
+    min-height: 100dvh !important;
+  }
+  .phone-shell {
+    max-width: 100% !important;
+    height: 100dvh !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .phone-screen {
+    border-radius: 0 !important;
+  }
+  .phone-notch {
+    display: none !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes tabFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.tab-animate {
+  animation: tabFade 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.sheet-animate {
+  animation: sheetUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
