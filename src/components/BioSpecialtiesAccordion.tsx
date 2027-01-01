@@ -20,7 +20,7 @@ const BIO_SPECIALTIES: BioSpecialty[] = [
     title: 'Endometriose',
     focus: 'Modulação Inflamatória',
     description:
-      'Estratégias nutricionais baseadas em evidências para aliviar dores pélvicas, reduzir o estufamento abdominal e devolver disposição ao longo do seu ciclo — sem restrições extremas.',
+      'Nutrição baseada em evidências para aliviar dores pélvicas, reduzir o estufamento e devolver disposição ao longo do ciclo.',
     whatsappMessage:
       'Olá, Elen! Vim pelo link da bio do Instagram e gostaria de saber mais sobre o acompanhamento nutricional para Endometriose.',
   },
@@ -30,27 +30,27 @@ const BIO_SPECIALTIES: BioSpecialty[] = [
     title: 'Lipedema',
     focus: 'Conforto & Leveza',
     description:
-      'Tratar o lipedema vai muito além da estética: o foco é viver sem dor, reduzir o peso e o inchaço nas pernas e modular o edema crônico com uma rotina alimentar possível.',
+      'Estratégia anti-inflamatória possível na rotina real para aliviar peso, dor nas pernas e edema crônico.',
     whatsappMessage:
       'Olá, Elen! Vim pelo link da bio do Instagram e gostaria de saber mais sobre o acompanhamento nutricional para Lipedema.',
   },
   {
     id: 'sop',
     code: '03',
-    title: 'SOP & Resistência à Insulina',
+    title: 'SOP & Insulina',
     focus: 'Equilíbrio Hormonal',
     description:
-      'Controle glicêmico inteligente e acolhedor para regular os ciclos menstruais, melhorar a energia no meio da tarde e cuidar da saúde metabólica sem terrorismo nutricional.',
+      'Controle glicêmico inteligente para regular ciclos e melhorar a energia do dia — sem cortar tudo o que você gosta.',
     whatsappMessage:
       'Olá, Elen! Vim pelo link da bio do Instagram e gostaria de saber mais sobre o acompanhamento nutricional para SOP e Equilíbrio Hormonal.',
   },
   {
     id: 'ciclo',
     code: '04',
-    title: 'Ciclo Menstrual, TPM & Intestino',
+    title: 'Ciclo & Intestino',
     focus: '4 Fases Hormonais',
     description:
-      'Alimentação viva que respeita as fases menstrual, folicular, ovulatória e lútea, cuidando da microbiota intestinal, do sono e do bem-estar feminino de forma contínua.',
+      'Alimentação viva acompanhando cada fase do ciclo menstrual e cuidando da saúde intestinal para suavizar a TPM.',
     whatsappMessage:
       'Olá, Elen! Vim pelo link da bio do Instagram e gostaria de saber mais sobre o acompanhamento nutricional em Saúde da Mulher e Ciclo Menstrual.',
   },
